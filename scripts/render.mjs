@@ -13,7 +13,7 @@ export const githubConfig = {
 export async function renderProject(p) {
   const demo = p.demo ? `<div class="demo" data-demo="${p.demo.module}">${await p.demo.render()}</div>` : '';
   return `
-    <article class="project" id="${p.slug}" aria-labelledby="${p.slug}-name">
+    <article class="project${p.demo ? '' : ' project-plain'}" id="${p.slug}" aria-labelledby="${p.slug}-name">
       <header class="project-head wrap">
         <h2 id="${p.slug}-name">${p.name}</h2>
         <p>${p.tagline}</p>

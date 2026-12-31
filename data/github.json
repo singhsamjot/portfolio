@@ -1,19 +1,31 @@
 {
-  "fetchedAt": "2026-12-31T05:58:10.366Z",
+  "fetchedAt": "2026-12-31T18:28:55.321Z",
   "repos": [
+    {
+      "name": "writemark",
+      "url": "https://github.com/singhsamjot/writemark",
+      "description": "JDBC library for read-your-writes on PostgreSQL replicas",
+      "language": "Java",
+      "pushedAt": "2026-12-31T18:25:11Z",
+      "release": null,
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/writemark/actions/runs/53016643489"
+      }
+    },
     {
       "name": "fairweir",
       "url": "https://github.com/singhsamjot/fairweir",
       "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
       "language": "Scala",
-      "pushedAt": "2026-12-31T01:55:27Z",
+      "pushedAt": "2026-12-31T18:06:22Z",
       "release": {
-        "tag": "v0.1.1",
-        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.1.1"
+        "tag": "v0.2.0",
+        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.2.0"
       },
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/fairweir/actions/runs/52882308629"
+        "url": "https://github.com/singhsamjot/fairweir/actions/runs/53013441216"
       }
     },
     {
@@ -21,59 +33,68 @@
       "url": "https://github.com/singhsamjot/loadwake",
       "description": "Find retry storms and metastable failures in a service call graph before they ship. CLI and browser simulator.",
       "language": "TypeScript",
-      "pushedAt": "2026-12-31T00:25:02Z",
+      "pushedAt": "2026-12-31T17:36:45Z",
       "release": {
-        "tag": "v0.3.0",
-        "url": "https://github.com/singhsamjot/loadwake/releases/tag/v0.3.0"
+        "tag": "v0.4.0",
+        "url": "https://github.com/singhsamjot/loadwake/releases/tag/v0.4.0"
       },
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/loadwake/actions/runs/52869960939"
+        "url": "https://github.com/singhsamjot/loadwake/actions/runs/53009385445"
       }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T17:21:52Z",
+      "release": null,
+      "checks": null
     }
   ],
   "commits": [
     {
-      "repo": "fairweir",
-      "sha": "a465885",
-      "url": "https://github.com/singhsamjot/fairweir/commit/a465885ee192b78358079fbe1bb2d5e1aaf5ace7",
-      "message": "Say that the Docker image is tested",
-      "date": "2026-12-31T01:53:25Z"
+      "repo": "writemark",
+      "sha": "bca5809",
+      "url": "https://github.com/singhsamjot/writemark/commit/bca5809af9651aa0fa20c527e567521920175233",
+      "message": "Add the first writemark library for replica read-your-writes.",
+      "date": "2026-12-31T18:19:01Z"
     },
     {
       "repo": "fairweir",
-      "sha": "a892a5b",
-      "url": "https://github.com/singhsamjot/fairweir/commit/a892a5bf2adaf18a123b7a0c98fe3dcd0c4b75a7",
-      "message": "Publish the lab from CI when it changes",
-      "date": "2026-12-31T01:51:08Z"
+      "sha": "f53e971",
+      "url": "https://github.com/singhsamjot/fairweir/commit/f53e971ad98714cdd33565a1a1c94ba75bc8d478",
+      "message": "Merge pull request #9 from singhsamjot/cursor/release-0.2.0-c17d",
+      "date": "2026-12-31T18:03:04Z"
     },
     {
       "repo": "fairweir",
-      "sha": "79bb51d",
-      "url": "https://github.com/singhsamjot/fairweir/commit/79bb51df7629ec720bc1014f2e30c9d6a9fe449d",
-      "message": "Run formatting, tests, the JAR build and the Docker image in CI",
-      "date": "2026-12-31T01:51:08Z"
+      "sha": "1bf0ac9",
+      "url": "https://github.com/singhsamjot/fairweir/commit/1bf0ac95b14b3f16ab667b561b92275fb893232e",
+      "message": "Prepare fairweir 0.2.0 for shared-quota support",
+      "date": "2026-12-31T18:00:31Z"
     },
     {
       "repo": "fairweir",
-      "sha": "bf6b55d",
-      "url": "https://github.com/singhsamjot/fairweir/commit/bf6b55d76c42b4652985ab4b44a40a7a7e530907",
-      "message": "Add a smoke test for the Docker image",
-      "date": "2026-12-31T01:51:08Z"
+      "sha": "d244262",
+      "url": "https://github.com/singhsamjot/fairweir/commit/d244262f2ced56b0b89c004bf961e98f56d1398c",
+      "message": "Merge pull request #8 from singhsamjot/cursor/multi-instance-quota-c17d",
+      "date": "2026-12-31T17:56:40Z"
     },
     {
       "repo": "fairweir",
-      "sha": "1f67fe0",
-      "url": "https://github.com/singhsamjot/fairweir/commit/1f67fe0fc12a28a3c2424646a0ecc4b1b0c5a454",
-      "message": "Say that the Docker image is untested",
-      "date": "2026-12-31T01:03:20Z"
+      "sha": "225a3f4",
+      "url": "https://github.com/singhsamjot/fairweir/commit/225a3f45709b41840a2c2e346bcfaf9edf39f279",
+      "message": "Share one quota across several gateway copies",
+      "date": "2026-12-31T17:52:39Z"
     },
     {
-      "repo": "fairweir",
-      "sha": "cd4ab9b",
-      "url": "https://github.com/singhsamjot/fairweir/commit/cd4ab9b9422ad762cbd0a723a2aea604fe947350",
-      "message": "Correct the comparison with other gateways and prepare 0.1.1",
-      "date": "2026-12-31T00:59:34Z"
+      "repo": "loadwake",
+      "sha": "1a8949f",
+      "url": "https://github.com/singhsamjot/loadwake/commit/1a8949fd0cbb839821c1a1645ca79c69ca65b5aa",
+      "message": "Merge pull request #7 from singhsamjot/cursor/release-0.4.0-7b40",
+      "date": "2026-12-31T17:34:27Z"
     }
   ]
 }
