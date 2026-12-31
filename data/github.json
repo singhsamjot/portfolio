@@ -1,6 +1,27 @@
 {
-  "fetchedAt": "2026-12-31T19:34:12.202Z",
+  "fetchedAt": "2026-12-31T19:58:26.017Z",
   "repos": [
+    {
+      "name": "dropaudit",
+      "url": "https://github.com/singhsamjot/dropaudit",
+      "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
+      "language": "Go",
+      "pushedAt": "2026-12-31T19:55:06Z",
+      "release": null,
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53028985998"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T19:35:44Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "fairweir",
       "url": "https://github.com/singhsamjot/fairweir",
@@ -15,15 +36,6 @@
         "passed": true,
         "url": "https://github.com/singhsamjot/fairweir/actions/runs/53025216542"
       }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T18:42:53Z",
-      "release": null,
-      "checks": null
     },
     {
       "name": "writemark",
@@ -55,6 +67,20 @@
   ],
   "commits": [
     {
+      "repo": "dropaudit",
+      "sha": "13669b8",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/13669b8a8e1d271c7d7b8bbc2d829c6a1e2f3c87",
+      "message": "Replay a capture through a pinned Collector and name each dropped span",
+      "date": "2026-12-31T19:55:04Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "c24cdf1",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/c24cdf140ca8c8833880580d5d38c0d415bb48fb",
+      "message": "Initial commit",
+      "date": "2026-12-31T19:52:56Z"
+    },
+    {
       "repo": "fairweir",
       "sha": "2691fc7",
       "url": "https://github.com/singhsamjot/fairweir/commit/2691fc7a29c4c80e3309745d0b6dd6b2beadca92",
@@ -81,20 +107,6 @@
       "url": "https://github.com/singhsamjot/fairweir/commit/7d21845e8f48dbb2d55b2db36567000a983360a9",
       "message": "Refuse new work when the shared board stops",
       "date": "2026-12-31T19:13:16Z"
-    },
-    {
-      "repo": "writemark",
-      "sha": "bca5809",
-      "url": "https://github.com/singhsamjot/writemark/commit/bca5809af9651aa0fa20c527e567521920175233",
-      "message": "Add the first writemark library for replica read-your-writes.",
-      "date": "2026-12-31T18:19:01Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "f53e971",
-      "url": "https://github.com/singhsamjot/fairweir/commit/f53e971ad98714cdd33565a1a1c94ba75bc8d478",
-      "message": "Merge pull request #9 from singhsamjot/cursor/release-0.2.0-c17d",
-      "date": "2026-12-31T18:03:04Z"
     }
   ]
 }
