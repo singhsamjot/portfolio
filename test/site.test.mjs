@@ -59,6 +59,26 @@ test('writemark is listed with its limits, and without a demo', () => {
   assert.match(html, /data-demo="\.\/projects\/fairweir\/demo\.js"/);
 });
 
+test('dropaudit is listed with its limits, and without a demo or a version', () => {
+  const section = html.match(/<article class="project project-plain" id="dropaudit"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(section, /https:\/\/github\.com\/singhsamjot\/dropaudit/);
+  assert.match(section, /OTLP JSON capture/);
+  assert.match(section, /otelcol-contrib 0\.167\.0/);
+  assert.match(section, /exported or dropped/);
+  assert.match(section, /A drop names the processor/);
+  assert.match(section, /only when the Collector itself identifies it/);
+  assert.match(section, /The idea is not new/);
+  assert.match(section, /not a replacement for Signal Studio, the debug exporter, or Collector metrics/);
+  assert.match(section, /does not explain SDK or backend loss/);
+  assert.match(section, /A capture does not diagnose a live cluster/);
+  assert.match(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
+  assert.match(section, /class="project project-plain"/);
+  assert.doesNotMatch(section, /data-demo/);
+  assert.doesNotMatch(section, /unique/i);
+  assert.doesNotMatch(section, /dropaudit v?\d+\.\d+/i);
+  assert.doesNotMatch(html, /Fidelity|Cloudflare|Plaid/);
+});
+
 test('a project can be added with or without a demo', async () => {
   const project = {
     slug: 'example',
