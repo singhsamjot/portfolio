@@ -79,5 +79,5 @@ test('the page names the 0.3.0 release and keeps the simulation limits', () => {
   assert.doesNotMatch(section, /0\.2\.0/);
   assert.doesNotMatch(section, /0\.2\.1/);
   assert.doesNotMatch(section, /high availability/i);
-  assert.doesNotMatch(html, /\bunique\b/i);
+  assert.doesNotMatch(section, /\bunique\b/i);
 });

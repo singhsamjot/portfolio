@@ -6,7 +6,7 @@ export default {
   role: 'Senior full-stack software engineer',
   intro: 'Senior full-stack software engineer. I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.',
   description:
-    'Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Try loadwake and fairweir on the page. The fairweir results are simulated. writemark is a Java library for read-your-writes on PostgreSQL replicas. dropaudit replays an OTLP JSON capture through a pinned Collector and reports each span as exported or dropped.',
+    'Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Try loadwake and fairweir on the page. The fairweir results are simulated. writemark is a Java library for read-your-writes on PostgreSQL replicas. dropaudit replays an OTLP JSON capture through a pinned Collector and reports each span as exported or dropped. lateflag is a local command that applies one admission policy to a fixture and then syncs scanner journals.',
   github: 'singhsamjot',
   email: 'samjotsinghcode@gmail.com',
   linkedin: 'https://www.linkedin.com/in/samjot-singh-43363b293/',
