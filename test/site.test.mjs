@@ -26,6 +26,15 @@ test('every in-page link has a target, and ids are unique', () => {
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `#${id} has no target`);
 });
 
+test('search engines are asked not to index the site', () => {
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(read('404.html'), /<meta name="robots" content="noindex, nofollow">/);
+  const robots = read('robots.txt');
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Disallow: \/$/m);
+  assert.equal(existsSync(new URL('sitemap.xml', root)), false);
+});
+
 test('the page loads nothing from other hosts', () => {
   assert.doesNotMatch(html, /<(?:script|img|iframe|source)[^>]+src="https?:/);
   assert.doesNotMatch(html, /<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?:/);

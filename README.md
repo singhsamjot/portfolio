@@ -10,6 +10,8 @@ The first thing on the page is working software. It runs the engine from [loadwa
 
 It's a static site with no framework and no runtime dependencies. A small Node script renders `index.html` and `404.html`, and both are committed because GitHub Pages serves the `main` branch as it is. Merging to `main` publishes the site.
 
+The pages ask search engines not to index them (`noindex, nofollow`), and `robots.txt` asks crawlers not to fetch the site. There is no sitemap. Anyone with the link can still open the page. GitHub Pages does not set custom response headers, so these files are the crawl block.
+
 | Path | What it holds |
 | --- | --- |
 | `content/site.js` | Name, introduction, focus areas and contact links |
@@ -18,6 +20,7 @@ It's a static site with no framework and no runtime dependencies. A small Node s
 | `data/github.json` | The saved GitHub data used when the API can't be reached |
 | `scripts/` | Build, local server and update scripts |
 | `sw.js` | Removes the service worker that the previous version of this site installed |
+| `robots.txt` | Asks crawlers not to index the site |
 
 **Demos** load only when they are close to the screen. The build renders each demo's first state into the page, so it is readable before any script runs, and without JavaScript.
 
