@@ -90,6 +90,10 @@ test('lateflag is listed with its limits, and without a demo or a version', () =
   assert.match(section, /https:\/\/github\.com\/singhsamjot\/lateflag/);
   assert.match(section, /local command/);
   assert.match(section, /applies one admission policy to a fixture and then syncs scanner journals/);
+  assert.match(section, /A fixture can change a scanner's reachability/);
+  assert.match(section, /A reconnect uploads local admissions and does not reverse them/);
+  assert.match(section, /A still-disconnected scanner can still admit the same ticket/);
+  assert.match(section, /The final sync still only reports that each admission already happened/);
   assert.match(section, /Unrestricted disconnected scanners cannot guarantee one admission/);
   assert.match(section, /Synchronization cannot reverse a physical admission/);
   assert.match(section, /Assigned-gate policy reduces cross-gate risk and does not make admission unique/);
