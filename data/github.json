@@ -1,6 +1,27 @@
 {
-  "fetchedAt": "2026-12-31T22:07:23.341Z",
+  "fetchedAt": "2026-12-31T22:37:39.785Z",
   "repos": [
+    {
+      "name": "dropaudit",
+      "url": "https://github.com/singhsamjot/dropaudit",
+      "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
+      "language": "Go",
+      "pushedAt": "2026-12-31T22:34:23Z",
+      "release": null,
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53049258092"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T22:10:41Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "lateflag",
       "url": "https://github.com/singhsamjot/lateflag",
@@ -12,15 +33,6 @@
         "passed": true,
         "url": "https://github.com/singhsamjot/lateflag/actions/runs/53045815164"
       }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T22:03:47Z",
-      "release": null,
-      "checks": null
     },
     {
       "name": "fairweir",
@@ -38,18 +50,6 @@
       }
     },
     {
-      "name": "dropaudit",
-      "url": "https://github.com/singhsamjot/dropaudit",
-      "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
-      "language": "Go",
-      "pushedAt": "2026-12-31T19:55:06Z",
-      "release": null,
-      "checks": {
-        "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53028985998"
-      }
-    },
-    {
       "name": "writemark",
       "url": "https://github.com/singhsamjot/writemark",
       "description": "JDBC library for read-your-writes on PostgreSQL replicas",
@@ -63,6 +63,20 @@
     }
   ],
   "commits": [
+    {
+      "repo": "dropaudit",
+      "sha": "7a1ddfb",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/7a1ddfba55b7613f097e21fbfe7387143c3e2cc6",
+      "message": "Merge pull request #1 from singhsamjot/cursor/traces-routing-connector-6afa",
+      "date": "2026-12-31T22:34:23Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "c9818d0",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/c9818d07ad7dc109a5bd6bcef452b242401e1e22",
+      "message": "Audit one traces routing connector by replaying the pinned Collector",
+      "date": "2026-12-31T22:32:25Z"
+    },
     {
       "repo": "lateflag",
       "sha": "13f41fb",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/fairweir/commit/cb9af9b25157c95313d7e6246d87de21ec465177",
       "message": "Merge pull request #14 from singhsamjot/cursor/release-0.3.0-af04",
       "date": "2026-12-31T21:54:34Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "be91e36",
-      "url": "https://github.com/singhsamjot/fairweir/commit/be91e367616d0fca678e5d065864dc74a6f04fa1",
-      "message": "Prepare fairweir 0.3.0 for standby takeover",
-      "date": "2026-12-31T21:50:57Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "4dd3334",
-      "url": "https://github.com/singhsamjot/fairweir/commit/4dd3334f69e01aef4c20ccf540ef6486c2f449e0",
-      "message": "Merge pull request #13 from singhsamjot/cursor/fix-share-hang-2136",
-      "date": "2026-12-31T21:45:51Z"
     }
   ]
 }
