@@ -252,6 +252,10 @@ ul {
   padding-block: clamp(2rem, 4vw, 3.25rem);
 }
 
+.project-plain .project-body {
+  padding-top: 0.35rem;
+}
+
 .summary {
   display: grid;
   gap: 1.15rem;

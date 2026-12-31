@@ -46,6 +46,19 @@ test('structured data parses and lists every project', () => {
   assert.deepEqual(names, projects.map((p) => p.name));
 });
 
+test('writemark is listed with its limits, and without a demo', () => {
+  const section = html.match(/<article class="project project-plain" id="writemark"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(section, /https:\/\/github\.com\/singhsamjot\/writemark/);
+  assert.match(section, /The idea is not new/);
+  assert.match(section, /PostgreSQL 18\.7 and 19\.0/);
+  assert.match(section, /not in production/);
+  assert.match(section, /not published to Maven Central/);
+  assert.match(section, /class="project project-plain"/);
+  assert.doesNotMatch(section, /data-demo/);
+  assert.match(html, /data-demo="\.\/projects\/loadwake\/demo\.js"/);
+  assert.match(html, /data-demo="\.\/projects\/fairweir\/demo\.js"/);
+});
+
 test('a project can be added with or without a demo', async () => {
   const project = {
     slug: 'example',

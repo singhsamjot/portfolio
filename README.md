@@ -4,7 +4,7 @@ The source of [singhsamjot.github.io/portfolio](https://singhsamjot.github.io/po
 
 ![Preview card: Samjot Singh, senior full-stack software engineer, above a chart of a system that fails and doesn't recover](assets/og.png)
 
-The first thing on the page is working software. It runs the engine from [loadwake](https://github.com/singhsamjot/loadwake), and visitors change a retry policy to bring a failing system back. Further down, [fairweir](https://github.com/singhsamjot/fairweir) compares three ways to share one rate limit. Those results are simulated, and fairweir has not been run against a real provider.
+The first thing on the page is working software. It runs the engine from [loadwake](https://github.com/singhsamjot/loadwake), and visitors change a retry policy to bring a failing system back. Further down, [fairweir](https://github.com/singhsamjot/fairweir) compares three ways to share one rate limit. Those results are simulated, and fairweir has not been run against a real provider. [writemark](https://github.com/singhsamjot/writemark) is listed after those demos. It is a Java library for read-your-writes on PostgreSQL replicas. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production, and it is not published to Maven Central.
 
 ## How it works
 
