@@ -72,6 +72,7 @@ export async function renderPage(github) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>${title}</title>
+  <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="${site.description}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
@@ -149,7 +150,7 @@ export function renderNotFound() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
+  <meta name="robots" content="noindex, nofollow">
   <title>Page not found, ${site.name}</title>
   <link rel="icon" href="${pathname}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${pathname}assets/site.css">

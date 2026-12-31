@@ -1,0 +1,3 @@
+# Ask crawlers not to index this site. People with the link can still open it.
+User-agent: *
+Disallow: /
