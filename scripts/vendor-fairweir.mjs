@@ -1,5 +1,5 @@
 // Builds projects/fairweir/engine.js from a tagged fairweir release.
-// Usage: node scripts/vendor-fairweir.mjs v0.2.1
+// Usage: node scripts/vendor-fairweir.mjs v0.3.0
 // Needs a JDK 21 and sbt. JAVA_HOME and SBT may point at them.
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
