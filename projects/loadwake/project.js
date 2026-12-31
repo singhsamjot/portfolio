@@ -14,6 +14,7 @@ export default {
     { label: 'Source code', href: 'https://github.com/singhsamjot/loadwake' },
     { label: 'Full simulator', href: 'https://singhsamjot.github.io/loadwake/' },
     { label: 'Architecture notes', href: 'https://github.com/singhsamjot/loadwake/blob/main/docs/architecture.md' },
+    { label: 'Importing traces', href: 'https://github.com/singhsamjot/loadwake/blob/main/docs/importing-traces.md' },
   ],
 
   demo: {
@@ -24,9 +25,9 @@ export default {
 
   summary: [
     'A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.',
-    'loadwake finds it before release. You describe your services, timeouts and retry policies in YAML. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser.',
+    'loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.3.0 simulator on the two example systems.',
   ],
-  command: ['git clone https://github.com/singhsamjot/loadwake && cd loadwake', 'npm ci && npm link', 'loadwake simulate examples/checkout.yaml', 'loadwake fix examples/checkout.yaml'],
+  command: ['git clone https://github.com/singhsamjot/loadwake && cd loadwake', 'npm ci && npm link', 'loadwake import examples/traces/checkout.jsonl --out topology.yaml', 'loadwake simulate examples/checkout.yaml', 'loadwake fix examples/checkout.yaml'],
   decisions: [
     {
       title: 'Every policy faces the same traffic',

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { inflateRawSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
 import { defaults, runScenario, shareUrl } from '../projects/loadwake/model.js';
 import { RETRIES, SCENARIOS } from '../projects/loadwake/scenarios.js';
 import { isDown, verdictText } from '../projects/loadwake/view.js';
@@ -32,6 +33,11 @@ for (const scenario of Object.keys(SCENARIOS)) {
           }
   });
 }
+
+test('the vendored engine is loadwake v0.3.0', () => {
+  const banner = readFileSync(new URL('../projects/loadwake/engine.js', import.meta.url), 'utf8').split('\n', 1)[0];
+  assert.match(banner, /loadwake v0\.3\.0 \(76ac45f\)/);
+});
 
 test('retries multiply at each hop', () => {
   assert.deepEqual(
