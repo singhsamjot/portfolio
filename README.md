@@ -63,7 +63,7 @@ Nothing depends on this repository's history. Copy the files, change `url` and `
 `projects/loadwake/engine.js` is built from a tagged loadwake release:
 
 ```bash
-node scripts/vendor-loadwake.mjs v0.2.0
+node scripts/vendor-loadwake.mjs v0.3.0
 npm run build && npm test
 ```
 

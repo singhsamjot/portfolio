@@ -1,5 +1,5 @@
 // Builds projects/loadwake/engine.js from a tagged loadwake release.
-// Usage: node scripts/vendor-loadwake.mjs v0.2.0
+// Usage: node scripts/vendor-loadwake.mjs v0.3.0
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
