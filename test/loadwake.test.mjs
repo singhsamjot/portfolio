@@ -34,9 +34,16 @@ for (const scenario of Object.keys(SCENARIOS)) {
   });
 }
 
-test('the vendored engine is loadwake v0.3.0', () => {
+test('the vendored engine is loadwake v0.4.0', () => {
   const banner = readFileSync(new URL('../projects/loadwake/engine.js', import.meta.url), 'utf8').split('\n', 1)[0];
-  assert.match(banner, /loadwake v0\.3\.0 \(76ac45f\)/);
+  assert.match(banner, /loadwake v0\.4\.0 \(1a8949f\)/);
+});
+
+test('the page names the v0.4.0 simulator and keeps the trace limits', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /This page runs the v0\.4\.0 simulator/);
+  assert.match(html, /Traces do not record concurrency, queue sizes or timeouts/);
+  assert.doesNotMatch(html, /v0\.3\.0/);
 });
 
 test('retries multiply at each hop', () => {

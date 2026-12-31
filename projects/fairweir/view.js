@@ -81,7 +81,7 @@ export function demoHtml(run, url) {
   <div class="fw-results wrap" data-results>
     ${run.results.map((result) => rowHtml(result, run.durationMs)).join('\n    ')}
   </div>
-  <p class="fw-foot wrap">Each change reruns the scheduler from fairweir 0.1.1 in your browser. <a data-full href="${url}">Open this setup in the lab</a></p>
+  <p class="fw-foot wrap">Each change reruns the scheduler from fairweir 0.2.0 in your browser. <a data-full href="${url}">Open this setup in the lab</a></p>
   <p class="sr-only" role="status" data-status></p>
   <p class="fw-error wrap" data-error hidden>The simulation couldn't start in this browser. <a href="https://singhsamjot.github.io/fairweir/">Try the lab instead</a>.</p>
   <noscript><p class="wrap">Turn on JavaScript to change the traffic. The charts show a simulated run of the default batch flood.</p></noscript>

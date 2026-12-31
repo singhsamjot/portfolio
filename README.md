@@ -63,7 +63,7 @@ Nothing depends on this repository's history. Copy the files, change `url` and `
 `projects/loadwake/engine.js` is built from a tagged loadwake release:
 
 ```bash
-node scripts/vendor-loadwake.mjs v0.3.0
+node scripts/vendor-loadwake.mjs v0.4.0
 npm run build && npm test
 ```
 
@@ -72,7 +72,7 @@ npm run build && npm test
 `projects/fairweir/engine.js` is built from a tagged fairweir release. You need a JDK 21 and sbt:
 
 ```bash
-node scripts/vendor-fairweir.mjs v0.1.1
+node scripts/vendor-fairweir.mjs v0.2.0
 npm run build && npm test
 ```
 
