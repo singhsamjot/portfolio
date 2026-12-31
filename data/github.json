@@ -1,6 +1,27 @@
 {
-  "fetchedAt": "2026-12-31T22:01:16.591Z",
+  "fetchedAt": "2026-12-31T22:07:23.341Z",
   "repos": [
+    {
+      "name": "lateflag",
+      "url": "https://github.com/singhsamjot/lateflag",
+      "description": "Show which admission policy flags a duplicate ticket only after the scan.",
+      "language": "Python",
+      "pushedAt": "2026-12-31T22:06:06Z",
+      "release": null,
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/lateflag/actions/runs/53045815164"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T22:03:47Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "fairweir",
       "url": "https://github.com/singhsamjot/fairweir",
@@ -15,15 +36,6 @@
         "passed": true,
         "url": "https://github.com/singhsamjot/fairweir/actions/runs/53044404534"
       }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T19:59:26Z",
-      "release": null,
-      "checks": null
     },
     {
       "name": "dropaudit",
@@ -48,24 +60,30 @@
         "passed": true,
         "url": "https://github.com/singhsamjot/writemark/actions/runs/53016643489"
       }
-    },
-    {
-      "name": "loadwake",
-      "url": "https://github.com/singhsamjot/loadwake",
-      "description": "Find retry storms and metastable failures in a service call graph before they ship. CLI and browser simulator.",
-      "language": "TypeScript",
-      "pushedAt": "2026-12-31T17:36:45Z",
-      "release": {
-        "tag": "v0.4.0",
-        "url": "https://github.com/singhsamjot/loadwake/releases/tag/v0.4.0"
-      },
-      "checks": {
-        "passed": true,
-        "url": "https://github.com/singhsamjot/loadwake/actions/runs/53009385445"
-      }
     }
   ],
   "commits": [
+    {
+      "repo": "lateflag",
+      "sha": "13f41fb",
+      "url": "https://github.com/singhsamjot/lateflag/commit/13f41fbe28019c85928c0e9764e3aa4cc7a6d4be",
+      "message": "Merge pull request #1 from singhsamjot/cursor/lateflag-first-slice-8b5d",
+      "date": "2026-12-31T22:06:06Z"
+    },
+    {
+      "repo": "lateflag",
+      "sha": "c755e40",
+      "url": "https://github.com/singhsamjot/lateflag/commit/c755e4085323b15e15a564f93d95611b7b3f56e4",
+      "message": "Add a local admission-policy command with fixture tests",
+      "date": "2026-12-31T22:04:53Z"
+    },
+    {
+      "repo": "lateflag",
+      "sha": "7a000e8",
+      "url": "https://github.com/singhsamjot/lateflag/commit/7a000e8d0b27ec766b9251f2e1b6627db92f2605",
+      "message": "Initial commit",
+      "date": "2026-12-31T22:02:33Z"
+    },
     {
       "repo": "fairweir",
       "sha": "cb9af9b",
@@ -86,27 +104,6 @@
       "url": "https://github.com/singhsamjot/fairweir/commit/4dd3334f69e01aef4c20ccf540ef6486c2f449e0",
       "message": "Merge pull request #13 from singhsamjot/cursor/fix-share-hang-2136",
       "date": "2026-12-31T21:45:51Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "6cec701",
-      "url": "https://github.com/singhsamjot/fairweir/commit/6cec70132ba50f320f4a9d38b99d5796813daf19",
-      "message": "Run HTTP handlers on platform threads so mock bursts do not stall",
-      "date": "2026-12-31T21:41:54Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "288f5d8",
-      "url": "https://github.com/singhsamjot/fairweir/commit/288f5d8bdce1ec045006d1dada494090e1a5c575",
-      "message": "Merge pull request #12 from singhsamjot/cursor/standby-takeover-2136",
-      "date": "2026-12-31T20:49:30Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "8151897",
-      "url": "https://github.com/singhsamjot/fairweir/commit/815189751f8dcf65fe5bb3a162f8dda2f82ef149",
-      "message": "Let a waiting standby take the fence when the board stops",
-      "date": "2026-12-31T20:45:32Z"
     }
   ]
 }

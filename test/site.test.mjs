@@ -79,6 +79,29 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.doesNotMatch(html, /Fidelity|Cloudflare|Plaid/);
 });
 
+test('lateflag is listed with its limits, and without a demo or a version', () => {
+  const section = html.match(/<article class="project project-plain" id="lateflag"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(section, /https:\/\/github\.com\/singhsamjot\/lateflag/);
+  assert.match(section, /local command/);
+  assert.match(section, /applies one admission policy to a fixture and then syncs scanner journals/);
+  assert.match(section, /Unrestricted disconnected scanners cannot guarantee one admission/);
+  assert.match(section, /Synchronization cannot reverse a physical admission/);
+  assert.match(section, /Assigned-gate policy reduces cross-gate risk and does not make admission unique/);
+  assert.match(section, /Strict online refuses when the authority is unreachable/);
+  assert.match(section, /The idea is not new/);
+  assert.match(section, /This is not a door app and has not been used at a real event/);
+  assert.match(section, /python3 -m lateflag demo/);
+  assert.match(section, /class="project project-plain"/);
+  assert.doesNotMatch(section, /data-demo/);
+  assert.doesNotMatch(section, /lateflag is unique|unique project|first of its kind/i);
+  assert.doesNotMatch(section, /lateflag v?\d+\.\d+/i);
+  assert.doesNotMatch(html, /Fidelity|Cloudflare|Plaid/);
+  assert.match(html, /This page runs the v0\.4\.0 simulator/);
+  assert.match(html, /fairweir 0\.3\.0/);
+  assert.match(html, /id="writemark"/);
+  assert.match(html, /id="dropaudit"/);
+});
+
 test('a project can be added with or without a demo', async () => {
   const project = {
     slug: 'example',
