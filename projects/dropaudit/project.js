@@ -1,7 +1,7 @@
 export default {
   slug: 'dropaudit',
   name: 'dropaudit',
-  tagline: 'Replays an OTLP JSON capture through a pinned Collector and reports each span as exported or dropped.',
+  tagline: 'Replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped.',
   repo: 'singhsamjot/dropaudit',
   language: 'Go',
   stack: ['Go 1.22', 'OpenTelemetry Collector Contrib', 'OTLP JSON', 'GitHub Actions'],
@@ -12,8 +12,8 @@ export default {
   ],
 
   summary: [
-    'A trace can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span disappeared.',
-    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports each span in the capture as exported or dropped. A drop names the processor. A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. Other connectors stay refused.',
+    'A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.',
+    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports each span in a traces capture as exported or dropped. A drop names the processor. A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. The command also audits one logs pipeline, and reports each log record in a logs capture as exported or dropped. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused. The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one logs pipeline, one pinned Contrib release, one traces pipeline, and one traces routing connector. Logs routing and metrics stay uncovered. Other connectors stay refused.',
   ],
   command: [
     'git clone https://github.com/singhsamjot/dropaudit.git',
@@ -29,11 +29,15 @@ export default {
     },
     {
       title: 'A drop names the processor',
-      text: 'The audit keeps the traces processors from the config and replays the pipeline with those processors added one at a time. The first processor after which a span is missing is the one named.',
+      text: 'The audit keeps the traces or logs processors from the config and replays the pipeline with those processors added one at a time. The first processor after which a span or log record is missing is the one named.',
     },
     {
       title: 'One traces routing connector',
       text: 'The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers.',
+    },
+    {
+      title: 'One logs pipeline',
+      text: 'The command also audits one logs pipeline. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused.',
     },
     {
       title: 'A reason only when the Collector gives one',
@@ -41,7 +45,7 @@ export default {
     },
     {
       title: 'Open about its limits',
-      text: 'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. Other connectors stay refused.',
+      text: 'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one logs pipeline, one pinned Contrib release, one traces pipeline, and one traces routing connector. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused. Logs routing and metrics stay uncovered. Other connectors stay refused.',
     },
   ],
 };
