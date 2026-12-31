@@ -73,6 +73,7 @@ export function mount(container) {
     const { title, detail } = verdictText(r);
     const chart = $('.lw-chart');
     root.dataset.state = isDown(r) ? 'down' : 'up';
+    $('[data-status-label]').textContent = isDown(r) ? 'Stays down' : 'Recovered';
     $('[data-title]').textContent = title;
     $('[data-detail]').textContent = detail;
     $('[data-story]').textContent = SCENARIOS[r.settings.scenario].story;

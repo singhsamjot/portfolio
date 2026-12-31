@@ -18,13 +18,13 @@ export async function renderProject(p) {
         <h2 id="${p.slug}-name">${p.name}</h2>
         <p>${p.tagline}</p>
       </header>
-      ${demo}
+      ${demo ? `<div class="demo-shell wrap">${demo}</div>` : ''}
       <div class="project-body wrap">
         <div class="summary">
           ${p.summary.map((text) => `<p>${text}</p>`).join('\n          ')}
           <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
           <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}</p>
-          <p class="meta">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
+          <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
         </div>
         <div class="decisions">
           <h3>Design decisions</h3>
@@ -76,8 +76,8 @@ export async function renderPage(github) {
   <meta name="description" content="${site.description}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${site.url}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -98,15 +98,20 @@ export async function renderPage(github) {
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
-  <header class="intro wrap">
-    <h1>${site.name}</h1>
-    <nav aria-label="Page">
-      <a href="#work">Work</a>
-      <a href="#github">GitHub</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <p class="lede">${site.intro}</p>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">${site.name}</a>
+      <nav aria-label="Page">
+        <a href="#work">Work</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
+  <div class="intro wrap">
+    <h1>${site.name}</h1>
+    <p class="lede">${site.intro}</p>
+  </div>
 
   <main>
     <section id="work" aria-label="Projects">${(await Promise.all(projects.map(renderProject))).join('\n')}

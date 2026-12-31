@@ -1,18 +1,9 @@
 .fw {
-  --field: #e7d7b1;
-  --ink: #111;
-  color-scheme: light;
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
   color: var(--ink);
-  background: var(--field);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-}
-
-.fw ::selection {
-  background: var(--ink);
-  color: var(--field);
+  background: var(--surface);
 }
 
 .fw fieldset {
@@ -23,21 +14,29 @@
 
 .fw .wrap {
   width: 100%;
+  padding: 0;
 }
 
 .fw-note {
-  font-weight: 600;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 650;
 }
 
 .fw-top {
   display: grid;
-  gap: 1.25rem 3rem;
+  gap: 1rem 2rem;
 }
 
 .fw-presets {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .fw-presets label {
@@ -54,48 +53,58 @@
 
 .fw-presets span {
   display: block;
-  padding: 0.45rem 0.9rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 99px;
-  font-weight: 600;
-  line-height: 1.3;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .fw-presets input:checked + span {
+  border-color: var(--ink);
   background: var(--ink);
-  color: var(--field);
+  color: var(--bg);
 }
 
 .fw-presets input:focus-visible + span {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .fw-verdict {
-  max-width: 62ch;
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  font-stretch: 112%;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  max-width: 52ch;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 550;
+  line-height: 1.45;
 }
 
 .fw-controls {
   display: grid;
-  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+  gap: 0.75rem;
 }
 
 .fw-slider {
   display: grid;
   grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .fw-slider label,
 .fw-slider output {
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 650;
 }
 
 .fw-slider output {
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -103,99 +112,140 @@
   grid-column: 1 / -1;
   appearance: none;
   width: 100%;
-  height: 2rem;
-  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
-  cursor: grab;
+  height: 1.5rem;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 0.4rem no-repeat;
+  cursor: pointer;
 }
 
 .fw-slider input::-webkit-slider-thumb {
   appearance: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--surface);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .fw-slider input::-moz-range-thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--surface);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
+}
+
+.fw-results {
+  display: grid;
+  gap: 0.9rem;
 }
 
 .fw-row {
-  padding-block: 1rem 0.25rem;
-  border-top: 1.5px solid rgb(17 17 17 / 0.28);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .fw-own {
-  border-top-color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
 }
 
 .fw-row h3 {
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 
 .fw-row dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem 1.5rem;
-  margin-top: 0.75rem;
+  gap: 0.75rem 1rem;
+  margin-top: 0.8rem;
 }
 
 .fw-row dt {
-  font-size: 0.875rem;
-  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 550;
 }
 
 .fw-row dd {
-  font-size: 1.35rem;
-  font-weight: 600;
+  margin-top: 0.15rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+}
+
+.fw-chart-block {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  gap: 0.45rem 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.fw-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 0.2rem 1.3rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: right;
 }
 
 .fw-chart {
-  margin-top: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: light-dark(#f8fafc, #10161d);
 }
 
 .fw-chart svg {
   display: block;
   width: 100%;
-  height: 8.5rem;
+  height: auto;
+  aspect-ratio: 640 / 148;
 }
 
 .fw-chart line {
-  stroke: rgb(17 17 17 / 0.35);
-  stroke-width: 1;
+  stroke: var(--line);
+  stroke-width: 1.5;
 }
 
 .fw-chart circle {
-  fill: #1f4e9a;
+  fill: var(--accent);
 }
 
 .fw-chart path {
   fill: none;
-  stroke: #8a2f1d;
+  stroke: var(--bad);
   stroke-width: 2;
+}
+
+.fw-x {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .fw-foot,
 .fw-error,
 .fw noscript p {
-  max-width: 62ch;
+  max-width: 52ch;
+  color: var(--muted);
 }
 
 .fw-error,
 .fw noscript p {
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 650;
 }
 
 @media (min-width: 40rem) {
-  .fw-controls,
-  .fw-row dl {
+  .fw-controls {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -208,6 +258,22 @@
   .fw-top {
     grid-template-columns: 5fr 7fr;
     align-items: start;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .fw-chart-block {
+    grid-template-columns: 1fr;
+  }
+
+  .fw-y {
+    flex-direction: row;
+    padding: 0;
+    text-align: left;
+  }
+
+  .fw-x {
+    grid-column: 1;
   }
 }
 
