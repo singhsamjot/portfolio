@@ -13,7 +13,7 @@ export default {
 
   summary: [
     'A trace can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span disappeared.',
-    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports each span in the capture as exported or dropped. A drop names the processor. A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. The idea is not new. It is not a replacement for Signal Studio, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. Other connectors stay refused.',
+    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports each span in the capture as exported or dropped. A drop names the processor. A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. Other connectors stay refused.',
   ],
   command: [
     'git clone https://github.com/singhsamjot/dropaudit.git',
@@ -33,7 +33,7 @@ export default {
     },
     {
       title: 'One traces routing connector',
-      text: 'The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter.',
+      text: 'The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer.',
     },
     {
       title: 'A reason only when the Collector gives one',
@@ -41,7 +41,7 @@ export default {
     },
     {
       title: 'Open about its limits',
-      text: 'The idea is not new. It is not a replacement for Signal Studio, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. Other connectors stay refused.',
+      text: 'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one pinned Contrib release, one traces pipeline, and one traces routing connector. Other connectors stay refused.',
     },
   ],
 };
