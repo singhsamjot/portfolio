@@ -1,0 +1,327 @@
+@font-face {
+  font-family: Archivo;
+  src: url('./fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 100% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f5, #131313);
+  --ink: light-dark(#111, #f1f1ee);
+  --muted: light-dark(#5a5a56, #a5a5a0);
+  --line: light-dark(#d6d6d1, #383836);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --display: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 Archivo, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1,
+h2 {
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--display);
+}
+
+h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+dl,
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.meta span:not(:last-child)::after {
+  content: ', ';
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+/* Introduction */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(1.25rem, 2.5vw, 2rem) 2rem;
+  padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.intro h1 {
+  font-size: clamp(3rem, 9.4vw, 8.5rem);
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  margin-left: -0.05em;
+}
+
+.intro nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.intro nav a {
+  text-decoration: none;
+}
+
+.intro nav a:hover {
+  text-decoration: underline;
+}
+
+.lede {
+  max-width: 70ch;
+  font-size: clamp(1.1875rem, 1rem + 0.75vw, 1.5rem);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+/* Projects */
+
+.project + .project {
+  margin-top: clamp(5rem, 10vw, 9rem);
+}
+
+.project-head {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+}
+
+.project-head p {
+  max-width: 80ch;
+}
+
+.project-body {
+  display: grid;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+}
+
+.summary {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  max-width: 62ch;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 0.875rem/1.7 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.decisions dl {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin-top: 1.25rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  color: var(--muted);
+}
+
+/* GitHub */
+
+.github,
+.focus,
+.contact {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.github-body {
+  display: grid;
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+  margin-block: clamp(2rem, 4vw, 3rem);
+}
+
+.github li {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.github li p {
+  overflow-wrap: anywhere;
+}
+
+.github li a {
+  text-decoration: none;
+}
+
+.github li a:hover {
+  text-decoration: underline;
+}
+
+.github h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.github code {
+  margin-inline: 0.5rem;
+  font: 0.875rem ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+/* Focus and contact */
+
+.focus dl {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.contact .email {
+  margin-block: 1.25rem 2rem;
+  font-size: clamp(1.375rem, 0.6rem + 3.6vw, 3.5rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.contact .email a {
+  text-decoration-thickness: 2px;
+}
+
+.missing {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 20vh;
+}
+
+.missing h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+@media (min-width: 48rem) {
+  .project-head {
+    grid-template-columns: auto 1fr;
+    align-items: baseline;
+  }
+
+  .decisions dl,
+  .focus dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .project-body {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .github-body {
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .focus dl {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro nav {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

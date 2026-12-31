@@ -1,0 +1,51 @@
+import { labUrl, run } from './model.js';
+import { DEFAULTS } from './scenarios.js';
+import { demoHtml } from './view.js';
+
+export default {
+  slug: 'fairweir',
+  name: 'fairweir',
+  tagline: 'Shares one LLM rate limit between teams, so a batch job can\'t lock out a chat product.',
+  repo: 'singhsamjot/fairweir',
+  language: 'Scala',
+  stack: ['Scala 3', 'Scala.js', 'Java 21', 'Docker', 'GitHub Actions'],
+  links: [
+    { label: 'Source code', href: 'https://github.com/singhsamjot/fairweir' },
+    { label: 'Lab', href: 'https://singhsamjot.github.io/fairweir/' },
+    { label: 'Release 0.1.1', href: 'https://github.com/singhsamjot/fairweir/releases/tag/v0.1.1' },
+    { label: 'How it works', href: 'https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md' },
+  ],
+
+  demo: {
+    module: './projects/fairweir/demo.js',
+    styles: './projects/fairweir/demo.css',
+    render: async () => demoHtml(run(DEFAULTS), labUrl(DEFAULTS)),
+  },
+
+  summary: [
+    'LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.',
+    'fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.',
+  ],
+  command: [
+    'curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.1.1/fairweir.jar',
+    'java -jar fairweir.jar demo',
+  ],
+  decisions: [
+    {
+      title: 'One scheduler, three places',
+      text: 'The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.1.1 release.',
+    },
+    {
+      title: 'Charge for the scarcer limit',
+      text: 'When a pool limits both tokens and requests, a request is charged for whichever it uses more of. A team sending many tiny requests cannot take every slot while looking cheap.',
+    },
+    {
+      title: 'An idle share is not saved up',
+      text: 'A team that comes back from idle starts level with the others. It is served promptly, and it cannot claim the time it was away. If the next request needs more tokens than are left, everyone waits, so small requests cannot starve large ones.',
+    },
+    {
+      title: 'Open about its limits',
+      text: 'This version runs as one process. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider.',
+    },
+  ],
+};

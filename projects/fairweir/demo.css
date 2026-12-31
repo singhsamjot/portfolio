@@ -1,0 +1,229 @@
+.fw {
+  --field: #e7d7b1;
+  --ink: #111;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--field);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-block: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.fw ::selection {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.fw fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fw .wrap {
+  width: 100%;
+}
+
+.fw-note {
+  font-weight: 600;
+}
+
+.fw-top {
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+.fw-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fw-presets label {
+  position: relative;
+  cursor: pointer;
+}
+
+.fw-presets input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.fw-presets span {
+  display: block;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fw-presets input:checked + span {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.fw-presets input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.fw-verdict {
+  max-width: 62ch;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.fw-controls {
+  display: grid;
+  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.fw-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.fw-slider label,
+.fw-slider output {
+  font-weight: 600;
+}
+
+.fw-slider output {
+  font-variant-numeric: tabular-nums;
+}
+
+.fw-slider input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 2rem;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
+  cursor: grab;
+}
+
+.fw-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.fw-slider input::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.fw-row {
+  padding-block: 1rem 0.25rem;
+  border-top: 1.5px solid rgb(17 17 17 / 0.28);
+}
+
+.fw-own {
+  border-top-color: var(--ink);
+}
+
+.fw-row h3 {
+  font-size: 1.0625rem;
+}
+
+.fw-row dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.fw-row dt {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.fw-row dd {
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.fw-chart {
+  margin-top: 0.75rem;
+}
+
+.fw-chart svg {
+  display: block;
+  width: 100%;
+  height: 8.5rem;
+}
+
+.fw-chart line {
+  stroke: rgb(17 17 17 / 0.35);
+  stroke-width: 1;
+}
+
+.fw-chart circle {
+  fill: #1f4e9a;
+}
+
+.fw-chart path {
+  fill: none;
+  stroke: #8a2f1d;
+  stroke-width: 2;
+}
+
+.fw-foot,
+.fw-error,
+.fw noscript p {
+  max-width: 62ch;
+}
+
+.fw-error,
+.fw noscript p {
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .fw-controls,
+  .fw-row dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fw-row dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .fw-top {
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+}
+
+@media (forced-colors: active) {
+  .fw-presets input:checked + span,
+  .fw-slider input::-webkit-slider-thumb {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .fw-chart circle {
+    fill: CanvasText;
+  }
+
+  .fw-chart path,
+  .fw-chart line {
+    stroke: CanvasText;
+  }
+}

@@ -1,0 +1,80 @@
+# Samjot Singh's portfolio
+
+The source of [singhsamjot.github.io/portfolio](https://singhsamjot.github.io/portfolio/).
+
+![Preview card: Samjot Singh, senior full-stack software engineer, above a chart of a system that fails and doesn't recover](assets/og.png)
+
+The first thing on the page is working software. It runs the engine from [loadwake](https://github.com/singhsamjot/loadwake), and visitors change a retry policy to bring a failing system back. The page turns from orange to blue when they succeed. Further down, [fairweir](https://github.com/singhsamjot/fairweir) compares three ways to share one rate limit. Those results are simulated, and fairweir has not been run against a real provider.
+
+## How it works
+
+It's a static site with no framework and no runtime dependencies. A small Node script renders `index.html` and `404.html`, and both are committed because GitHub Pages serves the `main` branch as it is. Merging to `main` publishes the site.
+
+| Path | What it holds |
+| --- | --- |
+| `content/site.js` | Name, introduction, focus areas and contact links |
+| `projects/` | One folder per project, listed in order in `projects/index.js` |
+| `assets/` | Styles, font, images and the GitHub section |
+| `data/github.json` | The saved GitHub data used when the API can't be reached |
+| `scripts/` | Build, local server and update scripts |
+| `sw.js` | Removes the service worker that the previous version of this site installed |
+
+**Demos** load only when they are close to the screen. The build renders each demo's first state into the page, so it is readable before any script runs, and without JavaScript.
+
+**GitHub data** comes from the public API with no token. The page keeps a response for 15 minutes. If GitHub is down or limits the rate, the page shows the newest copy it has and says when that was saved.
+
+## Develop
+
+You need Node.js 22 or later. There is nothing to install.
+
+```bash
+npm start       # http://127.0.0.1:4173/portfolio/
+npm run build   # after changing content/, projects/ or scripts/render.mjs
+npm test
+```
+
+The tests fail if the committed pages don't match their source, so run the build before you commit.
+
+## Add a project
+
+1. Create `projects/<slug>/project.js`. Copy the fields from [`projects/loadwake/project.js`](projects/loadwake/project.js). Leave out `demo` if there isn't one.
+2. Import it in [`projects/index.js`](projects/index.js). The order there is the order on the page.
+3. Run `npm run update-github`, which refreshes the saved GitHub data and builds the page.
+
+A demo has three fields:
+
+| Field | What it does |
+| --- | --- |
+| `render` | Returns the demo's first state as HTML. It runs in Node during the build. |
+| `module` | A browser module that exports `mount(container)`, where `container` holds that HTML. Set `container.dataset.ready` once the controls work. |
+| `styles` | A stylesheet for the demo. Start each selector with the demo's own class. |
+
+If the HTML includes a hidden element with `data-error`, the page reveals it when the module can't load. The content security policy allows scripts and workers from this site only, and network requests to `api.github.com` only.
+
+## Move the site
+
+Nothing depends on this repository's history. Copy the files, change `url` and `repo` in `content/site.js`, and run `npm run build`. If the address stays the same, keep `sw.js`.
+
+## Update loadwake
+
+`projects/loadwake/engine.js` is built from a tagged loadwake release:
+
+```bash
+node scripts/vendor-loadwake.mjs v0.2.0
+npm run build && npm test
+```
+
+## Update fairweir
+
+`projects/fairweir/engine.js` is built from a tagged fairweir release. You need a JDK 21 and sbt:
+
+```bash
+node scripts/vendor-fairweir.mjs v0.1.1
+npm run build && npm test
+```
+
+`node scripts/social-images.mjs` redraws the link preview image with a local copy of Chrome.
+
+## Credits
+
+The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](assets/fonts/OFL.txt).

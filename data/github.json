@@ -1,0 +1,79 @@
+{
+  "fetchedAt": "2026-12-31T05:58:10.366Z",
+  "repos": [
+    {
+      "name": "fairweir",
+      "url": "https://github.com/singhsamjot/fairweir",
+      "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
+      "language": "Scala",
+      "pushedAt": "2026-12-31T01:55:27Z",
+      "release": {
+        "tag": "v0.1.1",
+        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.1.1"
+      },
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/fairweir/actions/runs/52882308629"
+      }
+    },
+    {
+      "name": "loadwake",
+      "url": "https://github.com/singhsamjot/loadwake",
+      "description": "Find retry storms and metastable failures in a service call graph before they ship. CLI and browser simulator.",
+      "language": "TypeScript",
+      "pushedAt": "2026-12-31T00:25:02Z",
+      "release": {
+        "tag": "v0.3.0",
+        "url": "https://github.com/singhsamjot/loadwake/releases/tag/v0.3.0"
+      },
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/loadwake/actions/runs/52869960939"
+      }
+    }
+  ],
+  "commits": [
+    {
+      "repo": "fairweir",
+      "sha": "a465885",
+      "url": "https://github.com/singhsamjot/fairweir/commit/a465885ee192b78358079fbe1bb2d5e1aaf5ace7",
+      "message": "Say that the Docker image is tested",
+      "date": "2026-12-31T01:53:25Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "a892a5b",
+      "url": "https://github.com/singhsamjot/fairweir/commit/a892a5bf2adaf18a123b7a0c98fe3dcd0c4b75a7",
+      "message": "Publish the lab from CI when it changes",
+      "date": "2026-12-31T01:51:08Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "79bb51d",
+      "url": "https://github.com/singhsamjot/fairweir/commit/79bb51df7629ec720bc1014f2e30c9d6a9fe449d",
+      "message": "Run formatting, tests, the JAR build and the Docker image in CI",
+      "date": "2026-12-31T01:51:08Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "bf6b55d",
+      "url": "https://github.com/singhsamjot/fairweir/commit/bf6b55d76c42b4652985ab4b44a40a7a7e530907",
+      "message": "Add a smoke test for the Docker image",
+      "date": "2026-12-31T01:51:08Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "1f67fe0",
+      "url": "https://github.com/singhsamjot/fairweir/commit/1f67fe0fc12a28a3c2424646a0ecc4b1b0c5a454",
+      "message": "Say that the Docker image is untested",
+      "date": "2026-12-31T01:03:20Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "cd4ab9b",
+      "url": "https://github.com/singhsamjot/fairweir/commit/cd4ab9b9422ad762cbd0a723a2aea604fe947350",
+      "message": "Correct the comparison with other gateways and prepare 0.1.1",
+      "date": "2026-12-31T00:59:34Z"
+    }
+  ]
+}

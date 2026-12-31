@@ -1,0 +1,389 @@
+.lw {
+  --field: #ff6a45;
+  --ink: #111;
+  --rule: rgb(17 17 17 / 0.28);
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--field);
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(1.5rem, 2.5vw, 2rem);
+  transition: background-color 0.35s;
+}
+
+.lw[data-state='up'] {
+  --field: #8fbcff;
+}
+
+.lw ::selection {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.lw fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.lw .wrap {
+  width: 100%;
+}
+
+.lw-top {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+
+.lw .lw-scenarios {
+  display: inline-flex;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+}
+
+.lw-scenarios label {
+  position: relative;
+  cursor: pointer;
+}
+
+.lw-scenarios input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.lw-scenarios span {
+  display: block;
+  padding: 0.5rem 1.1rem;
+  border-radius: 99px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lw-scenarios input:checked + span {
+  background: var(--ink);
+  color: var(--field);
+}
+
+.lw-scenarios input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.lw-story {
+  max-width: 46ch;
+  margin-top: 0.9rem;
+}
+
+.lw-title {
+  font-size: clamp(2.5rem, 1.2rem + 5vw, 5.25rem);
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.lw-verdict p:last-child {
+  max-width: 60ch;
+  min-height: 3lh;
+  margin-top: 0.75rem;
+}
+
+/* The chart runs edge to edge. */
+
+.lw-chart {
+  position: relative;
+  margin-top: 1.75rem;
+}
+
+.lw-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lw-plot {
+  position: relative;
+  height: clamp(9rem, 22vh, 15rem);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.lw-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lw-axis {
+  position: absolute;
+  right: var(--gutter);
+  font-size: 0.875rem;
+}
+
+.lw-axis-top {
+  top: 0.5rem;
+}
+
+.lw-axis-bottom {
+  bottom: 0.4rem;
+}
+
+.lw-fault {
+  position: absolute;
+  inset-block: 0 2rem;
+  left: var(--from);
+  width: calc(var(--to) - var(--from));
+  background: rgb(17 17 17 / 0.13);
+  transition:
+    left 0.26s,
+    width 0.26s;
+}
+
+.lw-fault span {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.lw-load {
+  height: 4.5rem;
+}
+
+.lw-bars {
+  fill: var(--ink);
+}
+
+.lw-load-label {
+  height: 2rem;
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Controls */
+
+.lw .lw-controls {
+  display: grid;
+  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: 1.5rem;
+  padding-inline: var(--gutter);
+}
+
+.lw-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.lw-switch small {
+  display: block;
+  font-size: 0.9375rem;
+}
+
+.lw-switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.lw-track {
+  flex: none;
+  width: 3.75rem;
+  height: 2.125rem;
+  padding: 0.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 99px;
+}
+
+.lw-track::before {
+  content: '';
+  display: block;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.18s;
+}
+
+.lw-switch input:checked + .lw-track {
+  background: var(--ink);
+}
+
+.lw-switch input:checked + .lw-track::before {
+  background: var(--field);
+  transform: translateX(1.625rem);
+}
+
+.lw-switch input:focus-visible + .lw-track {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.lw-slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.lw-slider label,
+.lw-slider output {
+  font-weight: 600;
+}
+
+.lw-slider output {
+  font-variant-numeric: tabular-nums;
+}
+
+.lw-slider input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 2rem;
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
+  cursor: grab;
+}
+
+.lw-slider input:active {
+  cursor: grabbing;
+}
+
+.lw-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.lw-slider input::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* Retry multiplication */
+
+.lw-foot {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin-top: 2rem;
+}
+
+.lw-hops {
+  display: flex;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  margin-top: 0.75rem;
+}
+
+.lw-hops li {
+  flex: 1;
+  min-width: 0;
+}
+
+.lw-hops b {
+  display: block;
+  padding-bottom: 0.3rem;
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(var(--ink), var(--ink)) left bottom / calc(4% + 96% * var(--size)) 4px no-repeat;
+  transition: background-size 0.26s;
+}
+
+.lw-hops span {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.9375rem;
+}
+
+.lw-foot > p {
+  max-width: 44ch;
+}
+
+.lw-error,
+.lw noscript p {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .lw .lw-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .lw-top {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  /* Controls sit above the chart so both fit on the first screen. The chart
+     isn't focusable, so keyboard order still matches what's on screen. */
+  .lw-chart {
+    order: 1;
+  }
+
+  .lw-foot,
+  .lw-error,
+  .lw noscript {
+    order: 2;
+  }
+
+  .lw .lw-controls {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+
+  .lw-foot {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lw-plot svg,
+  .lw-load svg {
+    animation: lw-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+
+  @keyframes lw-draw {
+    from {
+      clip-path: inset(-5% 100% -5% 0);
+    }
+    to {
+      clip-path: inset(-5% 0 -5% 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lw,
+  .lw * {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .lw-line {
+    stroke: CanvasText;
+  }
+
+  .lw-bars {
+    fill: CanvasText;
+  }
+
+  .lw-scenarios input:checked + span,
+  .lw-track::before,
+  .lw-slider input::-webkit-slider-thumb {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
