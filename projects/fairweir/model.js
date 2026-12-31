@@ -1,4 +1,4 @@
-// Runs fairweir's scheduler, compiled from the v0.1.1 release, and shapes the
+// Runs fairweir's scheduler, compiled from the v0.2.0 release, and shapes the
 // result for the page. The same code runs in Node during the build and in the worker.
 import { compare } from './engine.js';
 import { DEFAULTS, KNOBS } from './scenarios.js';

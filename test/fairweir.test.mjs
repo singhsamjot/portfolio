@@ -56,9 +56,21 @@ test('the lab link carries the same setup', () => {
   assert.equal(url.hash, '#quota=120000&workers=24&batch=2000&rate=20&chat=2000&weight=4');
 });
 
-test('the page says the results are simulated and untested on a real provider', () => {
+test('the vendored engine is fairweir v0.2.0', () => {
+  const banner = readFileSync(new URL('../projects/fairweir/engine.js', import.meta.url), 'utf8').split('\n', 1)[0];
+  assert.match(banner, /fairweir v0\.2\.0 \(f53e971\)/);
+});
+
+test('the page names the 0.2.0 release and keeps the simulation limits', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /Each change reruns the scheduler from fairweir 0\.2\.0/);
+  assert.match(html, /compiled from the 0\.2\.0 release/);
+  assert.match(html, /releases\/download\/v0\.2\.0\/fairweir\.jar/);
+  assert.match(html, /releases\/tag\/v0\.2\.0/);
+  assert.match(html, /Several copies can share one quota/);
+  assert.match(html, /The board is still one process/);
   assert.match(html, /These results are simulated/);
   assert.match(html, /has not been run against a real provider/);
+  assert.doesNotMatch(html, /0\.1\.1/);
   assert.doesNotMatch(html, /\bunique\b/i);
 });
