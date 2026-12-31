@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-31T23:14:30.774Z",
+  "fetchedAt": "2026-12-31T23:35:02.380Z",
   "repos": [
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2026-12-31T23:10:29Z",
+      "pushedAt": "2026-12-31T23:30:46Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53053453335"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53055762808"
       }
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://github.com/singhsamjot/portfolio",
       "description": "Source for my personal site.",
       "language": "JavaScript",
-      "pushedAt": "2026-12-31T22:58:57Z",
+      "pushedAt": "2026-12-31T23:16:11Z",
       "release": null,
       "checks": null
     },
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "b578c1e",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/b578c1eaf27a149f64c58cb9ea8338c8d8d6940f",
+      "message": "Merge pull request #3 from singhsamjot/cursor/refuse-metadata-routes-6a9f",
+      "date": "2026-12-31T23:30:46Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "f241e27",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/f241e27d04e0e22ff448ab222c4b37b413de4511",
+      "message": "Refuse traces routes that depend on request metadata",
+      "date": "2026-12-31T23:28:14Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "68405d8",
       "url": "https://github.com/singhsamjot/dropaudit/commit/68405d8d2622c4c41785a3787514d771507c462b",
       "message": "Merge pull request #2 from singhsamjot/cursor/traces-routing-copy-c4be",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/lateflag/commit/d5f24a46911d53cfe0329f4e2e6e7f9715c83a64",
       "message": "Let a fixture reconnect a scanner without undoing an admission",
       "date": "2026-12-31T22:55:12Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "7a1ddfb",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/7a1ddfba55b7613f097e21fbfe7387143c3e2cc6",
-      "message": "Merge pull request #1 from singhsamjot/cursor/traces-routing-connector-6afa",
-      "date": "2026-12-31T22:34:23Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "c9818d0",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/c9818d07ad7dc109a5bd6bcef452b242401e1e22",
-      "message": "Audit one traces routing connector by replaying the pinned Collector",
-      "date": "2026-12-31T22:32:25Z"
     }
   ]
 }

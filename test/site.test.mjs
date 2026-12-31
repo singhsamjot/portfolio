@@ -80,6 +80,8 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A destination filter drop is named as that filter/);
   assert.match(section, /If one destination drops a span and another exports it, the result is partial and names the dropping processor/);
   assert.match(section, /One export is not the whole answer/);
+  assert.match(section, /A route depending on request metadata is refused unless the replay carries that metadata/);
+  assert.match(section, /A capture does not contain HTTP or gRPC headers/);
   assert.match(section, /Other connectors stay refused/);
   assert.doesNotMatch(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
   assert.match(section, /class="project project-plain"/);
