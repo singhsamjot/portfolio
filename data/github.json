@@ -1,6 +1,27 @@
 {
-  "fetchedAt": "2026-12-31T22:37:39.785Z",
+  "fetchedAt": "2026-12-31T22:57:09.680Z",
   "repos": [
+    {
+      "name": "lateflag",
+      "url": "https://github.com/singhsamjot/lateflag",
+      "description": "Show which admission policy flags a duplicate ticket only after the scan.",
+      "language": "Python",
+      "pushedAt": "2026-12-31T22:56:01Z",
+      "release": null,
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/lateflag/actions/runs/53051771419"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T22:39:09Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
@@ -11,27 +32,6 @@
       "checks": {
         "passed": true,
         "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53049258092"
-      }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T22:10:41Z",
-      "release": null,
-      "checks": null
-    },
-    {
-      "name": "lateflag",
-      "url": "https://github.com/singhsamjot/lateflag",
-      "description": "Show which admission policy flags a duplicate ticket only after the scan.",
-      "language": "Python",
-      "pushedAt": "2026-12-31T22:06:06Z",
-      "release": null,
-      "checks": {
-        "passed": true,
-        "url": "https://github.com/singhsamjot/lateflag/actions/runs/53045815164"
       }
     },
     {
@@ -64,6 +64,20 @@
   ],
   "commits": [
     {
+      "repo": "lateflag",
+      "sha": "ba6eea7",
+      "url": "https://github.com/singhsamjot/lateflag/commit/ba6eea781fc59a1e86d85f4f7be560d8b03c3748",
+      "message": "Merge pull request #2 from singhsamjot/cursor/lateflag-reconnect-b8cb",
+      "date": "2026-12-31T22:56:01Z"
+    },
+    {
+      "repo": "lateflag",
+      "sha": "d5f24a4",
+      "url": "https://github.com/singhsamjot/lateflag/commit/d5f24a46911d53cfe0329f4e2e6e7f9715c83a64",
+      "message": "Let a fixture reconnect a scanner without undoing an admission",
+      "date": "2026-12-31T22:55:12Z"
+    },
+    {
       "repo": "dropaudit",
       "sha": "7a1ddfb",
       "url": "https://github.com/singhsamjot/dropaudit/commit/7a1ddfba55b7613f097e21fbfe7387143c3e2cc6",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/lateflag/commit/c755e4085323b15e15a564f93d95611b7b3f56e4",
       "message": "Add a local admission-policy command with fixture tests",
       "date": "2026-12-31T22:04:53Z"
-    },
-    {
-      "repo": "lateflag",
-      "sha": "7a000e8",
-      "url": "https://github.com/singhsamjot/lateflag/commit/7a000e8d0b27ec766b9251f2e1b6627db92f2605",
-      "message": "Initial commit",
-      "date": "2026-12-31T22:02:33Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "cb9af9b",
-      "url": "https://github.com/singhsamjot/fairweir/commit/cb9af9b25157c95313d7e6246d87de21ec465177",
-      "message": "Merge pull request #14 from singhsamjot/cursor/release-0.3.0-af04",
-      "date": "2026-12-31T21:54:34Z"
     }
   ]
 }
