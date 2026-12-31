@@ -71,7 +71,13 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /not a replacement for Signal Studio, the debug exporter, or Collector metrics/);
   assert.match(section, /does not explain SDK or backend loss/);
   assert.match(section, /A capture does not diagnose a live cluster/);
-  assert.match(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
+  assert.match(section, /follow one traces routing connector on pinned otelcol-contrib 0\.167\.0/);
+  assert.match(section, /A matched route can be exported/);
+  assert.match(section, /matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing/);
+  assert.match(section, /The same span with default_pipelines was exported/);
+  assert.match(section, /A destination filter drop is named as that filter/);
+  assert.match(section, /Other connectors stay refused/);
+  assert.doesNotMatch(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
   assert.match(section, /class="project project-plain"/);
   assert.doesNotMatch(section, /data-demo/);
   assert.doesNotMatch(section, /unique/i);
