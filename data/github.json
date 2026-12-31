@@ -1,6 +1,30 @@
 {
-  "fetchedAt": "2026-12-31T19:58:26.017Z",
+  "fetchedAt": "2026-12-31T22:01:16.591Z",
   "repos": [
+    {
+      "name": "fairweir",
+      "url": "https://github.com/singhsamjot/fairweir",
+      "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
+      "language": "Scala",
+      "pushedAt": "2026-12-31T21:58:26Z",
+      "release": {
+        "tag": "v0.3.0",
+        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.3.0"
+      },
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/fairweir/actions/runs/53044404534"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T19:59:26Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
@@ -11,30 +35,6 @@
       "checks": {
         "passed": true,
         "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53028985998"
-      }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T19:35:44Z",
-      "release": null,
-      "checks": null
-    },
-    {
-      "name": "fairweir",
-      "url": "https://github.com/singhsamjot/fairweir",
-      "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
-      "language": "Scala",
-      "pushedAt": "2026-12-31T19:30:49Z",
-      "release": {
-        "tag": "v0.2.1",
-        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.2.1"
-      },
-      "checks": {
-        "passed": true,
-        "url": "https://github.com/singhsamjot/fairweir/actions/runs/53025216542"
       }
     },
     {
@@ -67,46 +67,46 @@
   ],
   "commits": [
     {
-      "repo": "dropaudit",
-      "sha": "13669b8",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/13669b8a8e1d271c7d7b8bbc2d829c6a1e2f3c87",
-      "message": "Replay a capture through a pinned Collector and name each dropped span",
-      "date": "2026-12-31T19:55:04Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "c24cdf1",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/c24cdf140ca8c8833880580d5d38c0d415bb48fb",
-      "message": "Initial commit",
-      "date": "2026-12-31T19:52:56Z"
+      "repo": "fairweir",
+      "sha": "cb9af9b",
+      "url": "https://github.com/singhsamjot/fairweir/commit/cb9af9b25157c95313d7e6246d87de21ec465177",
+      "message": "Merge pull request #14 from singhsamjot/cursor/release-0.3.0-af04",
+      "date": "2026-12-31T21:54:34Z"
     },
     {
       "repo": "fairweir",
-      "sha": "2691fc7",
-      "url": "https://github.com/singhsamjot/fairweir/commit/2691fc7a29c4c80e3309745d0b6dd6b2beadca92",
-      "message": "Merge pull request #11 from singhsamjot/cursor/release-0.2.1-93f5",
-      "date": "2026-12-31T19:26:46Z"
+      "sha": "be91e36",
+      "url": "https://github.com/singhsamjot/fairweir/commit/be91e367616d0fca678e5d065864dc74a6f04fa1",
+      "message": "Prepare fairweir 0.3.0 for standby takeover",
+      "date": "2026-12-31T21:50:57Z"
     },
     {
       "repo": "fairweir",
-      "sha": "5d10e28",
-      "url": "https://github.com/singhsamjot/fairweir/commit/5d10e281e4b6d59fd0302ef06b488bf5dd938329",
-      "message": "Prepare fairweir 0.2.1 for board-stop refusals",
-      "date": "2026-12-31T19:23:15Z"
+      "sha": "4dd3334",
+      "url": "https://github.com/singhsamjot/fairweir/commit/4dd3334f69e01aef4c20ccf540ef6486c2f449e0",
+      "message": "Merge pull request #13 from singhsamjot/cursor/fix-share-hang-2136",
+      "date": "2026-12-31T21:45:51Z"
     },
     {
       "repo": "fairweir",
-      "sha": "9881313",
-      "url": "https://github.com/singhsamjot/fairweir/commit/98813134e859c5568f2a0ce96224a091dc1cddf1",
-      "message": "Merge pull request #10 from singhsamjot/cursor/board-stop-fence-7d86",
-      "date": "2026-12-31T19:16:50Z"
+      "sha": "6cec701",
+      "url": "https://github.com/singhsamjot/fairweir/commit/6cec70132ba50f320f4a9d38b99d5796813daf19",
+      "message": "Run HTTP handlers on platform threads so mock bursts do not stall",
+      "date": "2026-12-31T21:41:54Z"
     },
     {
       "repo": "fairweir",
-      "sha": "7d21845",
-      "url": "https://github.com/singhsamjot/fairweir/commit/7d21845e8f48dbb2d55b2db36567000a983360a9",
-      "message": "Refuse new work when the shared board stops",
-      "date": "2026-12-31T19:13:16Z"
+      "sha": "288f5d8",
+      "url": "https://github.com/singhsamjot/fairweir/commit/288f5d8bdce1ec045006d1dada494090e1a5c575",
+      "message": "Merge pull request #12 from singhsamjot/cursor/standby-takeover-2136",
+      "date": "2026-12-31T20:49:30Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "8151897",
+      "url": "https://github.com/singhsamjot/fairweir/commit/815189751f8dcf65fe5bb3a162f8dda2f82ef149",
+      "message": "Let a waiting standby take the fence when the board stops",
+      "date": "2026-12-31T20:45:32Z"
     }
   ]
 }

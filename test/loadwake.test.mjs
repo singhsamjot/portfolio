@@ -41,9 +41,10 @@ test('the vendored engine is loadwake v0.4.0', () => {
 
 test('the page names the v0.4.0 simulator and keeps the trace limits', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /This page runs the v0\.4\.0 simulator/);
-  assert.match(html, /Traces do not record concurrency, queue sizes or timeouts/);
-  assert.doesNotMatch(html, /v0\.3\.0/);
+  const section = html.match(/<article class="project" id="loadwake"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(section, /This page runs the v0\.4\.0 simulator/);
+  assert.match(section, /Traces do not record concurrency, queue sizes or timeouts/);
+  assert.doesNotMatch(section, /v0\.3\.0/);
 });
 
 test('retries multiply at each hop', () => {
