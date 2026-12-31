@@ -15,18 +15,22 @@ export function chartLabel(result) {
 
 export function chartSvg(result, durationMs) {
   const width = 640;
-  const height = 140;
+  const height = 148;
+  const padX = 18;
+  const padTop = 14;
+  const padBottom = 18;
+  const plotH = height - padTop - padBottom;
   const maxWait = Math.max(40_000, ...result.points.map((p) => p.wait), 1);
   const marks = result.points
     .map((point) => {
-      const x = ((point.at / durationMs) * width).toFixed(1);
-      const y = (height - 8 - (Math.min(point.wait, maxWait) / maxWait) * (height - 16)).toFixed(1);
+      const x = (padX + (point.at / durationMs) * (width - padX * 2)).toFixed(1);
+      const y = (padTop + plotH - (Math.min(point.wait, maxWait) / maxWait) * plotH).toFixed(1);
       return point.ok
         ? `<circle cx="${x}" cy="${y}" r="4.5"/>`
         : `<path d="M${x} ${y}l-5-5m0 5l5-5" />`;
     })
     .join('');
-  return `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${escape(chartLabel(result))}"><line x1="0" y1="${height - 8}" x2="${width}" y2="${height - 8}"/>${marks}</svg>`;
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(chartLabel(result))}"><line x1="${padX}" y1="${height - padBottom}" x2="${width - padX}" y2="${height - padBottom}"/>${marks}</svg>`;
 }
 
 export function rowHtml(result, durationMs) {
@@ -40,7 +44,11 @@ export function rowHtml(result, durationMs) {
         <div><dt>batch answered</dt><dd data-batch>${result.batchAnswered}</dd></div>
         <div><dt>refusals (429)</dt><dd data-refusals>${result.refusals}</dd></div>
       </dl>
-      <div class="fw-chart" data-chart>${chartSvg(result, durationMs)}</div>
+      <div class="fw-chart-block">
+        <div class="fw-y" aria-hidden="true"><span>Long wait</span><span>Short wait</span></div>
+        <div class="fw-chart" data-chart>${chartSvg(result, durationMs)}</div>
+        <p class="fw-x">Each mark is one chat request. Crosses failed.</p>
+      </div>
     </section>`;
 }
 

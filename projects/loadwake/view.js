@@ -43,7 +43,7 @@ export function loadPath(values, max) {
   return values
     .map((v, i) => {
       const h = Math.min(1, v / max) * HEIGHT;
-      return h > 0 ? `M${(i * width).toFixed(1)} 0h${(width * 0.6).toFixed(1)}v${h.toFixed(1)}h-${(width * 0.6).toFixed(1)}z` : '';
+      return h > 0 ? `M${(i * width).toFixed(1)} ${HEIGHT}h${(width * 0.6).toFixed(1)}v${(-h).toFixed(1)}h-${(width * 0.6).toFixed(1)}z` : '';
     })
     .join('');
 }
@@ -94,22 +94,29 @@ export function demoHtml(r, url) {
       <p class="lw-story" data-story>${scenario.story}</p>
     </div>
     <div class="lw-verdict">
+      <p class="lw-status" data-status-label>${isDown(r) ? 'Stays down' : 'Recovered'}</p>
       <p class="lw-title" data-title>${title}</p>
       <p data-detail>${detail}</p>
     </div>
   </div>
 
   <figure class="lw-chart" role="img" aria-label="${chartLabel(r)}" style="--from:${x(r.faultStart)};--to:${x(r.faultEnd)}">
-    <div class="lw-fault"><span>Slowdown</span></div>
-    <div class="lw-plot">
-      <svg viewBox="0 0 1000 ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"><path class="lw-line" data-success d="${successPath(r.success)}"/></svg>
-      <span class="lw-axis lw-axis-top">100% of requests succeed</span>
-      <span class="lw-axis lw-axis-bottom">0%</span>
+    <div class="lw-chart-head wrap">
+      <p>Success rate over the run. The shaded band is the slowdown.</p>
+      <p class="lw-load-label" data-load-label>${loadLabel(r)}</p>
     </div>
-    <div class="lw-load">
-      <svg viewBox="0 0 1000 ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"><path class="lw-bars" data-load d="${loadPath(r.load, loadScale(r))}"/></svg>
+    <div class="lw-chart-frame wrap">
+      <div class="lw-y" aria-hidden="true"><span>100%</span><span>0%</span></div>
+      <div class="lw-plot-stack">
+        <div class="lw-plot">
+          <div class="lw-fault" aria-hidden="true"></div>
+          <svg viewBox="0 0 1000 ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"><path class="lw-line" data-success d="${successPath(r.success)}"/></svg>
+        </div>
+        <div class="lw-load">
+          <svg viewBox="0 0 1000 ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"><path class="lw-bars" data-load d="${loadPath(r.load, loadScale(r))}"/></svg>
+        </div>
+      </div>
     </div>
-    <p class="lw-load-label wrap" data-load-label>${loadLabel(r)}</p>
   </figure>
 
   <fieldset class="lw-controls wrap" disabled>

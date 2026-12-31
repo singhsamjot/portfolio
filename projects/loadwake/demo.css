@@ -1,23 +1,12 @@
 .lw {
-  --field: #ff6a45;
-  --ink: #111;
-  --rule: rgb(17 17 17 / 0.28);
-  color-scheme: light;
+  --plot: light-dark(#f8fafc, #10161d);
+  --line-ink: light-dark(#1e293b, #dbe4ee);
+  --fault: light-dark(#dbe7ff, #243044);
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
   color: var(--ink);
-  background: var(--field);
-  display: flex;
-  flex-direction: column;
-  padding-block: clamp(1.5rem, 2.5vw, 2rem);
-  transition: background-color 0.35s;
-}
-
-.lw[data-state='up'] {
-  --field: #8fbcff;
-}
-
-.lw ::selection {
-  background: var(--ink);
-  color: var(--field);
+  background: var(--surface);
 }
 
 .lw fieldset {
@@ -28,17 +17,20 @@
 
 .lw .wrap {
   width: 100%;
+  padding: 0;
 }
 
 .lw-top {
   display: grid;
-  gap: 1.5rem 3rem;
+  gap: 1.1rem 2rem;
 }
 
-.lw .lw-scenarios {
+.lw-scenarios {
   display: inline-flex;
-  border: 1.5px solid var(--ink);
-  border-radius: 99px;
+  padding: 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .lw-scenarios label {
@@ -55,136 +47,185 @@
 
 .lw-scenarios span {
   display: block;
-  padding: 0.5rem 1.1rem;
-  border-radius: 99px;
-  font-weight: 600;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 650;
   line-height: 1.4;
 }
 
 .lw-scenarios input:checked + span {
   background: var(--ink);
-  color: var(--field);
+  color: var(--bg);
 }
 
 .lw-scenarios input:focus-visible + span {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .lw-story {
-  max-width: 46ch;
-  margin-top: 0.9rem;
+  max-width: 42ch;
+  margin-top: 0.85rem;
+  color: var(--muted);
+}
+
+.lw-verdict {
+  display: grid;
+  gap: 0.55rem;
+  align-content: start;
+}
+
+.lw-status {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bad) 14%, var(--surface));
+  color: var(--bad);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lw[data-state='up'] .lw-status {
+  background: color-mix(in srgb, var(--ok) 14%, var(--surface));
+  color: var(--ok);
 }
 
 .lw-title {
-  font-size: clamp(2.5rem, 1.2rem + 5vw, 5.25rem);
-  font-stretch: 112%;
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 .lw-verdict p:last-child {
-  max-width: 60ch;
-  min-height: 3lh;
-  margin-top: 0.75rem;
+  max-width: 52ch;
+  color: var(--muted);
 }
 
-/* The chart runs edge to edge. */
-
 .lw-chart {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+.lw-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.lw-chart-frame {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.lw-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: clamp(10rem, 24vh, 14rem);
+  padding-block: 0.35rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lw-plot-stack {
+  min-width: 0;
+}
+
+.lw-plot,
+.lw-load {
   position: relative;
-  margin-top: 1.75rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--plot);
+}
+
+.lw-plot {
+  height: clamp(10rem, 24vh, 14rem);
+  border-radius: 10px 10px 0 0;
+}
+
+.lw-load {
+  height: 4.25rem;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
 }
 
 .lw-chart svg {
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.lw-plot {
-  position: relative;
-  height: clamp(9rem, 22vh, 15rem);
-  border-bottom: 1.5px solid var(--ink);
+.lw-plot svg {
+  padding: 6px 0;
+  box-sizing: border-box;
 }
 
 .lw-line {
   fill: none;
-  stroke: var(--ink);
-  stroke-width: 4;
+  stroke: var(--accent);
+  stroke-width: 2.5;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-.lw-axis {
-  position: absolute;
-  right: var(--gutter);
-  font-size: 0.875rem;
-}
-
-.lw-axis-top {
-  top: 0.5rem;
-}
-
-.lw-axis-bottom {
-  bottom: 0.4rem;
+.lw-bars {
+  fill: color-mix(in srgb, var(--line-ink) 72%, transparent);
 }
 
 .lw-fault {
   position: absolute;
-  inset-block: 0 2rem;
+  inset-block: 0;
   left: var(--from);
   width: calc(var(--to) - var(--from));
-  background: rgb(17 17 17 / 0.13);
-  transition:
-    left 0.26s,
-    width 0.26s;
+  background: var(--fault);
+  pointer-events: none;
 }
 
-.lw-fault span {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.6rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.lw-load {
-  height: 4.5rem;
-}
-
-.lw-bars {
-  fill: var(--ink);
-}
 
 .lw-load-label {
-  height: 2rem;
-  padding-top: 0.5rem;
+  color: var(--muted);
   font-size: 0.875rem;
 }
 
-/* Controls */
-
-.lw .lw-controls {
+.lw-controls {
   display: grid;
-  gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
-  margin-top: 1.5rem;
-  padding-inline: var(--gutter);
+  gap: 0.85rem;
+}
+
+.lw-switch,
+.lw-slider {
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .lw-switch {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.85rem;
   line-height: 1.3;
   cursor: pointer;
 }
 
 .lw-switch small {
   display: block;
-  font-size: 0.9375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .lw-switch input {
@@ -194,11 +235,12 @@
 
 .lw-track {
   flex: none;
-  width: 3.75rem;
-  height: 2.125rem;
-  padding: 0.25rem;
-  border: 1.5px solid var(--ink);
+  width: 2.9rem;
+  height: 1.65rem;
+  padding: 0.18rem;
+  border: 1px solid var(--line);
   border-radius: 99px;
+  background: var(--surface);
 }
 
 .lw-track::before {
@@ -207,35 +249,39 @@
   height: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--ink);
-  transition: transform 0.18s;
+  background: var(--muted);
+  transition: transform 0.18s, background-color 0.18s;
 }
 
 .lw-switch input:checked + .lw-track {
-  background: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .lw-switch input:checked + .lw-track::before {
-  background: var(--field);
-  transform: translateX(1.625rem);
+  background: var(--accent-ink);
+  transform: translateX(1.15rem);
 }
 
 .lw-switch input:focus-visible + .lw-track {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .lw-slider {
   display: grid;
   grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.75rem;
 }
 
 .lw-slider label,
 .lw-slider output {
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 650;
 }
 
 .lw-slider output {
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -243,80 +289,78 @@
   grid-column: 1 / -1;
   appearance: none;
   width: 100%;
-  height: 2rem;
-  background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat;
-  cursor: grab;
-}
-
-.lw-slider input:active {
-  cursor: grabbing;
+  height: 1.5rem;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 0.4rem no-repeat;
+  cursor: pointer;
 }
 
 .lw-slider input::-webkit-slider-thumb {
   appearance: none;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--surface);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .lw-slider input::-moz-range-thumb {
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid var(--surface);
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--accent);
 }
-
-/* Retry multiplication */
 
 .lw-foot {
   display: grid;
-  gap: 1.5rem 3rem;
-  margin-top: 2rem;
+  gap: 1rem 2rem;
 }
 
 .lw-hops {
   display: flex;
-  gap: clamp(0.75rem, 2vw, 2rem);
-  margin-top: 0.75rem;
+  gap: 0.75rem;
+  margin-top: 0.7rem;
 }
 
 .lw-hops li {
   flex: 1;
   min-width: 0;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
 .lw-hops b {
   display: block;
-  padding-bottom: 0.3rem;
-  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
-  font-stretch: 112%;
+  font-size: 1.25rem;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  background: linear-gradient(var(--ink), var(--ink)) left bottom / calc(4% + 96% * var(--size)) 4px no-repeat;
-  transition: background-size 0.26s;
 }
 
 .lw-hops span {
   display: block;
-  margin-top: 0.4rem;
-  font-size: 0.9375rem;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lw-foot > p {
-  max-width: 44ch;
+  max-width: 42ch;
+  color: var(--muted);
 }
 
 .lw-error,
 .lw noscript p {
-  margin-top: 1.5rem;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 @media (min-width: 40rem) {
-  .lw .lw-controls {
+  .lw-controls {
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -326,41 +370,13 @@
     grid-template-columns: 5fr 7fr;
   }
 
-  /* Controls sit above the chart so both fit on the first screen. The chart
-     isn't focusable, so keyboard order still matches what's on screen. */
-  .lw-chart {
-    order: 1;
-  }
-
-  .lw-foot,
-  .lw-error,
-  .lw noscript {
-    order: 2;
-  }
-
-  .lw .lw-controls {
+  .lw-controls {
     grid-template-columns: 1.3fr 1fr 1fr 1fr;
   }
 
   .lw-foot {
     grid-template-columns: 7fr 5fr;
     align-items: end;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .lw-plot svg,
-  .lw-load svg {
-    animation: lw-draw 1.4s cubic-bezier(0.4, 0, 0.2, 1) backwards;
-  }
-
-  @keyframes lw-draw {
-    from {
-      clip-path: inset(-5% 100% -5% 0);
-    }
-    to {
-      clip-path: inset(-5% 0 -5% 0);
-    }
   }
 }
 

@@ -4,7 +4,7 @@ The source of [singhsamjot.github.io/portfolio](https://singhsamjot.github.io/po
 
 ![Preview card: Samjot Singh, senior full-stack software engineer, above a chart of a system that fails and doesn't recover](assets/og.png)
 
-The first thing on the page is working software. It runs the engine from [loadwake](https://github.com/singhsamjot/loadwake), and visitors change a retry policy to bring a failing system back. The page turns from orange to blue when they succeed. Further down, [fairweir](https://github.com/singhsamjot/fairweir) compares three ways to share one rate limit. Those results are simulated, and fairweir has not been run against a real provider.
+The first thing on the page is working software. It runs the engine from [loadwake](https://github.com/singhsamjot/loadwake), and visitors change a retry policy to bring a failing system back. Further down, [fairweir](https://github.com/singhsamjot/fairweir) compares three ways to share one rate limit. Those results are simulated, and fairweir has not been run against a real provider.
 
 ## How it works
 
