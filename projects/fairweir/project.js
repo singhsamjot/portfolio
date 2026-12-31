@@ -12,7 +12,7 @@ export default {
   links: [
     { label: 'Source code', href: 'https://github.com/singhsamjot/fairweir' },
     { label: 'Lab', href: 'https://singhsamjot.github.io/fairweir/' },
-    { label: 'Release 0.2.0', href: 'https://github.com/singhsamjot/fairweir/releases/tag/v0.2.0' },
+    { label: 'Release 0.2.1', href: 'https://github.com/singhsamjot/fairweir/releases/tag/v0.2.1' },
     { label: 'How it works', href: 'https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md' },
   ],
 
@@ -27,13 +27,13 @@ export default {
     'fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.',
   ],
   command: [
-    'curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.2.0/fairweir.jar',
+    'curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.2.1/fairweir.jar',
     'java -jar fairweir.jar demo',
   ],
   decisions: [
     {
       title: 'One scheduler, three places',
-      text: 'The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.2.0 release.',
+      text: 'The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.2.1 release.',
     },
     {
       title: 'Charge for the scarcer limit',
@@ -45,7 +45,7 @@ export default {
     },
     {
       title: 'Open about its limits',
-      text: 'By default this version runs as one process. Several copies can share one quota through a host board. The board is still one process. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider.',
+      text: 'By default this version runs as one process. Several copies can share one quota through a host board. If the shared board stops, joining copies refuse new work. The board is still one process. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider.',
     },
   ],
 };

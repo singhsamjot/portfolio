@@ -1,6 +1,30 @@
 {
-  "fetchedAt": "2026-12-31T18:28:55.321Z",
+  "fetchedAt": "2026-12-31T19:34:12.202Z",
   "repos": [
+    {
+      "name": "fairweir",
+      "url": "https://github.com/singhsamjot/fairweir",
+      "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
+      "language": "Scala",
+      "pushedAt": "2026-12-31T19:30:49Z",
+      "release": {
+        "tag": "v0.2.1",
+        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.2.1"
+      },
+      "checks": {
+        "passed": true,
+        "url": "https://github.com/singhsamjot/fairweir/actions/runs/53025216542"
+      }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2026-12-31T18:42:53Z",
+      "release": null,
+      "checks": null
+    },
     {
       "name": "writemark",
       "url": "https://github.com/singhsamjot/writemark",
@@ -11,21 +35,6 @@
       "checks": {
         "passed": true,
         "url": "https://github.com/singhsamjot/writemark/actions/runs/53016643489"
-      }
-    },
-    {
-      "name": "fairweir",
-      "url": "https://github.com/singhsamjot/fairweir",
-      "description": "Share one LLM rate limit fairly between teams: a small OpenAI-compatible gateway with weighted fair queueing, in Scala 3",
-      "language": "Scala",
-      "pushedAt": "2026-12-31T18:06:22Z",
-      "release": {
-        "tag": "v0.2.0",
-        "url": "https://github.com/singhsamjot/fairweir/releases/tag/v0.2.0"
-      },
-      "checks": {
-        "passed": true,
-        "url": "https://github.com/singhsamjot/fairweir/actions/runs/53013441216"
       }
     },
     {
@@ -42,18 +51,37 @@
         "passed": true,
         "url": "https://github.com/singhsamjot/loadwake/actions/runs/53009385445"
       }
-    },
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2026-12-31T17:21:52Z",
-      "release": null,
-      "checks": null
     }
   ],
   "commits": [
+    {
+      "repo": "fairweir",
+      "sha": "2691fc7",
+      "url": "https://github.com/singhsamjot/fairweir/commit/2691fc7a29c4c80e3309745d0b6dd6b2beadca92",
+      "message": "Merge pull request #11 from singhsamjot/cursor/release-0.2.1-93f5",
+      "date": "2026-12-31T19:26:46Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "5d10e28",
+      "url": "https://github.com/singhsamjot/fairweir/commit/5d10e281e4b6d59fd0302ef06b488bf5dd938329",
+      "message": "Prepare fairweir 0.2.1 for board-stop refusals",
+      "date": "2026-12-31T19:23:15Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "9881313",
+      "url": "https://github.com/singhsamjot/fairweir/commit/98813134e859c5568f2a0ce96224a091dc1cddf1",
+      "message": "Merge pull request #10 from singhsamjot/cursor/board-stop-fence-7d86",
+      "date": "2026-12-31T19:16:50Z"
+    },
+    {
+      "repo": "fairweir",
+      "sha": "7d21845",
+      "url": "https://github.com/singhsamjot/fairweir/commit/7d21845e8f48dbb2d55b2db36567000a983360a9",
+      "message": "Refuse new work when the shared board stops",
+      "date": "2026-12-31T19:13:16Z"
+    },
     {
       "repo": "writemark",
       "sha": "bca5809",
@@ -67,34 +95,6 @@
       "url": "https://github.com/singhsamjot/fairweir/commit/f53e971ad98714cdd33565a1a1c94ba75bc8d478",
       "message": "Merge pull request #9 from singhsamjot/cursor/release-0.2.0-c17d",
       "date": "2026-12-31T18:03:04Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "1bf0ac9",
-      "url": "https://github.com/singhsamjot/fairweir/commit/1bf0ac95b14b3f16ab667b561b92275fb893232e",
-      "message": "Prepare fairweir 0.2.0 for shared-quota support",
-      "date": "2026-12-31T18:00:31Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "d244262",
-      "url": "https://github.com/singhsamjot/fairweir/commit/d244262f2ced56b0b89c004bf961e98f56d1398c",
-      "message": "Merge pull request #8 from singhsamjot/cursor/multi-instance-quota-c17d",
-      "date": "2026-12-31T17:56:40Z"
-    },
-    {
-      "repo": "fairweir",
-      "sha": "225a3f4",
-      "url": "https://github.com/singhsamjot/fairweir/commit/225a3f45709b41840a2c2e346bcfaf9edf39f279",
-      "message": "Share one quota across several gateway copies",
-      "date": "2026-12-31T17:52:39Z"
-    },
-    {
-      "repo": "loadwake",
-      "sha": "1a8949f",
-      "url": "https://github.com/singhsamjot/loadwake/commit/1a8949fd0cbb839821c1a1645ca79c69ca65b5aa",
-      "message": "Merge pull request #7 from singhsamjot/cursor/release-0.4.0-7b40",
-      "date": "2026-12-31T17:34:27Z"
     }
   ]
 }

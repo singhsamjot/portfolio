@@ -72,7 +72,7 @@ npm run build && npm test
 `projects/fairweir/engine.js` is built from a tagged fairweir release. You need a JDK 21 and sbt:
 
 ```bash
-node scripts/vendor-fairweir.mjs v0.2.0
+node scripts/vendor-fairweir.mjs v0.2.1
 npm run build && npm test
 ```
 
