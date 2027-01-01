@@ -143,6 +143,10 @@
               <li><span class="finding-name">Destination logs rewrite</span><span>A destination logs rewrite is reported from the Collector export and is not a drop. A real filter drop stays a drop.</span></li>
               <li><span class="finding-name">Logs rewrite, then a filter</span><span>If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter.</span></li>
               <li><span class="finding-name">Identical logs</span><span>Two identical log records cannot be told apart. Two records that still share an identity after a rewrite cannot be told apart.</span></li>
+              <li><span class="finding-name">Logs identity rewrite</span><span>A logs identity rewrite is reported from the export, even without log_dedup.</span></li>
+              <li><span class="finding-name">Identity rewrite still exported</span><span>If this Collector still exported the rewritten record, the result is rewritten.</span></li>
+              <li><span class="finding-name">Identity rewrite, still untellable</span><span>If two records still cannot be told apart, the result says so.</span></li>
+              <li><span class="finding-name">Later identity-rewrite filter</span><span>If a later filter omits that rewritten record, that filter is named.</span></li>
               <li><span class="finding-name">log_dedup collapse</span><span>A log_dedup collapse is reported from the export.</span></li>
               <li><span class="finding-name">Replaced log_dedup record</span><span>A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export.</span></li>
               <li><span class="finding-name">Omitted log_dedup record</span><span>A distinguishable log record this Collector omitted is dropped and named log_dedup.</span></li>
