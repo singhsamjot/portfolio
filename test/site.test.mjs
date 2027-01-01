@@ -125,7 +125,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A route depending on request metadata is refused unless the replay carries that metadata/);
   assert.match(section, /A capture does not contain HTTP or gRPC headers/);
   assert.match(section, /also audits one logs pipeline/);
+  assert.match(section, /reported as rewritten when pinned otelcol-contrib 0\.167\.0 exported the record, not as a drop/);
+  assert.match(section, /A rewrite is not a drop/);
+  assert.match(section, /A real filter drop stays a drop/);
   assert.match(section, /Two identical log records cannot be told apart/);
+  assert.match(section, /Two records that still share an identity after a rewrite cannot be told apart/);
+  assert.match(section, /log_dedup stays for later/);
   assert.match(section, /A capture whose signal does not match the pipeline is refused/);
   assert.match(section, /also audits one logs routing connector/);
   assert.match(section, /names every destination that exported a log record/);
@@ -137,12 +142,14 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /Two identical copied logs cannot be told apart/);
   assert.match(section, /A logs route that depends on request metadata stays refused/);
   assert.match(section, /Logs metadata routes and metrics stay refused or uncovered/);
+  assert.match(section, /A mixed traces-and-logs audit stays refused/);
   assert.match(section, /Other connectors stay refused/);
   assert.doesNotMatch(section, /Logs action copy stays refused/);
   assert.doesNotMatch(section, /Logs routing and metrics stay uncovered/);
   assert.doesNotMatch(section, /identical routed logs can be told apart/i);
   assert.doesNotMatch(section, /identical copied logs can be told apart/i);
   assert.doesNotMatch(section, /identical log records can be told apart/i);
+  assert.doesNotMatch(section, /a rewrite is a drop/i);
   assert.doesNotMatch(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
   assert.match(section, /class="project project-plain"/);
   assert.doesNotMatch(section, /data-demo/);
