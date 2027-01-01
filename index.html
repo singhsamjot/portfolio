@@ -7,18 +7,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <title>Samjot Singh, senior full-stack software engineer</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Try loadwake and fairweir on the page. The fairweir results are simulated. writemark is a Java library for read-your-writes on PostgreSQL replicas. dropaudit replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped. lateflag is a local command that applies one admission policy to a fixture and then syncs scanner journals.">
+  <meta name="description" content="Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Each project has its own page. loadwake is at v0.4.0. The fairweir 0.3.0 results are simulated, and fairweir has not been run against a real provider.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <meta property="og:type" content="profile">
   <meta property="og:site_name" content="Samjot Singh">
   <meta property="og:title" content="Samjot Singh, senior full-stack software engineer">
-  <meta property="og:description" content="Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Try loadwake and fairweir on the page. The fairweir results are simulated. writemark is a Java library for read-your-writes on PostgreSQL replicas. dropaudit replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped. lateflag is a local command that applies one admission policy to a fixture and then syncs scanner journals.">
+  <meta property="og:description" content="Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Each project has its own page. loadwake is at v0.4.0. The fairweir 0.3.0 results are simulated, and fairweir has not been run against a real provider.">
   <meta property="og:url" content="https://singhsamjot.github.io/portfolio/">
   <meta property="og:image" content="https://singhsamjot.github.io/portfolio/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -27,355 +27,90 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="./assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/site.css">
-  <link rel="stylesheet" href="./projects/loadwake/demo.css">
-  <link rel="stylesheet" href="./projects/fairweir/demo.css">
   <script type="module" src="./assets/site.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://singhsamjot.github.io/portfolio/#person","name":"Samjot Singh","jobTitle":"Senior full-stack software engineer","url":"https://singhsamjot.github.io/portfolio/","email":"mailto:samjotsinghcode@gmail.com","sameAs":["https://github.com/singhsamjot","https://www.linkedin.com/in/samjot-singh-43363b293/"],"knowsAbout":["Distributed systems","Cloud infrastructure","AI-powered applications","Full-stack engineering","Scala","Java","Python","TypeScript","React"]},{"@type":"SoftwareSourceCode","name":"loadwake","description":"Finds the retry storms that keep a system down long after the original problem is gone.","codeRepository":"https://github.com/singhsamjot/loadwake","programmingLanguage":"TypeScript","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"fairweir","description":"Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.","codeRepository":"https://github.com/singhsamjot/fairweir","programmingLanguage":"Scala","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"writemark","description":"Lets a session read its own write from a PostgreSQL replica, or falls back to the primary.","codeRepository":"https://github.com/singhsamjot/writemark","programmingLanguage":"Java","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"dropaudit","description":"Replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped.","codeRepository":"https://github.com/singhsamjot/dropaudit","programmingLanguage":"Go","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"lateflag","description":"Applies one admission policy to a fixture of scans, then syncs the scanner journals.","codeRepository":"https://github.com/singhsamjot/lateflag","programmingLanguage":"Python","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://singhsamjot.github.io/portfolio/#person","name":"Samjot Singh","jobTitle":"Senior full-stack software engineer","url":"https://singhsamjot.github.io/portfolio/","email":"mailto:samjotsinghcode@gmail.com","sameAs":["https://github.com/singhsamjot","https://www.linkedin.com/in/samjot-singh-43363b293/"],"knowsAbout":["Distributed systems","Cloud infrastructure","AI-powered applications","Full-stack engineering","Scala","Java","Python","TypeScript","React"]},{"@type":"SoftwareSourceCode","name":"loadwake","description":"Finds the retry storms that keep a system down long after the original problem is gone.","url":"https://singhsamjot.github.io/portfolio/loadwake/","codeRepository":"https://github.com/singhsamjot/loadwake","programmingLanguage":"TypeScript","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"fairweir","description":"Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.","url":"https://singhsamjot.github.io/portfolio/fairweir/","codeRepository":"https://github.com/singhsamjot/fairweir","programmingLanguage":"Scala","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"writemark","description":"Lets a session read its own write from a PostgreSQL replica, or falls back to the primary.","url":"https://singhsamjot.github.io/portfolio/writemark/","codeRepository":"https://github.com/singhsamjot/writemark","programmingLanguage":"Java","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"dropaudit","description":"Replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped.","url":"https://singhsamjot.github.io/portfolio/dropaudit/","codeRepository":"https://github.com/singhsamjot/dropaudit","programmingLanguage":"Go","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}},{"@type":"SoftwareSourceCode","name":"lateflag","description":"Applies one admission policy to a fixture of scans, then syncs the scanner journals.","url":"https://singhsamjot.github.io/portfolio/lateflag/","codeRepository":"https://github.com/singhsamjot/lateflag","programmingLanguage":"Python","author":{"@id":"https://singhsamjot.github.io/portfolio/#person"}}]}</script>
 </head>
 <body>
-  <a class="skip" href="#work">Skip to projects</a>
+  
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./">Samjot Singh</a>
-      <nav aria-label="Page">
-        <a href="#work">Work</a>
-        <a href="#github">GitHub</a>
-        <a href="#contact">Contact</a>
+      
+      <nav class="site-nav" aria-label="Site">
+        <div class="nav-wide"><a href="./" aria-current="page">Home</a><a href="./loadwake/">loadwake</a><a href="./fairweir/">fairweir</a><a href="./writemark/">writemark</a><a href="./dropaudit/">dropaudit</a><a href="./lateflag/">lateflag</a><a href="#contact">Contact</a></div>
+        <details class="nav-narrow">
+          <summary>Menu</summary>
+          <div class="nav-panel"><a href="./" aria-current="page">Home</a><a href="./loadwake/">loadwake</a><a href="./fairweir/">fairweir</a><a href="./writemark/">writemark</a><a href="./dropaudit/">dropaudit</a><a href="./lateflag/">lateflag</a><a href="#contact">Contact</a></div>
+        </details>
       </nav>
     </div>
   </header>
   <div class="intro wrap">
+    <p class="kicker">Senior full-stack software engineer</p>
     <h1>Samjot Singh</h1>
     <p class="lede">Senior full-stack software engineer. I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.</p>
+    <p class="intro-note">Each project is on its own page. loadwake and fairweir keep their working demos there. The fairweir results are simulated.</p>
   </div>
 
-  <main>
-    <section id="work" aria-label="Projects">
-    <article class="project" id="loadwake" aria-labelledby="loadwake-name">
-      <header class="project-head wrap">
-        <h2 id="loadwake-name">loadwake</h2>
-        <p>Finds the retry storms that keep a system down long after the original problem is gone.</p>
-      </header>
-      <div class="demo-shell wrap"><div class="demo" data-demo="./projects/loadwake/demo.js">
-<div class="lw" data-state="down">
-  <div class="lw-top wrap">
-    <div>
-      <fieldset class="lw-scenarios" disabled>
-        <legend class="sr-only">System to simulate</legend>
-        <label><input type="radio" name="scenario" value="checkout" checked><span>Checkout</span></label>
-        <label><input type="radio" name="scenario" value="llm"><span>AI agent</span></label>
-      </fieldset>
-      <p class="lw-story" data-story>An online checkout calls a payment provider. The provider slows down for a few seconds, and every service in the chain retries. Change the retry policy to bring checkout back.</p>
-    </div>
-    <div class="lw-verdict">
-      <p class="lw-status" data-status-label>Stays down</p>
-      <p class="lw-title" data-title>It stays down.</p>
-      <p data-detail>The slowdown ended 63 s before the end of this run, and 0% of requests succeed. Retries keep the payment provider too busy to recover.</p>
-    </div>
-  </div>
-
-  <figure class="lw-chart" role="img" aria-label="Success rate over 90 s. It stays down. The slowdown ended 63 s before the end of this run, and 0% of requests succeed. Retries keep the payment provider too busy to recover. Traffic to the payment provider peaks at 4.8× normal." style="--from:16.67%;--to:30.00%">
-    <div class="lw-chart-head wrap">
-      <p>Success rate over the run. The shaded band is the slowdown.</p>
-      <p class="lw-load-label" data-load-label>Traffic to the payment provider, peaking at 4.8× normal</p>
-    </div>
-    <div class="lw-chart-frame wrap">
-      <div class="lw-y" aria-hidden="true"><span>100%</span><span>0%</span></div>
-      <div class="lw-plot-stack">
-        <div class="lw-plot">
-          <div class="lw-fault" aria-hidden="true"></div>
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="lw-line" data-success d="M0.0 0.0L8.4 0.0L16.8 0.0L25.2 0.0L33.6 0.0L42.0 0.0L50.4 0.0L58.8 0.0L67.2 0.0L75.6 0.0L84.0 0.0L92.4 0.0L100.8 0.0L109.2 0.0L117.6 0.0L126.1 0.0L134.5 0.0L142.9 0.0L151.3 0.0L159.7 0.0L168.1 89.9L176.5 100.0L184.9 100.0L193.3 100.0L201.7 100.0L210.1 100.0L218.5 100.0L226.9 100.0L235.3 100.0L243.7 100.0L252.1 100.0L260.5 100.0L268.9 100.0L277.3 100.0L285.7 100.0L294.1 100.0L302.5 100.0L310.9 100.0L319.3 100.0L327.7 100.0L336.1 100.0L344.5 100.0L352.9 100.0L361.3 100.0L369.7 100.0L378.2 100.0L386.6 100.0L395.0 100.0L403.4 100.0L411.8 100.0L420.2 100.0L428.6 100.0L437.0 100.0L445.4 100.0L453.8 100.0L462.2 100.0L470.6 100.0L479.0 100.0L487.4 100.0L495.8 100.0L504.2 100.0L512.6 100.0L521.0 100.0L529.4 100.0L537.8 100.0L546.2 100.0L554.6 100.0L563.0 100.0L571.4 100.0L579.8 100.0L588.2 100.0L596.6 100.0L605.0 100.0L613.4 100.0L621.8 100.0L630.3 100.0L638.7 100.0L647.1 100.0L655.5 100.0L663.9 100.0L672.3 100.0L680.7 100.0L689.1 100.0L697.5 100.0L705.9 100.0L714.3 100.0L722.7 100.0L731.1 100.0L739.5 100.0L747.9 100.0L756.3 100.0L764.7 100.0L773.1 100.0L781.5 100.0L789.9 100.0L798.3 100.0L806.7 100.0L815.1 100.0L823.5 100.0L831.9 100.0L840.3 100.0L848.7 100.0L857.1 100.0L865.5 100.0L873.9 100.0L882.4 100.0L890.8 100.0L899.2 100.0L907.6 100.0L916.0 100.0L924.4 100.0L932.8 100.0L941.2 100.0L949.6 100.0L958.0 100.0L966.4 100.0L974.8 100.0L983.2 100.0L991.6 100.0L1000.0 100.0"/></svg>
-        </div>
-        <div class="lw-load">
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="lw-bars" data-load d="M0.0 100h10.0v-20.0h-10.0zM16.7 100h10.0v-20.0h-10.0zM33.3 100h10.0v-20.0h-10.0zM50.0 100h10.0v-20.0h-10.0zM66.7 100h10.0v-20.0h-10.0zM83.3 100h10.0v-20.0h-10.0zM100.0 100h10.0v-20.0h-10.0zM116.7 100h10.0v-20.0h-10.0zM133.3 100h10.0v-20.0h-10.0zM150.0 100h10.0v-20.0h-10.0zM166.7 100h10.0v-95.5h-10.0zM183.3 100h10.0v-41.8h-10.0zM200.0 100h10.0v-24.5h-10.0zM216.7 100h10.0v-21.4h-10.0zM233.3 100h10.0v-3.9h-10.0zM250.0 100h10.0v-2.0h-10.0zM266.7 100h10.0v-0.8h-10.0zM316.7 100h10.0v-39.9h-10.0zM333.3 100h10.0v-64.1h-10.0zM350.0 100h10.0v-50.2h-10.0zM366.7 100h10.0v-51.8h-10.0zM383.3 100h10.0v-41.4h-10.0zM400.0 100h10.0v-39.9h-10.0zM416.7 100h10.0v-29.9h-10.0zM433.3 100h10.0v-28.6h-10.0zM450.0 100h10.0v-37.8h-10.0zM466.7 100h10.0v-38.2h-10.0zM483.3 100h10.0v-40.4h-10.0zM500.0 100h10.0v-33.6h-10.0zM516.7 100h10.0v-35.7h-10.0zM533.3 100h10.0v-36.3h-10.0zM550.0 100h10.0v-38.0h-10.0zM566.7 100h10.0v-38.8h-10.0zM583.3 100h10.0v-39.2h-10.0zM600.0 100h10.0v-36.7h-10.0zM616.7 100h10.0v-36.9h-10.0zM633.3 100h10.0v-38.5h-10.0zM650.0 100h10.0v-36.5h-10.0zM666.7 100h10.0v-34.0h-10.0zM683.3 100h10.0v-31.4h-10.0zM700.0 100h10.0v-33.6h-10.0zM716.7 100h10.0v-40.1h-10.0zM733.3 100h10.0v-32.2h-10.0zM750.0 100h10.0v-38.5h-10.0zM766.7 100h10.0v-34.4h-10.0zM783.3 100h10.0v-36.7h-10.0zM800.0 100h10.0v-37.1h-10.0zM816.7 100h10.0v-37.3h-10.0zM833.3 100h10.0v-39.2h-10.0zM850.0 100h10.0v-35.2h-10.0zM866.7 100h10.0v-37.1h-10.0zM883.3 100h10.0v-35.3h-10.0zM900.0 100h10.0v-32.9h-10.0zM916.7 100h10.0v-37.1h-10.0zM933.3 100h10.0v-36.9h-10.0zM950.0 100h10.0v-36.3h-10.0zM966.7 100h10.0v-38.4h-10.0zM983.3 100h10.0v-35.3h-10.0z"/></svg>
-        </div>
+  <main id="main">
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Projects</h2>
+        <p>Five open-source tools. Open a project for the writeup, the limits, and the source.</p>
       </div>
-    </div>
-  </figure>
-
-  <fieldset class="lw-controls wrap" disabled>
-    <legend class="sr-only">Retry policy and conditions</legend>
-    <label class="lw-switch">
-      <input type="checkbox" role="switch" name="budget">
-      <span class="lw-track" aria-hidden="true"></span>
-      <span><b>Retry budget</b><small>Cap retries at 10% of traffic</small></span>
-    </label>
-      <div class="lw-slider">
-        <label for="lw-retries">Retries per call</label>
-        <output for="lw-retries" data-out="retries">3</output>
-        <input type="range" id="lw-retries" name="retries" min="0" max="5" step="1" value="3">
-      </div>
-      <div class="lw-slider">
-        <label for="lw-fault">Slowdown</label>
-        <output for="lw-fault" data-out="fault">12 s</output>
-        <input type="range" id="lw-fault" name="fault" min="2" max="30" step="1" value="12">
-      </div>
-      <div class="lw-slider">
-        <label for="lw-rps">Requests</label>
-        <output for="lw-rps" data-out="rps">110/s</output>
-        <input type="range" id="lw-rps" name="rps" min="60" max="130" step="5" value="110">
-      </div>
-  </fieldset>
-
-  <div class="lw-foot wrap">
-    <div>
-      <h3>How far retries can multiply traffic at each service</h3>
-      <ol class="lw-hops" data-hops><li style="--size:0.333"><b>4×</b><span>api</span></li><li style="--size:0.667"><b>16×</b><span>payments</span></li><li style="--size:1.000"><b>64×</b><span>provider</span></li></ol>
-    </div>
-    <p>Every change reruns loadwake's own engine in your browser. <a data-full href="https://singhsamjot.github.io/loadwake/#t=pZNRjpswEIbffYo5QBMBgWzit55gpV31ABMztKM1Nh2baNPTrzCQsCTaquqb5wf__v4Z22FLGswvMm--j6qmYIS7yN5peI1eqBHv4vUHMGgtu5_gpSYJ36DDS0suBkBXA84ldOLPXJNslbFMLmoFIF3QkOeZguQySADRa8COxzW35PuoYRdSLRSFKWjYpfKE5s03jYYia4MKJGc2FAYb7Hh0M96ZXoScuWgoD0n73VNPGo77LJUW4_g5H1zSJrQ2jPsBNoloTDdJC7Dipq3g7gGXfnOX_tdx5HqQdVcss-7LVdai-lvWTX26h6uyW5Cv-fIl36Y-PUAsyiVieViPo0gOc6ceGXyaZ7WeZ_HFPOfreB8x31b_lHB2esCXf55BtuLbz3xnFMYTW44XDdm2VIHb3mJ6cwqg7mVcwzEbNgSiWsOTAmiwt3NnNjA9gLtwIaIMwa65bob59bYZ7NBMAMWkXUlL1XnL5jKc1OL797az3LCZTA6j-iOy5T-Tlm2Tyu6FjD-TJN9jlZjZPjsNJOJFfQA">Open this setup in the full simulator</a></p>
-  </div>
-  <p class="sr-only" role="status" data-status></p>
-  <p class="lw-error wrap" data-error hidden>The simulator couldn't start in this browser. <a href="https://singhsamjot.github.io/loadwake/">Try the full demo instead</a>.</p>
-  <noscript><p class="wrap">Turn on JavaScript to change the retry policy. The chart shows a real run with three retries and no budget.</p></noscript>
-</div></div></div>
-      <div class="project-body wrap">
-        <div class="summary">
-          <p>A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.</p>
-          <p>loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https://github.com/singhsamjot/loadwake &#38;&#38; cd loadwake
-npm ci &#38;&#38; npm link
-loadwake import examples/traces/checkout.jsonl --out topology.yaml
-loadwake simulate examples/checkout.yaml
-loadwake fix examples/checkout.yaml</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/loadwake">Source code</a>
-          <a href="https://singhsamjot.github.io/loadwake/">Full simulator</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/architecture.md">Architecture notes</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-traces.md">Importing traces</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-metrics.md">Importing metrics</a></p>
-          <p class="stack"><span>TypeScript</span><span>React</span><span>Web Workers</span><span>Vitest</span><span>Docker</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h3>Design decisions</h3>
-          <dl>
-            <div><dt>Every policy faces the same traffic</dt><dd>Request arrivals draw from their own seeded random stream. Two retry policies tested on one seed see identical requests, so any difference in the result comes from the policy.</dd></div>
-            <div><dt>One engine behind every interface</dt><dd>The command line, the library and the browser demo call the same pure functions. The engine does no I/O and has one runtime dependency, a YAML parser. This page runs it in a Web Worker.</dd></div>
-            <div><dt>The smallest fix that works</dt><dd>loadwake simulates candidate changes from least to most invasive and recommends the first that restores recovery. If none works alone, it searches for a combination and drops the parts it turns out not to need.</dd></div>
-            <div><dt>Open about its limits</dt><dd>It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
-
-    <article class="project" id="fairweir" aria-labelledby="fairweir-name">
-      <header class="project-head wrap">
-        <h2 id="fairweir-name">fairweir</h2>
-        <p>Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.</p>
-      </header>
-      <div class="demo-shell wrap"><div class="demo" data-demo="./projects/fairweir/demo.js">
-<div class="fw">
-  <p class="fw-note wrap">These results are simulated. fairweir has not been run against a real provider.</p>
-  <div class="fw-top wrap">
-    <fieldset class="fw-presets" disabled>
-      <legend class="sr-only">Example traffic</legend>
-      <label><input type="radio" name="preset" value="flood" checked><span>Batch flood</span></label>
-      <label><input type="radio" name="preset" value="weighted"><span>Flood, chat weighted 4 : 1</span></label>
-      <label><input type="radio" name="preset" value="small"><span>Small chat requests</span></label>
-      <label><input type="radio" name="preset" value="room"><span>Room for everyone</span></label>
-      <label><input type="radio" name="preset" value="chat"><span>Too much chat</span></label>
-    </fieldset>
-    <p class="fw-verdict" data-verdict>Straight to the provider, 28 of 33 chat requests failed. One shared queue answered them all, but made them wait up to about 26.6 s. With fairweir, all 33 were answered, 95% of them within 2.4 s.</p>
-  </div>
-  <fieldset class="fw-controls wrap" disabled>
-    <legend class="sr-only">Traffic</legend>
-      <div class="fw-slider">
-        <label for="fw-quota">Provider quota</label>
-        <output for="fw-quota" data-out="quota">120k tokens/min</output>
-        <input type="range" id="fw-quota" name="quota" min="30000" max="600000" step="10000" value="120000">
-      </div>
-      <div class="fw-slider">
-        <label for="fw-workers">Batch workers</label>
-        <output for="fw-workers" data-out="workers">24 at a time</output>
-        <input type="range" id="fw-workers" name="workers" min="0" max="60" step="1" value="24">
-      </div>
-      <div class="fw-slider">
-        <label for="fw-batch">Batch request size</label>
-        <output for="fw-batch" data-out="batch">~2000 tokens</output>
-        <input type="range" id="fw-batch" name="batch" min="200" max="6000" step="100" value="2000">
-      </div>
-      <div class="fw-slider">
-        <label for="fw-rate">Chat requests</label>
-        <output for="fw-rate" data-out="rate">12 a minute</output>
-        <input type="range" id="fw-rate" name="rate" min="1" max="60" step="1" value="12">
-      </div>
-      <div class="fw-slider">
-        <label for="fw-chat">Chat request size</label>
-        <output for="fw-chat" data-out="chat">~2000 tokens</output>
-        <input type="range" id="fw-chat" name="chat" min="200" max="6000" step="100" value="2000">
-      </div>
-      <div class="fw-slider">
-        <label for="fw-weight">Chat weight in fairweir</label>
-        <output for="fw-weight" data-out="weight">1 : 1</output>
-        <input type="range" id="fw-weight" name="weight" min="1" max="8" step="1" value="1">
-      </div>
-  </fieldset>
-  <div class="fw-results wrap" data-results>
-    <section class="fw-row" data-row="Direct">
-      <h3>Straight to the provider</h3>
-      <dl>
-        <div><dt>chat answered</dt><dd data-answered>5 of 33</dd></div>
-        <div><dt>95% of those waited under</dt><dd data-wait>1.2 s</dd></div>
-        <div><dt>batch answered</dt><dd data-batch>278</dd></div>
-        <div><dt>refusals (429)</dt><dd data-refusals>6539</dd></div>
-      </dl>
-      <div class="fw-chart-block">
-        <div class="fw-y" aria-hidden="true"><span>Long wait</span><span>Short wait</span></div>
-        <div class="fw-chart" data-chart><svg viewBox="0 0 640 148" role="img" aria-label="Straight to the provider: 5 of 33 chat requests answered. Each mark is one chat request, placed by how long it waited."><line x1="18" y1="130" x2="622" y2="130"/><path d="M37.2 125.9l-5-5m0 5l5-5" /><circle cx="60.5" cy="129.3" r="4.5"/><path d="M65.7 124.4l-5-5m0 5l5-5" /><path d="M91.5 126.2l-5-5m0 5l5-5" /><path d="M96.6 127.1l-5-5m0 5l5-5" /><path d="M98.6 127.1l-5-5m0 5l5-5" /><path d="M116.1 126.2l-5-5m0 5l5-5" /><path d="M185.0 126.3l-5-5m0 5l5-5" /><path d="M189.1 126.7l-5-5m0 5l5-5" /><path d="M215.2 126.6l-5-5m0 5l5-5" /><circle cx="230.2" cy="130.0" r="4.5"/><path d="M234.2 123.0l-5-5m0 5l5-5" /><path d="M305.6 122.6l-5-5m0 5l5-5" /><path d="M310.2 123.0l-5-5m0 5l5-5" /><path d="M334.1 122.3l-5-5m0 5l5-5" /><path d="M370.5 125.7l-5-5m0 5l5-5" /><path d="M384.5 123.4l-5-5m0 5l5-5" /><path d="M388.2 125.9l-5-5m0 5l5-5" /><path d="M403.9 125.7l-5-5m0 5l5-5" /><path d="M422.8 126.3l-5-5m0 5l5-5" /><path d="M447.2 124.9l-5-5m0 5l5-5" /><circle cx="448.6" cy="129.7" r="4.5"/><path d="M459.2 126.1l-5-5m0 5l5-5" /><path d="M467.1 126.7l-5-5m0 5l5-5" /><path d="M477.8 123.8l-5-5m0 5l5-5" /><path d="M496.3 122.1l-5-5m0 5l5-5" /><circle cx="550.6" cy="126.4" r="4.5"/><path d="M555.6 125.6l-5-5m0 5l5-5" /><path d="M572.6 123.8l-5-5m0 5l5-5" /><path d="M592.9 125.4l-5-5m0 5l5-5" /><path d="M599.1 123.7l-5-5m0 5l5-5" /><circle cx="599.1" cy="129.8" r="4.5"/><path d="M600.1 126.1l-5-5m0 5l5-5" /></svg></div>
-        <p class="fw-x">Each mark is one chat request. Crosses failed.</p>
-      </div>
-    </section>
-    <section class="fw-row" data-row="SharedQueue">
-      <h3>One shared queue</h3>
-      <dl>
-        <div><dt>chat answered</dt><dd data-answered>33 of 33</dd></div>
-        <div><dt>95% of those waited under</dt><dd data-wait>26.6 s</dd></div>
-        <div><dt>batch answered</dt><dd data-batch>178</dd></div>
-        <div><dt>refusals (429)</dt><dd data-refusals>0</dd></div>
-      </dl>
-      <div class="fw-chart-block">
-        <div class="fw-y" aria-hidden="true"><span>Long wait</span><span>Short wait</span></div>
-        <div class="fw-chart" data-chart><svg viewBox="0 0 640 148" role="img" aria-label="One shared queue: 33 of 33 chat requests answered. Each mark is one chat request, placed by how long it waited."><line x1="18" y1="130" x2="622" y2="130"/><circle cx="37.2" cy="81.3" r="4.5"/><circle cx="60.5" cy="77.5" r="4.5"/><circle cx="65.7" cy="69.2" r="4.5"/><circle cx="91.5" cy="64.8" r="4.5"/><circle cx="96.6" cy="59.8" r="4.5"/><circle cx="98.6" cy="58.6" r="4.5"/><circle cx="116.1" cy="59.9" r="4.5"/><circle cx="185.0" cy="55.5" r="4.5"/><circle cx="189.1" cy="52.8" r="4.5"/><circle cx="215.2" cy="60.7" r="4.5"/><circle cx="230.2" cy="61.3" r="4.5"/><circle cx="234.2" cy="61.3" r="4.5"/><circle cx="305.6" cy="61.1" r="4.5"/><circle cx="310.2" cy="59.2" r="4.5"/><circle cx="334.1" cy="64.8" r="4.5"/><circle cx="370.5" cy="67.0" r="4.5"/><circle cx="384.5" cy="63.4" r="4.5"/><circle cx="388.2" cy="57.0" r="4.5"/><circle cx="403.9" cy="54.4" r="4.5"/><circle cx="422.8" cy="60.9" r="4.5"/><circle cx="447.2" cy="57.2" r="4.5"/><circle cx="448.6" cy="55.7" r="4.5"/><circle cx="459.2" cy="57.2" r="4.5"/><circle cx="467.1" cy="56.0" r="4.5"/><circle cx="477.8" cy="53.8" r="4.5"/><circle cx="496.3" cy="51.5" r="4.5"/><circle cx="550.6" cy="58.6" r="4.5"/><circle cx="555.6" cy="53.4" r="4.5"/><circle cx="572.6" cy="56.7" r="4.5"/><circle cx="592.9" cy="61.1" r="4.5"/><circle cx="599.1" cy="59.8" r="4.5"/><circle cx="599.1" cy="57.6" r="4.5"/><circle cx="600.1" cy="55.7" r="4.5"/></svg></div>
-        <p class="fw-x">Each mark is one chat request. Crosses failed.</p>
-      </div>
-    </section>
-    <section class="fw-row fw-own" data-row="Fair">
-      <h3>fairweir</h3>
-      <dl>
-        <div><dt>chat answered</dt><dd data-answered>33 of 33</dd></div>
-        <div><dt>95% of those waited under</dt><dd data-wait>2.4 s</dd></div>
-        <div><dt>batch answered</dt><dd data-batch>173</dd></div>
-        <div><dt>refusals (429)</dt><dd data-refusals>0</dd></div>
-      </dl>
-      <div class="fw-chart-block">
-        <div class="fw-y" aria-hidden="true"><span>Long wait</span><span>Short wait</span></div>
-        <div class="fw-chart" data-chart><svg viewBox="0 0 640 148" role="img" aria-label="fairweir: 33 of 33 chat requests answered. Each mark is one chat request, placed by how long it waited."><line x1="18" y1="130" x2="622" y2="130"/><circle cx="37.2" cy="128.4" r="4.5"/><circle cx="60.5" cy="129.3" r="4.5"/><circle cx="65.7" cy="128.0" r="4.5"/><circle cx="91.5" cy="129.4" r="4.5"/><circle cx="96.6" cy="127.5" r="4.5"/><circle cx="98.6" cy="126.5" r="4.5"/><circle cx="116.1" cy="130.0" r="4.5"/><circle cx="185.0" cy="129.2" r="4.5"/><circle cx="189.1" cy="128.0" r="4.5"/><circle cx="215.2" cy="128.3" r="4.5"/><circle cx="230.2" cy="129.1" r="4.5"/><circle cx="234.2" cy="126.8" r="4.5"/><circle cx="305.6" cy="129.9" r="4.5"/><circle cx="310.2" cy="126.5" r="4.5"/><circle cx="334.1" cy="127.8" r="4.5"/><circle cx="370.5" cy="128.4" r="4.5"/><circle cx="384.5" cy="129.7" r="4.5"/><circle cx="388.2" cy="130.0" r="4.5"/><circle cx="403.9" cy="127.5" r="4.5"/><circle cx="422.8" cy="127.9" r="4.5"/><circle cx="447.2" cy="129.3" r="4.5"/><circle cx="448.6" cy="125.5" r="4.5"/><circle cx="459.2" cy="129.0" r="4.5"/><circle cx="467.1" cy="129.0" r="4.5"/><circle cx="477.8" cy="129.4" r="4.5"/><circle cx="496.3" cy="129.0" r="4.5"/><circle cx="550.6" cy="128.7" r="4.5"/><circle cx="555.6" cy="127.3" r="4.5"/><circle cx="572.6" cy="128.6" r="4.5"/><circle cx="592.9" cy="130.0" r="4.5"/><circle cx="599.1" cy="128.8" r="4.5"/><circle cx="599.1" cy="123.0" r="4.5"/><circle cx="600.1" cy="121.1" r="4.5"/></svg></div>
-        <p class="fw-x">Each mark is one chat request. Crosses failed.</p>
-      </div>
-    </section>
-  </div>
-  <p class="fw-foot wrap">Each change reruns the scheduler from fairweir 0.3.0 in your browser. <a data-full href="https://singhsamjot.github.io/fairweir/#quota=120000&workers=24&batch=2000&rate=12&chat=2000&weight=1">Open this setup in the lab</a></p>
-  <p class="sr-only" role="status" data-status></p>
-  <p class="fw-error wrap" data-error hidden>The simulation couldn't start in this browser. <a href="https://singhsamjot.github.io/fairweir/">Try the lab instead</a>.</p>
-  <noscript><p class="wrap">Turn on JavaScript to change the traffic. The charts show a simulated run of the default batch flood.</p></noscript>
-</div></div></div>
-      <div class="project-body wrap">
-        <div class="summary">
-          <p>LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.</p>
-          <p>fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run fairweir"><code>curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.3.0/fairweir.jar
-java -jar fairweir.jar demo</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/fairweir">Source code</a>
-          <a href="https://singhsamjot.github.io/fairweir/">Lab</a>
-          <a href="https://github.com/singhsamjot/fairweir/releases/tag/v0.3.0">Release 0.3.0</a>
-          <a href="https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md">How it works</a></p>
-          <p class="stack"><span>Scala 3</span><span>Scala.js</span><span>Java 21</span><span>Docker</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h3>Design decisions</h3>
-          <dl>
-            <div><dt>One scheduler, three places</dt><dd>The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.3.0 release.</dd></div>
-            <div><dt>Charge for the scarcer limit</dt><dd>When a pool limits both tokens and requests, a request is charged for whichever it uses more of. A team sending many tiny requests cannot take every slot while looking cheap.</dd></div>
-            <div><dt>An idle share is not saved up</dt><dd>A team that comes back from idle starts level with the others. It is served promptly, and it cannot claim the time it was away. If the next request needs more tokens than are left, everyone waits, so small requests cannot starve large ones.</dd></div>
-            <div><dt>Open about its limits</dt><dd>By default this version runs as one process. Several copies can share one quota through a host board. A waiting standby can take the fence after the active board stops. Joining copies refuse new work while no board is reachable. The fence is a file lock and a ledger on one host. Issue 1 stays open. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider. No container image is published.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
-
-    <article class="project project-plain" id="writemark" aria-labelledby="writemark-name">
-      <header class="project-head wrap">
-        <h2 id="writemark-name">writemark</h2>
-        <p>Lets a session read its own write from a PostgreSQL replica, or falls back to the primary.</p>
-      </header>
-      
-      <div class="project-body wrap">
-        <div class="summary">
-          <p>Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.</p>
-          <p>writemark is a JDBC library for services that already keep a primary pool and a replica pool. After a commit it records the primary write position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run writemark"><code>git clone https://github.com/singhsamjot/writemark.git
-cd writemark
-mvn -q -DskipTests package</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/writemark">Source code</a>
-          <a href="https://github.com/singhsamjot/writemark#readme">README</a>
-          <a href="https://github.com/singhsamjot/writemark#limits-of-this-version">Limits of this version</a></p>
-          <p class="stack"><span>Java 17</span><span>JDBC</span><span>PostgreSQL</span><span>Maven</span><span>Docker</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h3>Design decisions</h3>
-          <dl>
-            <div><dt>The application keeps its connections</dt><dd>writemark records a write position after commit and decides whether a later read may use a replica. The application opens the pools and runs the SQL.</dd></div>
-            <div><dt>Wait, then check the replica</dt><dd>On PostgreSQL 19 it waits for the replica to replay the write. On PostgreSQL 15 through 18 it polls the replay position. A successful wait is not enough: the replica also has to still be the same cluster on the same timeline.</dd></div>
-            <div><dt>Uncertain reads go to the primary</dt><dd>If the wait times out, the replica is not in recovery, the timeline changed, the connection already holds a lock, or the state is unclear, the read uses the primary.</dd></div>
-            <div><dt>Open about its limits</dt><dd>The idea is not new. This version gives read-your-writes for the session that holds the position. It has been tested against local PostgreSQL 18.7 and 19.0, not in production, and it is not published to Maven Central.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
-
-    <article class="project project-plain" id="dropaudit" aria-labelledby="dropaudit-name">
-      <header class="project-head wrap">
-        <h2 id="dropaudit-name">dropaudit</h2>
-        <p>Replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped.</p>
-      </header>
-      
-      <div class="project-body wrap">
-        <div class="summary">
-          <p>A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.</p>
-          <p>dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports each span in a traces capture as exported or dropped. A drop names the processor. A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. The command also audits one logs pipeline, and reports each log record in a logs capture as exported or dropped. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused. The command also audits one logs routing connector, and it names every destination that exported a log record. A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported. Two identical routed logs cannot be told apart. Logs action copy stays refused. A logs route that depends on request metadata stays refused. The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. Metrics stay uncovered. Other connectors stay refused.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run dropaudit"><code>git clone https://github.com/singhsamjot/dropaudit.git
-cd dropaudit
-scripts/fetch-collector.sh
-export DROPAUDIT_COLLECTOR=&#34;$PWD/.cache/otelcol-contrib&#34;
-go run ./cmd/dropaudit demo</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/dropaudit">Source code</a>
-          <a href="https://github.com/singhsamjot/dropaudit#readme">README</a>
-          <a href="https://github.com/singhsamjot/dropaudit#limits-of-this-version">Limits of this version</a></p>
-          <p class="stack"><span>Go 1.22</span><span>OpenTelemetry Collector Contrib</span><span>OTLP JSON</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h3>Design decisions</h3>
-          <dl>
-            <div><dt>The Collector does the evaluation</dt><dd>dropaudit does not reimplement OTTL, tail sampling, or the memory limiter. It replays the capture through the pinned Collector and reads what that run exported.</dd></div>
-            <div><dt>A drop names the processor</dt><dd>The audit keeps the traces or logs processors from the config and replays the pipeline with those processors added one at a time. The first processor after which a span or log record is missing is the one named.</dd></div>
-            <div><dt>One traces routing connector</dt><dd>The command can follow one traces routing connector on pinned otelcol-contrib 0.167.0. The command accepts action: copy on the one traces routing connector, and it names every destination that exported a span. A matched route can be exported. A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing. The same span with default_pipelines was exported. A destination filter drop is named as that filter. If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers.</dd></div>
-            <div><dt>One logs pipeline</dt><dd>The command also audits one logs pipeline. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused.</dd></div>
-            <div><dt>One logs routing connector</dt><dd>The command also audits one logs routing connector, and it names every destination that exported a log record. A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported. Two identical routed logs cannot be told apart. Logs action copy stays refused. A logs route that depends on request metadata stays refused.</dd></div>
-            <div><dt>A reason only when the Collector gives one</dt><dd>A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it. When the cause cannot be named, the result says unknown.</dd></div>
-            <div><dt>Open about its limits</dt><dd>The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster. This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers. Two identical log records cannot be told apart. A capture whose signal does not match the pipeline is refused. A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported. Two identical routed logs cannot be told apart. Logs action copy stays refused. A logs route that depends on request metadata stays refused. Metrics stay uncovered. Other connectors stay refused.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
-
-    <article class="project project-plain" id="lateflag" aria-labelledby="lateflag-name">
-      <header class="project-head wrap">
-        <h2 id="lateflag-name">lateflag</h2>
-        <p>Applies one admission policy to a fixture of scans, then syncs the scanner journals.</p>
-      </header>
-      
-      <div class="project-body wrap">
-        <div class="summary">
-          <p>Two disconnected scanners can both admit the same ticket. Each device only knows its own journal. A later sync can print that the duplicate happened. It cannot undo an admission that already took place.</p>
-          <p>lateflag is a local command. It applies one admission policy to a fixture and then syncs scanner journals. For each scan it prints admit or refuse and the reason. After the sync it prints a conflict when more than one scanner admitted the same ticket, and it says that each admission already happened. A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable. The idea is not new. This is not a door app and has not been used at a real event.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run lateflag"><code>git clone https://github.com/singhsamjot/lateflag.git
-cd lateflag
-python3 -m lateflag demo</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/lateflag">Source code</a>
-          <a href="https://github.com/singhsamjot/lateflag#readme">README</a>
-          <a href="https://github.com/singhsamjot/lateflag#limits-of-this-version">Limits of this version</a></p>
-          <p class="stack"><span>Python 3.10</span><span>JSON fixtures</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h3>Design decisions</h3>
-          <dl>
-            <div><dt>One policy, then a journal sync</dt><dd>The command applies one admission policy to the ordered scans in a fixture. Each scanner keeps a journal. A second step syncs those journals and prints conflicts. A conflict names the ticket, the scanners, and that each admission already happened.</dd></div>
-            <div><dt>A conflict report is not prevention</dt><dd>Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. The report does not say that a later scan was undone.</dd></div>
-            <div><dt>A reconnect uploads local admissions</dt><dd>A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</dd></div>
-            <div><dt>Assignment does not make admission unique</dt><dd>Assigned-gate policy reduces cross-gate risk and does not make admission unique. Two disconnected scanners at the same assigned gate can still both admit the ticket. Strict online refuses when the authority is unreachable, and no admission is recorded.</dd></div>
-            <div><dt>Open about its limits</dt><dd>The idea is not new. This is not a door app and has not been used at a real event. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable. A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </article>
+      <ol class="work-list">
+        <li>
+          <a class="work-row" href="./loadwake/">
+            <span class="work-num">01</span>
+            <span class="work-copy">
+              <span class="work-name">loadwake</span>
+              <span class="work-tagline">Finds the retry storms that keep a system down long after the original problem is gone.</span>
+            </span>
+            <span class="work-meta">TypeScript · Demo</span>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="./fairweir/">
+            <span class="work-num">02</span>
+            <span class="work-copy">
+              <span class="work-name">fairweir</span>
+              <span class="work-tagline">Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.</span>
+            </span>
+            <span class="work-meta">Scala · Demo</span>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="./writemark/">
+            <span class="work-num">03</span>
+            <span class="work-copy">
+              <span class="work-name">writemark</span>
+              <span class="work-tagline">Lets a session read its own write from a PostgreSQL replica, or falls back to the primary.</span>
+            </span>
+            <span class="work-meta">Java</span>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="./dropaudit/">
+            <span class="work-num">04</span>
+            <span class="work-copy">
+              <span class="work-name">dropaudit</span>
+              <span class="work-tagline">Replays an OTLP JSON capture through a pinned Collector and reports each span or log record as exported or dropped.</span>
+            </span>
+            <span class="work-meta">Go</span>
+          </a>
+        </li>
+        <li>
+          <a class="work-row" href="./lateflag/">
+            <span class="work-num">05</span>
+            <span class="work-copy">
+              <span class="work-name">lateflag</span>
+              <span class="work-tagline">Applies one admission policy to a fixture of scans, then syncs the scanner journals.</span>
+            </span>
+            <span class="work-meta">Python</span>
+          </a>
+        </li>
+      </ol>
     </section>
 
     <section class="wrap github" id="github" aria-labelledby="github-title" data-github="{&#34;user&#34;:&#34;singhsamjot&#34;,&#34;featured&#34;:[&#34;singhsamjot/loadwake&#34;,&#34;singhsamjot/fairweir&#34;,&#34;singhsamjot/writemark&#34;,&#34;singhsamjot/dropaudit&#34;,&#34;singhsamjot/lateflag&#34;],&#34;hidden&#34;:[&#34;singhsamjot&#34;],&#34;fetchedAt&#34;:&#34;2027-01-01T00:22:31.106Z&#34;}">
@@ -395,7 +130,7 @@ python3 -m lateflag demo</code></pre>
       </dl>
     </section>
   </main>
-
+  
   <footer class="wrap contact" id="contact">
     <h2>Get in touch</h2>
     <p class="email"><a href="mailto:samjotsinghcode@gmail.com">samjotsinghcode<wbr>@gmail.com</a></p>
@@ -403,6 +138,7 @@ python3 -m lateflag demo</code></pre>
       <a href="https://github.com/singhsamjot" rel="me">GitHub</a>
       <a href="https://www.linkedin.com/in/samjot-singh-43363b293/" rel="me">LinkedIn</a>
       <a href="https://github.com/singhsamjot/portfolio">Source of this site</a>
+      
     </p>
   </footer>
 </body>

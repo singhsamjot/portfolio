@@ -1,5 +1,5 @@
 // Serves the site under the path it has when published.
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import site from '../content/site.js';
@@ -25,9 +25,14 @@ createServer(async (req, res) => {
     return;
   }
   const path = normalize(decodeURIComponent(pathname.replace(base, '/')));
-  const file = join(root, path.endsWith('/') ? `${path}index.html` : path);
+  let file = join(root, path.endsWith('/') ? `${path}index.html` : path);
   try {
     if (!pathname.startsWith(base) || path.includes('/.')) throw new Error('outside the site');
+    const info = await stat(file);
+    if (info.isDirectory()) {
+      res.writeHead(302, { location: `${pathname}/` }).end();
+      return;
+    }
     const body = await readFile(file);
     res.writeHead(200, { 'content-type': types[extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' }).end(body);
   } catch {
