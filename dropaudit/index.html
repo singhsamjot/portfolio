@@ -142,7 +142,11 @@
               <li><span class="finding-name">Logs pipeline</span><span>The command also audits one logs pipeline. A logs processor that rewrites a field used in log identity is reported as rewritten when pinned otelcol-contrib 0.167.0 exported the record, not as a drop. A rewrite is not a drop.</span></li>
               <li><span class="finding-name">Destination logs rewrite</span><span>A destination logs rewrite is reported from the Collector export and is not a drop. A real filter drop stays a drop.</span></li>
               <li><span class="finding-name">Logs rewrite, then a filter</span><span>If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter.</span></li>
-              <li><span class="finding-name">Identical logs</span><span>Two identical log records cannot be told apart. Two records that still share an identity after a rewrite cannot be told apart. log_dedup stays for later.</span></li>
+              <li><span class="finding-name">Identical logs</span><span>Two identical log records cannot be told apart. Two records that still share an identity after a rewrite cannot be told apart.</span></li>
+              <li><span class="finding-name">log_dedup collapse</span><span>A log_dedup collapse is reported from the export.</span></li>
+              <li><span class="finding-name">Replaced log_dedup record</span><span>A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export.</span></li>
+              <li><span class="finding-name">Omitted log_dedup record</span><span>A distinguishable log record this Collector omitted is dropped and named log_dedup.</span></li>
+              <li><span class="finding-name">Later log_dedup filter</span><span>If a later filter omits the rewritten survivor, that filter is named.</span></li>
               <li><span class="finding-name">Signal mismatch</span><span>A capture whose signal does not match the pipeline is refused.</span></li>
               <li><span class="finding-name">Logs routing</span><span>The command also audits one logs routing connector, and it names every destination that exported a log record. It audits action: copy on the one logs routing connector. A log can leave through more than one pipeline.</span></li>
               <li><span class="finding-name">Unmatched logs route</span><span>A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported.</span></li>
@@ -181,7 +185,7 @@ go run ./<wbr>cmd/<wbr>dropaudit demo</code></pre>
           </div>
           <div class="case-copy">
             <p>The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.</p>
-            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Outlier preservation and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
+            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Outlier preservation stays later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
           </div>
         </section>
       </div>

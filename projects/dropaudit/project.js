@@ -81,7 +81,11 @@ export default {
         { name: 'Logs pipeline', text: 'The command also audits one logs pipeline. A logs processor that rewrites a field used in log identity is reported as rewritten when pinned otelcol-contrib 0.167.0 exported the record, not as a drop. A rewrite is not a drop.' },
         { name: 'Destination logs rewrite', text: 'A destination logs rewrite is reported from the Collector export and is not a drop. A real filter drop stays a drop.' },
         { name: 'Logs rewrite, then a filter', text: 'If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter.' },
-        { name: 'Identical logs', text: 'Two identical log records cannot be told apart. Two records that still share an identity after a rewrite cannot be told apart. log_dedup stays for later.' },
+        { name: 'Identical logs', text: 'Two identical log records cannot be told apart. Two records that still share an identity after a rewrite cannot be told apart.' },
+        { name: 'log_dedup collapse', text: 'A log_dedup collapse is reported from the export.' },
+        { name: 'Replaced log_dedup record', text: 'A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export.' },
+        { name: 'Omitted log_dedup record', text: 'A distinguishable log record this Collector omitted is dropped and named log_dedup.' },
+        { name: 'Later log_dedup filter', text: 'If a later filter omits the rewritten survivor, that filter is named.' },
         { name: 'Signal mismatch', text: 'A capture whose signal does not match the pipeline is refused.' },
         { name: 'Logs routing', text: 'The command also audits one logs routing connector, and it names every destination that exported a log record. It audits action: copy on the one logs routing connector. A log can leave through more than one pipeline.' },
         { name: 'Unmatched logs route', text: 'A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported.' },
@@ -93,7 +97,7 @@ export default {
   ],
   limits: [
     'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.',
-    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Outlier preservation and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
+    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Outlier preservation stays later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
   ],
   summary: [
     'A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.',
