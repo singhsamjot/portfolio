@@ -106,10 +106,17 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /https:\/\/github\.com\/singhsamjot\/dropaudit/);
   assert.match(section, /OTLP JSON capture/);
   assert.match(section, /otelcol-contrib 0\.167\.0/);
-  assert.match(section, /exported or dropped/);
+  assert.match(section, /Each span is reported as exported, dropped, or rewritten/);
   assert.match(section, /Each log record is reported as exported, dropped, or rewritten/);
   assert.doesNotMatch(section, /reports each span or log record as exported or dropped/);
+  assert.doesNotMatch(section, /Each span is reported as exported or dropped/);
   assert.match(section, /A drop names the processor/);
+  assert.match(section, /A traces identity rewrite is not a drop/);
+  assert.match(section, /reported as rewritten when pinned otelcol-contrib 0\.167\.0 exported the span, not as a drop/);
+  assert.match(section, /A destination traces rewrite is reported from the Collector export and is not a drop/);
+  assert.match(section, /If a rewrite is followed by a filter that omits the rewritten span, the result names that filter/);
+  assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
+  assert.match(section, /--span-id still explains a span id from the capture/);
   assert.match(section, /only when the Collector itself identifies it/);
   assert.match(section, /The idea is not new/);
   assert.match(section, /not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics/);
