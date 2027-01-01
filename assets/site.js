@@ -3,6 +3,11 @@ import { fetchGitHub, renderGitHub, sourceNote } from './github.js';
 const CACHE_KEY = 'portfolio:github:v1';
 const CACHE_MS = 15 * 60 * 1000;
 
+const hash = location.hash.slice(1);
+if (hash && document.querySelector(`.work-list a[href="./${CSS.escape(hash)}/"]`)) {
+  location.replace(`./${hash}/`);
+}
+
 function whenNear(element, run) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -26,6 +31,14 @@ for (const container of document.querySelectorAll('[data-demo]')) {
       if (message) message.hidden = false;
     }
   });
+}
+
+for (const menu of document.querySelectorAll('.nav-narrow')) {
+  for (const link of menu.querySelectorAll('a')) {
+    link.addEventListener('click', () => {
+      menu.open = false;
+    });
+  }
 }
 
 function readCache() {

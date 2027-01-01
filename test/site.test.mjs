@@ -2,42 +2,73 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import projects from '../projects/index.js';
-import { renderNotFound, renderPage, renderProject } from '../scripts/render.mjs';
+import { renderHome, renderNotFound, renderProject, renderProjectPage } from '../scripts/render.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const html = read('index.html');
+const github = JSON.parse(read('data/github.json'));
+const projectHtml = Object.fromEntries(projects.map((p) => [p.slug, read(`${p.slug}/index.html`)]));
+const allPages = [html, read('404.html'), ...Object.values(projectHtml)];
 
 test('the committed pages match the source', async () => {
   const stale = 'Run npm run build and commit the result.';
-  assert.equal(html, await renderPage(JSON.parse(read('data/github.json'))), stale);
+  assert.equal(html, await renderHome(github), stale);
   assert.equal(read('404.html'), renderNotFound(), stale);
+  for (const project of projects) {
+    assert.equal(projectHtml[project.slug], await renderProjectPage(project), stale);
+  }
 });
 
-test('every local file the page refers to exists', () => {
-  const paths = [...html.matchAll(/(?:href|src|data-demo)="\.\/([^"#]+)"/g)].map((m) => m[1]);
-  assert.ok(paths.length > 5);
-  for (const path of [...paths, 'assets/og.png']) assert.ok(existsSync(new URL(path, root)), `${path} is missing`);
+test('every local file a page refers to exists', () => {
+  for (const page of [html, ...Object.values(projectHtml)]) {
+    const paths = [...page.matchAll(/(?:href|src|data-demo)="(\.\.?\/[^"#]+)"/g)].map((m) => m[1]);
+    assert.ok(paths.length > 3);
+    for (const path of paths) {
+      const resolved = new URL(path, page === html ? root : new URL(`${projects.find((p) => projectHtml[p.slug] === page).slug}/`, root));
+      const target = path.endsWith('/') ? new URL('index.html', resolved) : resolved;
+      assert.ok(existsSync(target), `${path} is missing`);
+    }
+  }
+  assert.ok(existsSync(new URL('assets/og.png', root)));
 });
 
 test('every in-page link has a target, and ids are unique', () => {
-  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(new Set(ids).size, ids.length);
-  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `#${id} has no target`);
+  for (const page of [html, ...Object.values(projectHtml)]) {
+    const ids = [...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const [, id] of page.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `#${id} has no target`);
+  }
 });
 
 test('search engines are asked not to index the site', () => {
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
-  assert.match(read('404.html'), /<meta name="robots" content="noindex, nofollow">/);
+  for (const page of allPages) assert.match(page, /<meta name="robots" content="noindex, nofollow">/);
   const robots = read('robots.txt');
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Disallow: \/$/m);
   assert.equal(existsSync(new URL('sitemap.xml', root)), false);
+  assert.equal(existsSync(new URL('../robots.txt', root)), false);
 });
 
-test('the page loads nothing from other hosts', () => {
-  assert.doesNotMatch(html, /<(?:script|img|iframe|source)[^>]+src="https?:/);
-  assert.doesNotMatch(html, /<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?:/);
+test('the pages load nothing from other hosts', () => {
+  for (const page of allPages) {
+    assert.doesNotMatch(page, /<(?:script|img|iframe|source)[^>]+src="https?:/);
+    assert.doesNotMatch(page, /<link[^>]+rel="(?:stylesheet|preload|icon)"[^>]+href="https?:/);
+  }
+});
+
+test('the home page introduces Samjot and links to each project without the full writeups', () => {
+  assert.match(html, /<h1>Samjot Singh<\/h1>/);
+  assert.match(html, /Senior full-stack software engineer/);
+  for (const project of projects) {
+    assert.match(html, new RegExp(`href="\\./${project.slug}/"`));
+    assert.match(html, new RegExp(project.tagline.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.doesNotMatch(html, /Design decisions/);
+    assert.doesNotMatch(html, new RegExp(project.summary[1].replace(/<[^>]+>/g, '').slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  assert.doesNotMatch(html, /data-demo/);
+  assert.doesNotMatch(html, /Every policy faces the same traffic/);
+  assert.doesNotMatch(html, /These results are simulated\. fairweir has not been run against a real provider/);
 });
 
 test('structured data parses and lists every project', () => {
@@ -46,8 +77,21 @@ test('structured data parses and lists every project', () => {
   assert.deepEqual(names, projects.map((p) => p.name));
 });
 
+test('each project page keeps the technical writeup, source links, and any existing demo', () => {
+  for (const project of projects) {
+    const page = projectHtml[project.slug];
+    assert.match(page, new RegExp(`<h1 id="${project.slug}-name">${project.name}</h1>`));
+    assert.match(page, /Design decisions/);
+    assert.match(page, new RegExp(`https://github.com/${project.repo}`));
+    if (project.demo) assert.match(page, new RegExp(`data-demo="\\.\\./projects/${project.slug}/demo\\.js"`));
+    else assert.doesNotMatch(page, /data-demo/);
+    assert.doesNotMatch(page, /Fidelity|Cloudflare|Plaid/);
+    assert.doesNotMatch(page, /(?:is unique|unique project|first of its kind)/i);
+  }
+});
+
 test('writemark is listed with its limits, and without a demo', () => {
-  const section = html.match(/<article class="project project-plain" id="writemark"[\s\S]*?<\/article>/)?.[0] ?? '';
+  const section = projectHtml.writemark;
   assert.match(section, /https:\/\/github\.com\/singhsamjot\/writemark/);
   assert.match(section, /The idea is not new/);
   assert.match(section, /PostgreSQL 18\.7 and 19\.0/);
@@ -55,12 +99,10 @@ test('writemark is listed with its limits, and without a demo', () => {
   assert.match(section, /not published to Maven Central/);
   assert.match(section, /class="project project-plain"/);
   assert.doesNotMatch(section, /data-demo/);
-  assert.match(html, /data-demo="\.\/projects\/loadwake\/demo\.js"/);
-  assert.match(html, /data-demo="\.\/projects\/fairweir\/demo\.js"/);
 });
 
 test('dropaudit is listed with its limits, and without a demo or a version', () => {
-  const section = html.match(/<article class="project project-plain" id="dropaudit"[\s\S]*?<\/article>/)?.[0] ?? '';
+  const section = projectHtml.dropaudit;
   assert.match(section, /https:\/\/github\.com\/singhsamjot\/dropaudit/);
   assert.match(section, /OTLP JSON capture/);
   assert.match(section, /otelcol-contrib 0\.167\.0/);
@@ -87,14 +129,19 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A capture whose signal does not match the pipeline is refused/);
   assert.match(section, /also audits one logs routing connector/);
   assert.match(section, /names every destination that exported a log record/);
+  assert.match(section, /audits action: copy on the one logs routing connector/);
+  assert.match(section, /A log can leave through more than one pipeline/);
   assert.match(section, /A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported/);
   assert.match(section, /Two identical routed logs cannot be told apart/);
-  assert.match(section, /Logs action copy stays refused/);
+  assert.match(section, /A copy route\(\) where true evaluation is not reported as identifying one log record/);
+  assert.match(section, /Two identical copied logs cannot be told apart/);
   assert.match(section, /A logs route that depends on request metadata stays refused/);
-  assert.match(section, /Metrics stay uncovered/);
+  assert.match(section, /Logs metadata routes and metrics stay refused or uncovered/);
   assert.match(section, /Other connectors stay refused/);
+  assert.doesNotMatch(section, /Logs action copy stays refused/);
   assert.doesNotMatch(section, /Logs routing and metrics stay uncovered/);
   assert.doesNotMatch(section, /identical routed logs can be told apart/i);
+  assert.doesNotMatch(section, /identical copied logs can be told apart/i);
   assert.doesNotMatch(section, /identical log records can be told apart/i);
   assert.doesNotMatch(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
   assert.match(section, /class="project project-plain"/);
@@ -105,7 +152,7 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
 });
 
 test('lateflag is listed with its limits, and without a demo or a version', () => {
-  const section = html.match(/<article class="project project-plain" id="lateflag"[\s\S]*?<\/article>/)?.[0] ?? '';
+  const section = projectHtml.lateflag;
   assert.match(section, /https:\/\/github\.com\/singhsamjot\/lateflag/);
   assert.match(section, /local command/);
   assert.match(section, /applies one admission policy to a fixture and then syncs scanner journals/);
@@ -125,10 +172,8 @@ test('lateflag is listed with its limits, and without a demo or a version', () =
   assert.doesNotMatch(section, /lateflag is unique|unique project|first of its kind/i);
   assert.doesNotMatch(section, /lateflag v?\d+\.\d+/i);
   assert.doesNotMatch(html, /Fidelity|Cloudflare|Plaid/);
-  assert.match(html, /This page runs the v0\.4\.0 simulator/);
-  assert.match(html, /fairweir 0\.3\.0/);
-  assert.match(html, /id="writemark"/);
-  assert.match(html, /id="dropaudit"/);
+  assert.match(projectHtml.loadwake, /This page runs the v0\.4\.0 simulator/);
+  assert.match(projectHtml.fairweir, /fairweir 0\.3\.0/);
 });
 
 test('a project can be added with or without a demo', async () => {
@@ -136,6 +181,7 @@ test('a project can be added with or without a demo', async () => {
     slug: 'example',
     name: 'example',
     tagline: 'An example.',
+    language: 'Python',
     summary: ['Text.'],
     command: ['run <file>'],
     links: [{ label: 'Source code', href: 'https://github.com/singhsamjot/example' }],
@@ -147,5 +193,5 @@ test('a project can be added with or without a demo', async () => {
   assert.match(plain, /run &#60;file&#62;/);
   assert.doesNotMatch(plain, /data-demo/);
   const withDemo = await renderProject({ ...project, demo: { module: './projects/example/demo.js', render: async () => '<p>Demo</p>' } });
-  assert.match(withDemo, /data-demo="\.\/projects\/example\/demo\.js"><p>Demo<\/p>/);
+  assert.match(withDemo, /data-demo="\.\.\/projects\/example\/demo\.js"><p>Demo<\/p>/);
 });
