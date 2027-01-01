@@ -24,13 +24,13 @@ test('the build refreshes the saved GitHub snapshot before writing pages', () =>
   const build = read('scripts/build.mjs');
   assert.match(build, /fetchGitHub/);
   assert.match(build, /data\/github\.json/);
-  assert.match(html, new RegExp(github.fetchedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.equal(typeof github.fetchedAt, 'string');
+  assert.ok(github.commits.length > 0);
+  assert.ok(github.repos.length > 0);
+  assert.doesNotMatch(html, /Recent work on GitHub/);
+  assert.doesNotMatch(html, /data-github/);
   for (const commit of github.commits) {
-    assert.match(html, new RegExp(commit.sha));
-    assert.match(html, new RegExp(commit.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  }
-  for (const repo of github.repos) {
-    if (repo.checks) assert.match(html, new RegExp(repo.checks.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.doesNotMatch(html, new RegExp(commit.sha));
   }
 });
 
@@ -93,6 +93,9 @@ test('the home page introduces Samjot and links to each project without the full
   assert.doesNotMatch(html, /data-demo/);
   assert.doesNotMatch(html, /Every policy faces the same traffic/);
   assert.doesNotMatch(html, /These results are simulated\. fairweir has not been run against a real provider/);
+  assert.doesNotMatch(html, /Each project is on its own page/);
+  assert.doesNotMatch(html, /intro-note/);
+  assert.match(html, /class="work-card"/);
 });
 
 test('structured data parses and lists every project', () => {
@@ -105,7 +108,10 @@ test('each project page keeps the technical writeup, source links, and any exist
   for (const project of projects) {
     const page = projectHtml[project.slug];
     assert.match(page, new RegExp(`<h1 id="${project.slug}-name">${project.name}</h1>`));
+    assert.match(page, /Problem/);
+    assert.match(page, /What it does/);
     assert.match(page, /Design decisions/);
+    assert.match(page, /Limits/);
     assert.match(page, new RegExp(`https://github.com/${project.repo}`));
     if (project.demo) assert.match(page, new RegExp(`data-demo="\\.\\./projects/${project.slug}/demo\\.js"`));
     else assert.doesNotMatch(page, /data-demo/);
@@ -148,6 +154,9 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If that filter is on a destination pipeline, the result names that filter for that span only/);
   assert.match(section, /When two exported spans still share an identity and prefix replay cannot tell which span is which, the result says those identities cannot be told apart/);
   assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
+  assert.match(section, /A groupbytrace hold on a complete capture is reported from the export after that hold/);
+  assert.match(section, /When wait_duration is omitted, this Collector uses 1s/);
+  assert.match(section, /Replay waits longer than that hold, including prefix replay and a destination groupbytrace/);
   assert.doesNotMatch(section, /a colliding rewrite is a drop/i);
   assert.match(section, /--span-id still explains a span id from the capture/);
   assert.match(section, /only when the Collector itself identifies it/);

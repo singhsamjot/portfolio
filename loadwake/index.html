@@ -10,8 +10,8 @@
   <meta name="description" content="Finds the retry storms that keep a system down long after the original problem is gone. A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a metastable failure.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101614" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/loadwake/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -53,7 +53,8 @@
       <header class="project-head">
         <p class="kicker">TypeScript</p>
         <h1 id="loadwake-name">loadwake</h1>
-        <p>Finds the retry storms that keep a system down long after the original problem is gone.</p>
+        <p class="project-lead">Finds the retry storms that keep a system down long after the original problem is gone.</p>
+        <p class="stack"><span>TypeScript</span><span>React</span><span>Web Workers</span><span>Vitest</span><span>Docker</span><span>GitHub Actions</span></p>
       </header>
       <div class="demo-shell"><div class="demo" data-demo="../projects/loadwake/demo.js">
 <div class="lw" data-state="down">
@@ -127,31 +128,58 @@
   <p class="lw-error wrap" data-error hidden>The simulator couldn't start in this browser. <a href="https://singhsamjot.github.io/loadwake/">Try the full demo instead</a>.</p>
   <noscript><p class="wrap">Turn on JavaScript to change the retry policy. The chart shows a real run with three retries and no budget.</p></noscript>
 </div></div></div>
-      <div class="project-body">
-        <div class="summary">
-          <p>A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.</p>
-          <p>loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https://github.com/singhsamjot/loadwake &#38;&#38; cd loadwake
+      <div class="case">
+        <section class="case-block" aria-labelledby="loadwake-problem">
+          <div class="case-label">
+            <p class="kicker">01</p>
+            <h2 id="loadwake-problem">Problem</h2>
+          </div>
+          <div class="case-copy">
+            <p>A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="loadwake-approach">
+          <div class="case-label">
+            <p class="kicker">02</p>
+            <h2 id="loadwake-approach">What it does</h2>
+          </div>
+          <div class="case-copy">
+            <p>loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.</p>
+            <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https://github.com/singhsamjot/loadwake &#38;&#38; cd loadwake
 npm ci &#38;&#38; npm link
 loadwake import examples/traces/checkout.jsonl --out topology.yaml
 loadwake simulate examples/checkout.yaml
 loadwake fix examples/checkout.yaml</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/loadwake">Source code</a>
-          <a href="https://singhsamjot.github.io/loadwake/">Full simulator</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/architecture.md">Architecture notes</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-traces.md">Importing traces</a>
-          <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-metrics.md">Importing metrics</a></p>
-          <p class="stack"><span>TypeScript</span><span>React</span><span>Web Workers</span><span>Vitest</span><span>Docker</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h2>Design decisions</h2>
-          <dl>
-            <div><dt>Every policy faces the same traffic</dt><dd>Request arrivals draw from their own seeded random stream. Two retry policies tested on one seed see identical requests, so any difference in the result comes from the policy.</dd></div>
-            <div><dt>One engine behind every interface</dt><dd>The command line, the library and the browser demo call the same pure functions. The engine does no I/O and has one runtime dependency, a YAML parser. This page runs it in a Web Worker.</dd></div>
-            <div><dt>The smallest fix that works</dt><dd>loadwake simulates candidate changes from least to most invasive and recommends the first that restores recovery. If none works alone, it searches for a combination and drops the parts it turns out not to need.</dd></div>
-            <div><dt>Open about its limits</dt><dd>It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.</dd></div>
-          </dl>
-        </div>
+            <p class="links"><a href="https://github.com/singhsamjot/loadwake">Source code</a>
+            <a href="https://singhsamjot.github.io/loadwake/">Full simulator</a>
+            <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/architecture.md">Architecture notes</a>
+            <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-traces.md">Importing traces</a>
+            <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/importing-metrics.md">Importing metrics</a></p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="loadwake-decisions">
+          <div class="case-label">
+            <p class="kicker">03</p>
+            <h2 id="loadwake-decisions">Design decisions</h2>
+          </div>
+          <div class="case-copy">
+            <dl class="decisions">
+              <div><dt>Every policy faces the same traffic</dt><dd>Request arrivals draw from their own seeded random stream. Two retry policies tested on one seed see identical requests, so any difference in the result comes from the policy.</dd></div>
+              <div><dt>One engine behind every interface</dt><dd>The command line, the library and the browser demo call the same pure functions. The engine does no I/O and has one runtime dependency, a YAML parser. This page runs it in a Web Worker.</dd></div>
+              <div><dt>The smallest fix that works</dt><dd>loadwake simulates candidate changes from least to most invasive and recommends the first that restores recovery. If none works alone, it searches for a combination and drops the parts it turns out not to need.</dd></div>
+              <div><dt>Open about its limits</dt><dd>It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="loadwake-limits">
+          <div class="case-label">
+            <p class="kicker">04</p>
+            <h2 id="loadwake-limits">Limits</h2>
+          </div>
+          <div class="case-copy">
+            <p>It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.</p>
+          </div>
+        </section>
       </div>
     </article>
   </main>
@@ -162,6 +190,7 @@ loadwake fix examples/checkout.yaml</code></pre>
       </nav>
   
   <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
     <h2>Get in touch</h2>
     <p class="email"><a href="mailto:samjotsinghcode@gmail.com">samjotsinghcode<wbr>@gmail.com</a></p>
     <p class="links">

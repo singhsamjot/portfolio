@@ -22,6 +22,14 @@ export default {
     render: async () => demoHtml(run(DEFAULTS), labUrl(DEFAULTS)),
   },
 
+  problem:
+    'LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.',
+  approach: [
+    'fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.',
+  ],
+  limits: [
+    'By default this version runs as one process. Several copies can share one quota through a host board. A waiting standby can take the fence after the active board stops. Joining copies refuse new work while no board is reachable. The fence is a file lock and a ledger on one host. Issue 1 stays open. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider. No container image is published.',
+  ],
   summary: [
     'LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.',
     'fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.',

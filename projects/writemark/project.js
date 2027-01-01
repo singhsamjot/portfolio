@@ -11,6 +11,14 @@ export default {
     { label: 'Limits of this version', href: 'https://github.com/singhsamjot/writemark#limits-of-this-version' },
   ],
 
+  problem:
+    'Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.',
+  approach: [
+    'writemark is a JDBC library for services that already keep a primary pool and a replica pool. After a commit it records the primary write position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.',
+  ],
+  limits: [
+    'The idea is not new. This version gives read-your-writes for the session that holds the position. It has been tested against local PostgreSQL 18.7 and 19.0, not in production, and it is not published to Maven Central.',
+  ],
   summary: [
     'Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.',
     'writemark is a JDBC library for services that already keep a primary pool and a replica pool. After a commit it records the primary write position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.',

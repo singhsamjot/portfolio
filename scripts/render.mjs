@@ -1,4 +1,3 @@
-import { renderGitHub, sourceNote } from '../assets/github.js';
 import site from '../content/site.js';
 import projects from '../projects/index.js';
 
@@ -31,9 +30,22 @@ function pageUrl(path) {
   return path ? `${site.url}${path}` : site.url;
 }
 
+function asList(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+function caseStudy(p) {
+  const problem = p.problem || p.summary?.[0] || p.tagline;
+  const approach = asList(p.approach).length ? asList(p.approach) : asList(p.summary).slice(p.problem ? 0 : 1);
+  const limitDecision = (p.decisions || []).find((d) => /^open about its limits$/i.test(d.title));
+  const limits = asList(p.limits).length ? asList(p.limits) : limitDecision ? [limitDecision.text] : [];
+  const decisions = p.decisions || [];
+  return { problem, approach: approach.length ? approach : asList(p.summary), limits, decisions };
+}
+
 function nav(depth, current) {
   const home = prefix(depth);
-  const work = depth === 0 ? '#work' : `${home}#work`;
   const contact = '#contact';
   const links = [
     { href: home, label: 'Home', current: current === 'home' },
@@ -60,6 +72,7 @@ function footer(depth) {
   const source = `https://github.com/${site.repo}`;
   return `
   <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
     <h2>Get in touch</h2>
     <p class="email"><a href="mailto:${site.email}">${site.email.replace('@', '<wbr>@')}</a></p>
     <p class="links">
@@ -85,8 +98,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101614" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -119,7 +132,23 @@ function chrome(depth, current) {
   </header>`;
 }
 
+function paragraphs(items) {
+  return items.map((text) => `<p>${text}</p>`).join('\n            ');
+}
+
+function plate(slug) {
+  const drawings = {
+    loadwake: `<svg viewBox="0 0 320 180" focusable="false"><path d="M16 42h288" /><path d="M16 138h288" /><path class="plate-fault" d="M118 28v124" /><path class="plate-line" d="M16 46c40 0 70 2 92 8 18 42 28 78 42 84 28 10 86 8 154 6" /></svg>`,
+    fairweir: `<svg viewBox="0 0 320 180" focusable="false"><rect x="28" y="36" width="78" height="108" /><rect x="121" y="68" width="78" height="76" /><rect x="214" y="52" width="78" height="92" /><path d="M28 156h264" /></svg>`,
+    writemark: `<svg viewBox="0 0 320 180" focusable="false"><rect x="36" y="40" width="108" height="100" /><rect x="176" y="40" width="108" height="100" /><path d="M144 90h32" /><path class="plate-line" d="M60 78h60M60 102h44" /><path d="M200 78h60M200 102h44" /></svg>`,
+    dropaudit: `<svg viewBox="0 0 320 180" focusable="false"><path d="M48 40h224M48 70h224M48 100h168M48 130h196" /><circle class="plate-mark" cx="248" cy="100" r="7" /></svg>`,
+    lateflag: `<svg viewBox="0 0 320 180" focusable="false"><circle cx="96" cy="90" r="28" /><circle cx="224" cy="90" r="28" /><path d="M124 90h72" /><path class="plate-fault" d="M214 78l20 24M234 78l-20 24" /></svg>`,
+  };
+  return `<span class="work-plate" aria-hidden="true">${drawings[slug] || ''}</span>`;
+}
+
 export async function renderProject(p, depth = 1) {
+  const study = caseStudy(p);
   const demo = p.demo
     ? `<div class="demo" data-demo="${asset(depth, p.demo.module)}">${await p.demo.render()}</div>`
     : '';
@@ -128,22 +157,51 @@ export async function renderProject(p, depth = 1) {
       <header class="project-head">
         <p class="kicker">${p.language}</p>
         <h1 id="${p.slug}-name">${p.name}</h1>
-        <p>${p.tagline}</p>
+        <p class="project-lead">${p.tagline}</p>
+        <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
       </header>
       ${demo ? `<div class="demo-shell">${demo}</div>` : ''}
-      <div class="project-body">
-        <div class="summary">
-          ${p.summary.map((text) => `<p>${text}</p>`).join('\n          ')}
-          <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
-          <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}</p>
-          <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
-        </div>
-        <div class="decisions">
-          <h2>Design decisions</h2>
-          <dl>
-            ${p.decisions.map((d) => `<div><dt>${d.title}</dt><dd>${d.text}</dd></div>`).join('\n            ')}
-          </dl>
-        </div>
+      <div class="case">
+        <section class="case-block" aria-labelledby="${p.slug}-problem">
+          <div class="case-label">
+            <p class="kicker">01</p>
+            <h2 id="${p.slug}-problem">Problem</h2>
+          </div>
+          <div class="case-copy">
+            <p>${study.problem}</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-approach">
+          <div class="case-label">
+            <p class="kicker">02</p>
+            <h2 id="${p.slug}-approach">What it does</h2>
+          </div>
+          <div class="case-copy">
+            ${paragraphs(study.approach)}
+            <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
+            <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n            ')}</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-decisions">
+          <div class="case-label">
+            <p class="kicker">03</p>
+            <h2 id="${p.slug}-decisions">Design decisions</h2>
+          </div>
+          <div class="case-copy">
+            <dl class="decisions">
+              ${study.decisions.map((d) => `<div><dt>${d.title}</dt><dd>${d.text}</dd></div>`).join('\n              ')}
+            </dl>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-limits">
+          <div class="case-label">
+            <p class="kicker">04</p>
+            <h2 id="${p.slug}-limits">Limits</h2>
+          </div>
+          <div class="case-copy">
+            ${paragraphs(study.limits.length ? study.limits : ['The writeup above names what this version does not cover.'])}
+          </div>
+        </section>
       </div>
     </article>`;
 }
@@ -188,15 +246,21 @@ function workIndex() {
   return projects
     .map((p, i) => {
       const n = String(i + 1).padStart(2, '0');
+      const problem = String(p.problem || p.summary?.[0] || p.tagline).replace(/<[^>]+>/g, '');
       return `
         <li>
-          <a class="work-row" href="./${p.slug}/">
-            <span class="work-num">${n}</span>
+          <a class="work-card" href="./${p.slug}/">
             <span class="work-copy">
+              <span class="work-top">
+                <span class="work-num">${n}</span>
+                <span class="work-meta">${p.language}${p.demo ? ' · Demo' : ''}</span>
+              </span>
               <span class="work-name">${p.name}</span>
               <span class="work-tagline">${p.tagline}</span>
+              <span class="work-problem">${problem}</span>
+              <span class="work-go">Open the case study</span>
             </span>
-            <span class="work-meta">${p.language}${p.demo ? ' · Demo' : ''}</span>
+            ${plate(p.slug)}
           </a>
         </li>`;
     })
@@ -214,11 +278,9 @@ function projectPager(p) {
       </nav>`;
 }
 
-export async function renderHome(github) {
+export async function renderHome() {
   const title = `${site.name}, ${site.role.toLowerCase()}`;
   const image = `${site.url}assets/og.png`;
-  const settings = escapeHtml(JSON.stringify({ ...githubConfig, fetchedAt: github.fetchedAt }));
-  const utc = { timeZone: 'UTC' };
   return `${head({
     title,
     description: site.description,
@@ -234,26 +296,20 @@ export async function renderHome(github) {
     <p class="kicker">${site.role}</p>
     <h1>${site.name}</h1>
     <p class="lede">${site.intro}</p>
-    <p class="intro-note">Each project is on its own page. loadwake and fairweir keep their working demos there. The fairweir results are simulated.</p>
   </div>
 
   <main id="main">
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-head">
+        <p class="kicker">Work</p>
         <h2 id="work-title">Projects</h2>
-        <p>Five open-source tools. Open a project for the writeup, the limits, and the source.</p>
       </div>
       <ol class="work-list">${workIndex()}
       </ol>
     </section>
 
-    <section class="wrap github" id="github" aria-labelledby="github-title" data-github="${settings}">
-      <h2 id="github-title">Recent work on GitHub</h2>
-      <div class="github-body" data-github-body>${renderGitHub(github, utc)}</div>
-      <p class="meta" data-github-note role="status">${sourceNote('saved', github.fetchedAt, utc)}</p>
-    </section>
-
     <section class="wrap focus" aria-labelledby="focus-title">
+      <p class="kicker">Practice</p>
       <h2 id="focus-title">What I work on</h2>
       <dl>
         ${site.focus.map((f) => `<div><dt>${f.area}</dt><dd>${f.text}</dd></div>`).join('\n        ')}
@@ -273,7 +329,7 @@ export async function renderPage(github) {
 
 export async function renderProjectPage(p) {
   const title = `${p.name}, ${site.name}`;
-  const description = `${p.tagline} ${p.summary[0]}`.replace(/<[^>]+>/g, '');
+  const description = `${p.tagline} ${p.problem || p.summary[0]}`.replace(/<[^>]+>/g, '');
   const image = `${site.url}assets/og.png`;
   const demoStyles = p.demo?.styles ? [p.demo.styles].flat().map((s) => asset(1, s)) : [];
   const styles = ['../assets/site.css', ...demoStyles];
@@ -313,6 +369,7 @@ export function renderNotFound() {
 </head>
 <body>
   <main class="wrap missing" id="main">
+    <p class="kicker">404</p>
     <h1>Page not found</h1>
     <p class="lede">There's nothing at this address. <a href="${pathname}">Go to ${site.name}'s portfolio</a></p>
   </main>
