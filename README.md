@@ -10,7 +10,7 @@ The [loadwake](https://singhsamjot.github.io/portfolio/loadwake/) page runs the 
 
 ## How it works
 
-It's a static site with no framework and no runtime dependencies. A small Node script refreshes the saved GitHub data, then renders `index.html`, one `index.html` per project, and `404.html`. Those pages are committed because GitHub Pages serves the `main` branch as it is. Merging to `main` publishes the site.
+It's a static site with no framework and no runtime dependencies. A small Node script refreshes the saved GitHub data, then renders `index.html`, one `index.html` per project, and `404.html`. Those pages are committed so the repository matches the last local build. The Pages workflow runs that same build on every deploy, fetches the current public GitHub data, and publishes the rebuilt files. A content change that skips a local rebuild cannot keep serving the previous commit list.
 
 The pages ask search engines not to index them (`noindex, nofollow`), and `robots.txt` asks crawlers not to fetch the site. There is no sitemap. Anyone with the link can still open the page. GitHub Pages does not set custom response headers, so these files are the crawl block.
 
@@ -28,7 +28,7 @@ The pages ask search engines not to index them (`noindex, nofollow`), and `robot
 
 **Demos** live on the loadwake and fairweir project pages. They load only when they are close to the screen. The build renders each demo's first state into the page, so it is readable before any script runs, and without JavaScript.
 
-**GitHub data** comes from the public API with no token. The build saves that response into `data/github.json` and into the home page, so a Pages deploy shows the commits and checks from that build. The page keeps a later response for 15 minutes. If GitHub is down or limits the rate, the page shows the newest copy it has and says when that was saved.
+**GitHub data** comes from the public API. Local builds send no token. The Pages workflow sends the Actions token so the deploy is not limited as an anonymous client. The build saves that response into `data/github.json` and into the home page, so a Pages deploy shows the commits and checks from that deploy. The page keeps a later response for 15 minutes. If GitHub is down or limits the rate, the page shows the newest copy it has and says when that was saved.
 
 ## Develop
 
