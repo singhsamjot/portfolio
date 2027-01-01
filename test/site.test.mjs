@@ -159,6 +159,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If that filter is on a destination pipeline, the result names that filter for that span only/);
   assert.match(section, /When two exported spans still share an identity and prefix replay cannot tell which span is which, the result says those identities cannot be told apart/);
   assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
+  assert.match(section, /A traces capture that already carries two spans with the same trace_id and span_id keeps both spans/);
+  assert.match(section, /When those spans have different names, an export is paired by identity and name/);
+  assert.match(section, /A sibling export is not treated as proof that the other span was exported/);
+  assert.match(section, /If the two spans still cannot be told apart, the result says so/);
+  assert.match(section, /The dropped span is not reported as exported/);
+  assert.match(section, /Two spans that share trace_id, span_id, and name cannot be told apart/);
   assert.match(section, /A groupbytrace hold on a complete capture is reported from the export after that hold/);
   assert.match(section, /When wait_duration is omitted, this Collector uses 1s/);
   assert.match(section, /Replay waits longer than that hold, including prefix replay and a destination groupbytrace/);
