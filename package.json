@@ -9,6 +9,6 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "test": "node --test",
-    "update-github": "node scripts/update-github.mjs && node scripts/build.mjs"
+    "update-github": "node scripts/build.mjs"
   }
 }
