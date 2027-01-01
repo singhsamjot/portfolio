@@ -34,6 +34,16 @@ test('the build refreshes the saved GitHub snapshot before writing pages', () =>
   }
 });
 
+test('the Pages deploy refreshes the GitHub snapshot before publishing', () => {
+  const workflow = read('.github/workflows/pages.yml');
+  assert.match(workflow, /npm run build/);
+  assert.match(workflow, /upload-pages-artifact/);
+  assert.match(workflow, /deploy-pages/);
+  const buildAt = workflow.indexOf('npm run build');
+  const uploadAt = workflow.indexOf('upload-pages-artifact');
+  assert.ok(buildAt >= 0 && uploadAt > buildAt);
+});
+
 test('every local file a page refers to exists', () => {
   for (const page of [html, ...Object.values(projectHtml)]) {
     const paths = [...page.matchAll(/(?:href|src|data-demo)="(\.\.?\/[^"#]+)"/g)].map((m) => m[1]);

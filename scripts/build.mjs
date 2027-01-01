@@ -4,7 +4,7 @@ import { renderHome, renderNotFound, renderProjectPage, sitePages, githubConfig 
 import projects from '../projects/index.js';
 
 const root = new URL('../', import.meta.url);
-// Pages publishes the committed files as they are. Refresh the saved copy on
+// Pages publishes the files from this build. Refresh the saved copy on
 // every build so a deploy cannot keep serving an older GitHub snapshot.
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const github = await fetchGitHub(githubConfig, { headers: token ? { authorization: `Bearer ${token}` } : {} });

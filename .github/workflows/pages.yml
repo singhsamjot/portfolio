@@ -1,0 +1,72 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      # Pages used to publish the committed files as they were. A content
+      # change that skipped the build kept serving the previous GitHub
+      # snapshot. Refresh that snapshot on every deploy, then publish those
+      # rebuilt files.
+      - name: Refresh the GitHub snapshot and rebuild the pages
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run build
+      - name: Check the published site files
+        if: github.event_name != 'pull_request'
+        run: |
+          test -f index.html
+          test -f robots.txt
+          test -f data/github.json
+          grep -q 'noindex, nofollow' index.html
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - name: Assemble the Pages artifact
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='_site/' \
+            --exclude='node_modules/' \
+            ./ _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
