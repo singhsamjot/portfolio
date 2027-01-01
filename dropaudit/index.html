@@ -100,6 +100,11 @@
               <li><span class="finding-name">Duplicate, still untellable</span><span>If the two spans still cannot be told apart, the result says so. The dropped span is not reported as exported.</span></li>
               <li><span class="finding-name">Same identity and name</span><span>Two spans that share trace_id, span_id, and name cannot be told apart.</span></li>
               <li><span class="finding-name">Named cause</span><span>A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it.</span></li>
+              <li><span class="finding-name">span_pruning collapse</span><span>A span_pruning collapse is reported from the export. A parent this Collector still exported stays exported. A collapsed leaf is reported dropped and named span_pruning. The result says this Collector replaced the original span with a summary span. The original leaf ids are not reported as rewritten.</span></li>
+              <li><span class="finding-name">Later summary filter</span><span>If a later filter omits the summary span, the result names that filter for the collapsed leaves.</span></li>
+              <li><span class="finding-name">Later parent filter</span><span>If a later filter omits the parent, the result names that filter as a drop.</span></li>
+              <li><span class="finding-name">No invented span id</span><span>The command does not invent a span id. The summary span id was never in the capture, so it stays not in the capture.</span></li>
+              <li><span class="finding-name">Below the threshold</span><span>Below the aggregate threshold, original leaf ids stay exported.</span></li>
               </ul>
             </details>
             <details class="finding-notes">
@@ -151,7 +156,7 @@ go run ./<wbr>cmd/<wbr>dropaudit demo</code></pre>
           </div>
           <div class="case-copy">
             <dl class="decisions">
-              <div><dt>The Collector does the evaluation</dt><dd>dropaudit does not reimplement OTTL, tail sampling, or the memory limiter. It replays the capture through the pinned Collector and reads what that run exported.</dd></div>
+              <div><dt>The Collector does the evaluation</dt><dd>dropaudit does not reimplement OTTL, tail sampling, the memory limiter, or span_pruning. It replays the capture through the pinned Collector and reads what that run exported.</dd></div>
               <div><dt>A drop names the processor</dt><dd>The audit keeps the traces or logs processors from the config and replays the pipeline with those processors added one at a time. The first processor after which a span or log record is missing is the one named. A rewrite is reported separately from a drop.</dd></div>
               <div><dt>Wait for a groupbytrace hold</dt><dd>A groupbytrace hold can delay export. Replay waits longer than that hold, so a complete capture is judged from the export after the hold.</dd></div>
               <div><dt>One routing connector at a time</dt><dd>This version follows one traces routing connector and one logs routing connector. For each span, the result names every destination pipeline that exported it. If a destination pipeline exports to more than one exporter, the result names every exporter that exported the span. A route that depends on request metadata is refused unless the replay carries that metadata, because a capture does not contain HTTP or gRPC headers.</dd></div>
@@ -165,7 +170,7 @@ go run ./<wbr>cmd/<wbr>dropaudit demo</code></pre>
           </div>
           <div class="case-copy">
             <p>The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.</p>
-            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
+            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Destination span_pruning, parent aggregation above the leaves, outlier preservation, and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
           </div>
         </section>
       </div>
