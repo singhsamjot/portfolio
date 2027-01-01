@@ -140,7 +140,8 @@ test('each project page keeps the technical writeup, source links, and any exist
     assert.doesNotMatch(page, /Fidelity|Cloudflare|Plaid/);
     assert.doesNotMatch(page, /(?:is unique|unique project|first of its kind)/i);
     assert.doesNotMatch(page, /Open about its limits/);
-    assert.doesNotMatch(page, /span_pruning/);
+    if (project.slug === 'dropaudit') assert.match(page, /span_pruning/);
+    else assert.doesNotMatch(page, /span_pruning/);
     assert.match(page, /nav-close-label">Close</);
     const escaped = project.command
       .join('\n')
@@ -234,6 +235,14 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span/);
   assert.match(section, /Fan-out from the input pipeline stays refused/);
   assert.match(section, /Logs destination fan-out is refused/);
+  assert.match(section, /A span_pruning collapse is reported from the export/);
+  assert.match(section, /A collapsed leaf is reported dropped and named span_pruning/);
+  assert.match(section, /The result says this Collector replaced the original span with a summary span/);
+  assert.match(section, /If a later filter omits the summary span, the result names that filter for the collapsed leaves/);
+  assert.match(section, /If a later filter omits the parent, the result names that filter as a drop/);
+  assert.match(section, /The command does not invent a span id/);
+  assert.match(section, /Below the aggregate threshold, original leaf ids stay exported/);
+  assert.match(section, /Destination span_pruning, parent aggregation above the leaves, outlier preservation, and log_dedup stay later/);
   assert.match(section, /If one destination drops a span and another exports it, the result is partial and names the dropping processor/);
   assert.match(section, /One export is not the whole answer/);
   assert.match(section, /A route depending on request metadata is refused unless the replay carries that metadata/);
