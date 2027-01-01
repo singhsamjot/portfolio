@@ -158,7 +158,11 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If a rewrite is followed by a filter that omits the rewritten span, the result names that filter from the rewritten identity/);
   assert.match(section, /If that filter is on a destination pipeline, the result names that filter for that span only/);
   assert.match(section, /When two exported spans still share an identity and prefix replay cannot tell which span is which, the result says those identities cannot be told apart/);
-  assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
+  assert.match(section, /A destination name rewrite whose trace_id and span_id stayed the same stays exported, including after a colliding span-id rewrite/);
+  assert.match(section, /That destination export is paired by the rewritten identity when the destination wrote one span with that identity/);
+  assert.match(section, /If two exported spans still cannot be told apart, the result says so/);
+  assert.match(section, /The renamed span is not reported as dropped/);
+  assert.doesNotMatch(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
   assert.match(section, /A traces capture that already carries two spans with the same trace_id and span_id keeps both spans/);
   assert.match(section, /When those spans have different names, an export is paired by identity and name/);
   assert.match(section, /A sibling export is not treated as proof that the other span was exported/);
