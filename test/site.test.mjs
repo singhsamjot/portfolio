@@ -107,6 +107,8 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /OTLP JSON capture/);
   assert.match(section, /otelcol-contrib 0\.167\.0/);
   assert.match(section, /exported or dropped/);
+  assert.match(section, /Each log record is reported as exported, dropped, or rewritten/);
+  assert.doesNotMatch(section, /reports each span or log record as exported or dropped/);
   assert.match(section, /A drop names the processor/);
   assert.match(section, /only when the Collector itself identifies it/);
   assert.match(section, /The idea is not new/);
@@ -127,7 +129,9 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /also audits one logs pipeline/);
   assert.match(section, /reported as rewritten when pinned otelcol-contrib 0\.167\.0 exported the record, not as a drop/);
   assert.match(section, /A rewrite is not a drop/);
+  assert.match(section, /A destination logs rewrite is reported from the Collector export and is not a drop/);
   assert.match(section, /A real filter drop stays a drop/);
+  assert.match(section, /If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter/);
   assert.match(section, /Two identical log records cannot be told apart/);
   assert.match(section, /Two records that still share an identity after a rewrite cannot be told apart/);
   assert.match(section, /log_dedup stays for later/);
