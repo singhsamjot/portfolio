@@ -10,8 +10,8 @@
   <meta name="description" content="Shares one LLM rate limit between teams, so a batch job can't lock out a chat product. LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161410" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/fairweir/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -167,8 +167,16 @@
             <h2 id="fairweir-approach">What it does</h2>
           </div>
           <div class="case-copy">
-            <p>fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.</p>
-            
+            <p>fairweir is a small gateway in front of an OpenAI-compatible API. The results on this page are simulated. fairweir has not been run against a real provider. The list below is how it shares the quota.</p>
+            <div class="finding-group">
+              <h3>Results</h3>
+              <ul class="findings">
+              <li><span class="finding-name">Team keys</span><span>Each team gets its own key and a weight.</span></li>
+              <li><span class="finding-name">Fair turn</span><span>When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next.</span></li>
+              <li><span class="finding-name">Idle share</span><span>When a team is idle, the others use its share.</span></li>
+              <li><span class="finding-name">This page</span><span>The page runs the fairweir 0.3.0 scheduler as a simulation.</span></li>
+              </ul>
+            </div>
             <pre tabindex="0" role="region" aria-label="Commands to run fairweir"><code>curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.3.0/fairweir.jar
 java -jar fairweir.jar demo</code></pre>
             <p class="links"><a href="https://github.com/singhsamjot/fairweir">Source code</a>

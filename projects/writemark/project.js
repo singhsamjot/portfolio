@@ -14,7 +14,18 @@ export default {
   problem:
     'Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.',
   approach: [
-    'writemark is a JDBC library for services that already keep a primary pool and a replica pool. After a commit it records the primary write position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.',
+    'writemark is a JDBC library for services that already keep a primary pool and a replica pool. The idea is not new. The list below is what a later read does.',
+  ],
+  findings: [
+    {
+      title: 'Results',
+      items: [
+        { name: 'After a commit', text: 'After a commit it records the primary write position.' },
+        { name: 'Before a read', text: 'Before a later read it waits until a replica has replayed that position, and checks that the replica is the same cluster on the same timeline.' },
+        { name: 'Fallback', text: 'Otherwise the read goes to the primary.' },
+        { name: 'Tested versions', text: 'It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.' },
+      ],
+    },
   ],
   limits: [
     'The idea is not new. This version gives read-your-writes for the session that holds the position. It has been tested against local PostgreSQL 18.7 and 19.0, not in production, and it is not published to Maven Central.',

@@ -102,8 +102,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#161410" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -146,7 +146,12 @@ function findingsHtml(groups) {
   return groups
     .map((group) => {
       const items = asList(group.items)
-        .map((text) => `<li>${text}</li>`)
+        .map((item) => {
+          if (item && typeof item === 'object') {
+            return `<li><span class="finding-name">${item.name}</span><span>${item.text}</span></li>`;
+          }
+          return `<li>${item}</li>`;
+        })
         .join('\n              ');
       return `<div class="finding-group">
               <h3>${group.title}</h3>
@@ -362,10 +367,13 @@ export async function renderHome() {
 <body>
   ${chrome(0, 'home')}
   <main id="main">
-    <section class="wrap mast">
-      <p class="kicker">${site.role}</p>
-      <h1>${site.name}</h1>
-      <p class="lede">${site.intro}</p>
+    <section class="stage">
+      <div class="wrap mast">
+        <p class="kicker">${site.role}</p>
+        <h1>${site.name}</h1>
+        <p class="lede">${site.intro}</p>
+        <p class="stage-actions"><a class="button" href="#work">See the projects</a></p>
+      </div>
     </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-head">
