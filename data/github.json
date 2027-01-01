@@ -1,26 +1,26 @@
 {
-  "fetchedAt": "2027-01-01T06:22:56.762Z",
+  "fetchedAt": "2027-01-01T06:58:26.561Z",
   "repos": [
-    {
-      "name": "portfolio",
-      "url": "https://github.com/singhsamjot/portfolio",
-      "description": "Source for my personal site.",
-      "language": "JavaScript",
-      "pushedAt": "2027-01-01T06:19:15Z",
-      "release": null,
-      "checks": null
-    },
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2027-01-01T05:28:30Z",
+      "pushedAt": "2027-01-01T06:52:34Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53094582286"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53103224534"
       }
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/singhsamjot/portfolio",
+      "description": "Source for my personal site.",
+      "language": "JavaScript",
+      "pushedAt": "2027-01-01T06:25:12Z",
+      "release": null,
+      "checks": null
     },
     {
       "name": "lateflag",
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "76963c2",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/76963c215def4518ab9051915c41c5f5f6523493",
+      "message": "Merge pull request #13 from singhsamjot/cursor/duplicate-span-identity-0db0",
+      "date": "2027-01-01T06:52:34Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "141ce28",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/141ce287dfd26e52e373b763bc010e1b7775e0e7",
+      "message": "Keep duplicate capture span identities and pair exports by name",
+      "date": "2027-01-01T06:47:22Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "6d29cb3",
       "url": "https://github.com/singhsamjot/dropaudit/commit/6d29cb398d949840b1074ec1713650876a2bfb2b",
       "message": "Merge pull request #12 from singhsamjot/cursor/groupbytrace-wait-c528",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/dropaudit/commit/a3840e13ecd932564c8515c740ae6218b2a08e83",
       "message": "Report a colliding rewrite from each destination that received that span",
       "date": "2027-01-01T04:40:25Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "253a7c6",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/253a7c6e53a03a377e0f1109a1cd59d7b401fcaa",
-      "message": "Merge pull request #10 from singhsamjot/cursor/colliding-span-rewrite-fbcb",
-      "date": "2027-01-01T04:08:51Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "1c3d3bf",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/1c3d3bf46e75611c3fd61c1b99cec2eee90e1cf4",
-      "message": "Report a colliding span rewrite from the Collector export instead of as a drop",
-      "date": "2027-01-01T04:05:00Z"
     }
   ]
 }
