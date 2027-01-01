@@ -10,8 +10,8 @@
   <meta name="description" content="Shares one LLM rate limit between teams, so a batch job can't lock out a chat product. LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/fairweir/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -25,7 +25,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Samjot Singh, senior full-stack software engineer, above a chart of a system that fails and doesn't recover">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="stylesheet" href="../projects/fairweir/demo.css">
   <script type="module" src="../assets/site.js"></script>
@@ -53,7 +54,8 @@
       <header class="project-head">
         <p class="kicker">Scala</p>
         <h1 id="fairweir-name">fairweir</h1>
-        <p>Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.</p>
+        <p class="project-lead">Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.</p>
+        <p class="stack"><span>Scala 3</span><span>Scala.js</span><span>Java 21</span><span>Docker</span><span>GitHub Actions</span></p>
       </header>
       <div class="demo-shell"><div class="demo" data-demo="../projects/fairweir/demo.js">
 <div class="fw">
@@ -151,27 +153,54 @@
   <p class="fw-error wrap" data-error hidden>The simulation couldn't start in this browser. <a href="https://singhsamjot.github.io/fairweir/">Try the lab instead</a>.</p>
   <noscript><p class="wrap">Turn on JavaScript to change the traffic. The charts show a simulated run of the default batch flood.</p></noscript>
 </div></div></div>
-      <div class="project-body">
-        <div class="summary">
-          <p>LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.</p>
-          <p>fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.</p>
-          <pre tabindex="0" role="region" aria-label="Commands to run fairweir"><code>curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.3.0/fairweir.jar
+      <div class="case">
+        <section class="case-block" aria-labelledby="fairweir-problem">
+          <div class="case-label">
+            <p class="kicker">01</p>
+            <h2 id="fairweir-problem">Problem</h2>
+          </div>
+          <div class="case-copy">
+            <p>LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="fairweir-approach">
+          <div class="case-label">
+            <p class="kicker">02</p>
+            <h2 id="fairweir-approach">What it does</h2>
+          </div>
+          <div class="case-copy">
+            <p>fairweir is a small gateway in front of an OpenAI-compatible API. Each team gets its own key and a weight. When the quota is tight, requests wait in one queue per team, and the team that has used the least for its weight goes next. When a team is idle, the others use its share. The results on this page are simulated. fairweir has not been run against a real provider.</p>
+            <pre tabindex="0" role="region" aria-label="Commands to run fairweir"><code>curl -LO https://github.com/singhsamjot/fairweir/releases/download/v0.3.0/fairweir.jar
 java -jar fairweir.jar demo</code></pre>
-          <p class="links"><a href="https://github.com/singhsamjot/fairweir">Source code</a>
-          <a href="https://singhsamjot.github.io/fairweir/">Lab</a>
-          <a href="https://github.com/singhsamjot/fairweir/releases/tag/v0.3.0">Release 0.3.0</a>
-          <a href="https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md">How it works</a></p>
-          <p class="stack"><span>Scala 3</span><span>Scala.js</span><span>Java 21</span><span>Docker</span><span>GitHub Actions</span></p>
-        </div>
-        <div class="decisions">
-          <h2>Design decisions</h2>
-          <dl>
-            <div><dt>One scheduler, three places</dt><dd>The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.3.0 release.</dd></div>
-            <div><dt>Charge for the scarcer limit</dt><dd>When a pool limits both tokens and requests, a request is charged for whichever it uses more of. A team sending many tiny requests cannot take every slot while looking cheap.</dd></div>
-            <div><dt>An idle share is not saved up</dt><dd>A team that comes back from idle starts level with the others. It is served promptly, and it cannot claim the time it was away. If the next request needs more tokens than are left, everyone waits, so small requests cannot starve large ones.</dd></div>
-            <div><dt>Open about its limits</dt><dd>By default this version runs as one process. Several copies can share one quota through a host board. A waiting standby can take the fence after the active board stops. Joining copies refuse new work while no board is reachable. The fence is a file lock and a ledger on one host. Issue 1 stays open. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider. No container image is published.</dd></div>
-          </dl>
-        </div>
+            <p class="links"><a href="https://github.com/singhsamjot/fairweir">Source code</a>
+            <a href="https://singhsamjot.github.io/fairweir/">Lab</a>
+            <a href="https://github.com/singhsamjot/fairweir/releases/tag/v0.3.0">Release 0.3.0</a>
+            <a href="https://github.com/singhsamjot/fairweir/blob/main/docs/how-it-works.md">How it works</a></p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="fairweir-decisions">
+          <div class="case-label">
+            <p class="kicker">03</p>
+            <h2 id="fairweir-decisions">Design decisions</h2>
+          </div>
+          <div class="case-copy">
+            <dl class="decisions">
+              <div><dt>One scheduler, three places</dt><dd>The gateway, the simulator and the browser lab run the same scheduler. It is an immutable value that never reads a clock, so a run can be replayed and checked. This page runs that scheduler, compiled from the 0.3.0 release.</dd></div>
+              <div><dt>Charge for the scarcer limit</dt><dd>When a pool limits both tokens and requests, a request is charged for whichever it uses more of. A team sending many tiny requests cannot take every slot while looking cheap.</dd></div>
+              <div><dt>An idle share is not saved up</dt><dd>A team that comes back from idle starts level with the others. It is served promptly, and it cannot claim the time it was away. If the next request needs more tokens than are left, everyone waits, so small requests cannot starve large ones.</dd></div>
+              <div><dt>Open about its limits</dt><dd>By default this version runs as one process. Several copies can share one quota through a host board. A waiting standby can take the fence after the active board stops. Joining copies refuse new work while no board is reachable. The fence is a file lock and a ledger on one host. Issue 1 stays open. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider. No container image is published.</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="fairweir-limits">
+          <div class="case-label">
+            <p class="kicker">04</p>
+            <h2 id="fairweir-limits">Limits</h2>
+          </div>
+          <div class="case-copy">
+            <p>By default this version runs as one process. Several copies can share one quota through a host board. A waiting standby can take the fence after the active board stops. Joining copies refuse new work while no board is reachable. The fence is a file lock and a ledger on one host. Issue 1 stays open. Output length is unknown until a response ends, so shares even out over time. The page shows a simulation, and the command-line demo measures the gateway against a mock provider over HTTP. It has not been run against a real provider. No container image is published.</p>
+          </div>
+        </section>
       </div>
     </article>
   </main>
@@ -182,6 +211,7 @@ java -jar fairweir.jar demo</code></pre>
       </nav>
   
   <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
     <h2>Get in touch</h2>
     <p class="email"><a href="mailto:samjotsinghcode@gmail.com">samjotsinghcode<wbr>@gmail.com</a></p>
     <p class="links">

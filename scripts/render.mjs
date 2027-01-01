@@ -1,6 +1,8 @@
-import { renderGitHub, sourceNote } from '../assets/github.js';
 import site from '../content/site.js';
 import projects from '../projects/index.js';
+import { defaults, runScenario } from '../projects/loadwake/model.js';
+import { run as runFairweir } from '../projects/fairweir/model.js';
+import { DEFAULTS } from '../projects/fairweir/scenarios.js';
 
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -31,9 +33,22 @@ function pageUrl(path) {
   return path ? `${site.url}${path}` : site.url;
 }
 
+function asList(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+function caseStudy(p) {
+  const problem = p.problem || p.summary?.[0] || p.tagline;
+  const approach = asList(p.approach).length ? asList(p.approach) : asList(p.summary).slice(p.problem ? 0 : 1);
+  const limitDecision = (p.decisions || []).find((d) => /^open about its limits$/i.test(d.title));
+  const limits = asList(p.limits).length ? asList(p.limits) : limitDecision ? [limitDecision.text] : [];
+  const decisions = p.decisions || [];
+  return { problem, approach: approach.length ? approach : asList(p.summary), limits, decisions };
+}
+
 function nav(depth, current) {
   const home = prefix(depth);
-  const work = depth === 0 ? '#work' : `${home}#work`;
   const contact = '#contact';
   const links = [
     { href: home, label: 'Home', current: current === 'home' },
@@ -60,6 +75,7 @@ function footer(depth) {
   const source = `https://github.com/${site.repo}`;
   return `
   <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
     <h2>Get in touch</h2>
     <p class="email"><a href="mailto:${site.email}">${site.email.replace('@', '<wbr>@')}</a></p>
     <p class="links">
@@ -85,8 +101,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -100,7 +116,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${site.name}, ${site.role.toLowerCase()}, above a chart of a system that fails and doesn't recover">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="${base}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}assets/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}assets/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   ${styles.map((href) => `<link rel="stylesheet" href="${href}">`).join('\n  ')}
   <script type="module" src="${base}assets/site.js"></script>
   ${extra}
@@ -119,7 +136,75 @@ function chrome(depth, current) {
   </header>`;
 }
 
+function paragraphs(items) {
+  return items.map((text) => `<p>${text}</p>`).join('\n            ');
+}
+
+function sparkline(values) {
+  const width = 320;
+  const height = 132;
+  const last = Math.max(values.length - 1, 1);
+  const points = values
+    .map((value, i) => {
+      const x = ((i / last) * width).toFixed(1);
+      const y = (height - 8 - value * (height - 16)).toFixed(1);
+      return `${x},${y}`;
+    })
+    .join(' ');
+  return `<svg viewBox="0 0 ${width} ${height}" focusable="false"><polyline points="${points}" /></svg>`;
+}
+
+function workPreview(slug) {
+  if (slug === 'loadwake') {
+    const result = runScenario(defaults('checkout'));
+    const verdict = result.kind === 'metastable' ? 'Stays down after the fault' : result.kind;
+    return `<span class="work-preview">
+              <span class="work-preview-label">Checkout example, v0.4.0 simulator</span>
+              ${sparkline(result.success)}
+              <span class="work-preview-note">${verdict}. Peak traffic to the payment provider is ${result.peakLoad.toFixed(1)}× normal.</span>
+            </span>`;
+  }
+  if (slug === 'fairweir') {
+    const result = runFairweir(DEFAULTS);
+    const rows = result.results
+      .map((row) => {
+        const total = row.chatAnswered + row.chatFailed;
+        return `<span class="work-preview-row"><span>${row.label}</span><span>${row.chatAnswered} of ${total} chat requests answered</span></span>`;
+      })
+      .join('');
+    return `<span class="work-preview">
+              <span class="work-preview-label">Default batch flood, fairweir 0.3.0 scheduler</span>
+              ${rows}
+              <span class="work-preview-note">A simulation from the same scheduler the project page runs.</span>
+            </span>`;
+  }
+  if (slug === 'writemark') {
+    return `<span class="work-preview">
+              <span class="work-preview-label">Read after a commit</span>
+              <span class="work-preview-row"><span>Replica has replayed the write</span><span>Read from the replica</span></span>
+              <span class="work-preview-row"><span>Wait times out or the replica is unclear</span><span>Read from the primary</span></span>
+              <span class="work-preview-note">The library decides. The application keeps its connections.</span>
+            </span>`;
+  }
+  if (slug === 'dropaudit') {
+    return `<span class="work-preview">
+              <span class="work-preview-label">Health-filter fixture</span>
+              <span class="work-preview-row"><span>GET /health</span><span>dropped, filter</span></span>
+              <span class="work-preview-row"><span>GET /cart</span><span>exported</span></span>
+              <span class="work-preview-note">Pinned otelcol-contrib 0.167.0. A drop names the processor.</span>
+            </span>`;
+  }
+  return `<span class="work-preview">
+              <span class="work-preview-label">Disconnected scanners, ticket T</span>
+              <span class="work-preview-row"><span>First scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Second scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Journal sync</span><span>conflict, already admitted</span></span>
+              <span class="work-preview-note">The sync reports the duplicate. It does not undo the admission.</span>
+            </span>`;
+}
+
 export async function renderProject(p, depth = 1) {
+  const study = caseStudy(p);
   const demo = p.demo
     ? `<div class="demo" data-demo="${asset(depth, p.demo.module)}">${await p.demo.render()}</div>`
     : '';
@@ -128,22 +213,51 @@ export async function renderProject(p, depth = 1) {
       <header class="project-head">
         <p class="kicker">${p.language}</p>
         <h1 id="${p.slug}-name">${p.name}</h1>
-        <p>${p.tagline}</p>
+        <p class="project-lead">${p.tagline}</p>
+        <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
       </header>
       ${demo ? `<div class="demo-shell">${demo}</div>` : ''}
-      <div class="project-body">
-        <div class="summary">
-          ${p.summary.map((text) => `<p>${text}</p>`).join('\n          ')}
-          <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
-          <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n          ')}</p>
-          <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
-        </div>
-        <div class="decisions">
-          <h2>Design decisions</h2>
-          <dl>
-            ${p.decisions.map((d) => `<div><dt>${d.title}</dt><dd>${d.text}</dd></div>`).join('\n            ')}
-          </dl>
-        </div>
+      <div class="case">
+        <section class="case-block" aria-labelledby="${p.slug}-problem">
+          <div class="case-label">
+            <p class="kicker">01</p>
+            <h2 id="${p.slug}-problem">Problem</h2>
+          </div>
+          <div class="case-copy">
+            <p>${study.problem}</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-approach">
+          <div class="case-label">
+            <p class="kicker">02</p>
+            <h2 id="${p.slug}-approach">What it does</h2>
+          </div>
+          <div class="case-copy">
+            ${paragraphs(study.approach)}
+            <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
+            <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n            ')}</p>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-decisions">
+          <div class="case-label">
+            <p class="kicker">03</p>
+            <h2 id="${p.slug}-decisions">Design decisions</h2>
+          </div>
+          <div class="case-copy">
+            <dl class="decisions">
+              ${study.decisions.map((d) => `<div><dt>${d.title}</dt><dd>${d.text}</dd></div>`).join('\n              ')}
+            </dl>
+          </div>
+        </section>
+        <section class="case-block" aria-labelledby="${p.slug}-limits">
+          <div class="case-label">
+            <p class="kicker">04</p>
+            <h2 id="${p.slug}-limits">Limits</h2>
+          </div>
+          <div class="case-copy">
+            ${paragraphs(study.limits.length ? study.limits : ['The writeup above names what this version does not cover.'])}
+          </div>
+        </section>
       </div>
     </article>`;
 }
@@ -188,15 +302,21 @@ function workIndex() {
   return projects
     .map((p, i) => {
       const n = String(i + 1).padStart(2, '0');
+      const problem = String(p.problem || p.summary?.[0] || p.tagline).replace(/<[^>]+>/g, '');
       return `
         <li>
-          <a class="work-row" href="./${p.slug}/">
-            <span class="work-num">${n}</span>
+          <a class="work-card" href="./${p.slug}/">
             <span class="work-copy">
+              <span class="work-top">
+                <span class="work-num">${n}</span>
+                <span class="work-meta">${p.language}${p.demo ? ' · Demo' : ''}</span>
+              </span>
               <span class="work-name">${p.name}</span>
               <span class="work-tagline">${p.tagline}</span>
+              <span class="work-problem">${problem}</span>
+              <span class="work-go">Open the case study</span>
             </span>
-            <span class="work-meta">${p.language}${p.demo ? ' · Demo' : ''}</span>
+            ${workPreview(p.slug)}
           </a>
         </li>`;
     })
@@ -214,11 +334,9 @@ function projectPager(p) {
       </nav>`;
 }
 
-export async function renderHome(github) {
+export async function renderHome() {
   const title = `${site.name}, ${site.role.toLowerCase()}`;
   const image = `${site.url}assets/og.png`;
-  const settings = escapeHtml(JSON.stringify({ ...githubConfig, fetchedAt: github.fetchedAt }));
-  const utc = { timeZone: 'UTC' };
   return `${head({
     title,
     description: site.description,
@@ -230,35 +348,23 @@ export async function renderHome(github) {
   })}
 <body>
   ${chrome(0, 'home')}
-  <div class="intro wrap">
-    <p class="kicker">${site.role}</p>
-    <h1>${site.name}</h1>
-    <p class="lede">${site.intro}</p>
-    <p class="intro-note">Each project is on its own page. loadwake and fairweir keep their working demos there. The fairweir results are simulated.</p>
+  <div class="intro">
+    <div class="wrap intro-copy">
+      <p class="kicker">${site.role}</p>
+      <h1>${site.name}</h1>
+      <p class="lede">${site.intro}</p>
+      <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
+    </div>
   </div>
 
   <main id="main">
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-head">
+        <p class="kicker">Work</p>
         <h2 id="work-title">Projects</h2>
-        <p>Five open-source tools. Open a project for the writeup, the limits, and the source.</p>
       </div>
       <ol class="work-list">${workIndex()}
       </ol>
-    </section>
-
-    <section class="wrap github" id="github" aria-labelledby="github-title" data-github="${settings}">
-      <h2 id="github-title">Recent work on GitHub</h2>
-      <div class="github-body" data-github-body>${renderGitHub(github, utc)}</div>
-      <p class="meta" data-github-note role="status">${sourceNote('saved', github.fetchedAt, utc)}</p>
-    </section>
-
-    <section class="wrap focus" aria-labelledby="focus-title">
-      <h2 id="focus-title">What I work on</h2>
-      <dl>
-        ${site.focus.map((f) => `<div><dt>${f.area}</dt><dd>${f.text}</dd></div>`).join('\n        ')}
-        <div><dt>Languages and frameworks</dt><dd>${site.languages.join(', ')}</dd></div>
-      </dl>
     </section>
   </main>
   ${footer(0)}
@@ -273,7 +379,7 @@ export async function renderPage(github) {
 
 export async function renderProjectPage(p) {
   const title = `${p.name}, ${site.name}`;
-  const description = `${p.tagline} ${p.summary[0]}`.replace(/<[^>]+>/g, '');
+  const description = `${p.tagline} ${p.problem || p.summary[0]}`.replace(/<[^>]+>/g, '');
   const image = `${site.url}assets/og.png`;
   const demoStyles = p.demo?.styles ? [p.demo.styles].flat().map((s) => asset(1, s)) : [];
   const styles = ['../assets/site.css', ...demoStyles];
@@ -313,6 +419,7 @@ export function renderNotFound() {
 </head>
 <body>
   <main class="wrap missing" id="main">
+    <p class="kicker">404</p>
     <h1>Page not found</h1>
     <p class="lede">There's nothing at this address. <a href="${pathname}">Go to ${site.name}'s portfolio</a></p>
   </main>

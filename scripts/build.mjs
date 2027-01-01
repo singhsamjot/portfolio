@@ -10,7 +10,7 @@ const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 const github = await fetchGitHub(githubConfig, { headers: token ? { authorization: `Bearer ${token}` } : {} });
 writeFileSync(new URL('data/github.json', root), `${JSON.stringify(github, null, 2)}\n`);
 
-writeFileSync(new URL('index.html', root), await renderHome(github));
+writeFileSync(new URL('index.html', root), await renderHome());
 writeFileSync(new URL('404.html', root), renderNotFound());
 
 for (const project of projects) {

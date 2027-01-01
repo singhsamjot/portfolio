@@ -24,6 +24,14 @@ export default {
     render: async () => demoHtml(runScenario(first), await shareUrl(first)),
   },
 
+  problem:
+    'A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.',
+  approach: [
+    'loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.',
+  ],
+  limits: [
+    'It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.',
+  ],
   summary: [
     'A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.',
     'loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.',

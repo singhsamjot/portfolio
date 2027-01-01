@@ -4,9 +4,9 @@ export default {
   repo: 'singhsamjot/portfolio',
   name: 'Samjot Singh',
   role: 'Senior full-stack software engineer',
-  intro: 'Senior full-stack software engineer. I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.',
+  intro: 'I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.',
   description:
-    'Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. Each project has its own page. loadwake is at v0.4.0. The fairweir 0.3.0 results are simulated, and fairweir has not been run against a real provider.',
+    'Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. loadwake is at v0.4.0. The fairweir 0.3.0 results are simulated, and fairweir has not been run against a real provider.',
   github: 'singhsamjot',
   email: 'samjotsinghcode@gmail.com',
   linkedin: 'https://www.linkedin.com/in/samjot-singh-43363b293/',
