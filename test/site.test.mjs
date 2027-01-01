@@ -286,6 +286,9 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export/);
   assert.match(section, /A distinguishable log record this Collector omitted is dropped and named log_dedup/);
   assert.match(section, /If a later filter omits the rewritten survivor, that filter is named/);
+  assert.match(section, /A later logs rewrite after log_dedup is reported from the export/);
+  assert.match(section, /If this Collector still exported the rewritten survivor, the result is rewritten/);
+  assert.match(section, /If a later filter omits that rewritten record, that filter is named/);
   assert.match(section, /A capture whose signal does not match the pipeline is refused/);
   assert.match(section, /also audits one logs routing connector/);
   assert.match(section, /names every destination that exported a log record/);

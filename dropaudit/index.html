@@ -147,6 +147,9 @@
               <li><span class="finding-name">Replaced log_dedup record</span><span>A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export.</span></li>
               <li><span class="finding-name">Omitted log_dedup record</span><span>A distinguishable log record this Collector omitted is dropped and named log_dedup.</span></li>
               <li><span class="finding-name">Later log_dedup filter</span><span>If a later filter omits the rewritten survivor, that filter is named.</span></li>
+              <li><span class="finding-name">Later log_dedup rewrite</span><span>A later logs rewrite after log_dedup is reported from the export.</span></li>
+              <li><span class="finding-name">Later rewrite still exported</span><span>If this Collector still exported the rewritten survivor, the result is rewritten.</span></li>
+              <li><span class="finding-name">Later rewrite, then a filter</span><span>If a later filter omits that rewritten record, that filter is named.</span></li>
               <li><span class="finding-name">Signal mismatch</span><span>A capture whose signal does not match the pipeline is refused.</span></li>
               <li><span class="finding-name">Logs routing</span><span>The command also audits one logs routing connector, and it names every destination that exported a log record. It audits action: copy on the one logs routing connector. A log can leave through more than one pipeline.</span></li>
               <li><span class="finding-name">Unmatched logs route</span><span>A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported.</span></li>
