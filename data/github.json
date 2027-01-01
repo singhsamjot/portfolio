@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-31T23:58:31.540Z",
+  "fetchedAt": "2027-01-01T00:22:31.106Z",
   "repos": [
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2026-12-31T23:53:33Z",
+      "pushedAt": "2027-01-01T00:16:16Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53058286394"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53060871728"
       }
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://github.com/singhsamjot/portfolio",
       "description": "Source for my personal site.",
       "language": "JavaScript",
-      "pushedAt": "2026-12-31T23:36:32Z",
+      "pushedAt": "2027-01-01T00:00:05Z",
       "release": null,
       "checks": null
     },
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "b7f3d5c",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/b7f3d5cd8caed2d71a427d33e26fb868496524d5",
+      "message": "Merge pull request #5 from singhsamjot/cursor/logs-routing-e448",
+      "date": "2027-01-01T00:16:16Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "6c7b6cf",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/6c7b6cf89de8f12e474ab58d4c5a8da93e49eb6d",
+      "message": "Audit one logs routing connector through the pinned Collector",
+      "date": "2027-01-01T00:12:54Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "2003e49",
       "url": "https://github.com/singhsamjot/dropaudit/commit/2003e491e0a6b49c0879b35546221ee845098ed3",
       "message": "Merge pull request #4 from singhsamjot/cursor/audit-one-logs-pipeline-923a",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/dropaudit/commit/f241e27d04e0e22ff448ab222c4b37b413de4511",
       "message": "Refuse traces routes that depend on request metadata",
       "date": "2026-12-31T23:28:14Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "68405d8",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/68405d8d2622c4c41785a3787514d771507c462b",
-      "message": "Merge pull request #2 from singhsamjot/cursor/traces-routing-copy-c4be",
-      "date": "2026-12-31T23:10:29Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "1c9d2e9",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/1c9d2e941a2110829f5c3792ce9d4e3ac88d033c",
-      "message": "Audit action copy on one traces routing connector",
-      "date": "2026-12-31T23:08:40Z"
     }
   ]
 }

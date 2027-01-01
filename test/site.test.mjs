@@ -85,8 +85,16 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /also audits one logs pipeline/);
   assert.match(section, /Two identical log records cannot be told apart/);
   assert.match(section, /A capture whose signal does not match the pipeline is refused/);
-  assert.match(section, /Logs routing and metrics stay uncovered/);
+  assert.match(section, /also audits one logs routing connector/);
+  assert.match(section, /names every destination that exported a log record/);
+  assert.match(section, /A log that matches no route, with no default_pipelines, is reported from what that pinned Collector exported/);
+  assert.match(section, /Two identical routed logs cannot be told apart/);
+  assert.match(section, /Logs action copy stays refused/);
+  assert.match(section, /A logs route that depends on request metadata stays refused/);
+  assert.match(section, /Metrics stay uncovered/);
   assert.match(section, /Other connectors stay refused/);
+  assert.doesNotMatch(section, /Logs routing and metrics stay uncovered/);
+  assert.doesNotMatch(section, /identical routed logs can be told apart/i);
   assert.doesNotMatch(section, /identical log records can be told apart/i);
   assert.doesNotMatch(section, /The first version covers traces, one pinned Contrib release, and one traces pipeline/);
   assert.match(section, /class="project project-plain"/);
