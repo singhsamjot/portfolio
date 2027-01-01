@@ -1,5 +1,8 @@
 import site from '../content/site.js';
 import projects from '../projects/index.js';
+import { defaults, runScenario } from '../projects/loadwake/model.js';
+import { run as runFairweir } from '../projects/fairweir/model.js';
+import { DEFAULTS } from '../projects/fairweir/scenarios.js';
 
 const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -98,8 +101,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#eef2ef" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101614" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -113,7 +116,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${site.name}, ${site.role.toLowerCase()}, above a chart of a system that fails and doesn't recover">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="${base}assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}assets/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${base}assets/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   ${styles.map((href) => `<link rel="stylesheet" href="${href}">`).join('\n  ')}
   <script type="module" src="${base}assets/site.js"></script>
   ${extra}
@@ -136,15 +140,67 @@ function paragraphs(items) {
   return items.map((text) => `<p>${text}</p>`).join('\n            ');
 }
 
-function plate(slug) {
-  const drawings = {
-    loadwake: `<svg viewBox="0 0 320 180" focusable="false"><path d="M16 42h288" /><path d="M16 138h288" /><path class="plate-fault" d="M118 28v124" /><path class="plate-line" d="M16 46c40 0 70 2 92 8 18 42 28 78 42 84 28 10 86 8 154 6" /></svg>`,
-    fairweir: `<svg viewBox="0 0 320 180" focusable="false"><rect x="28" y="36" width="78" height="108" /><rect x="121" y="68" width="78" height="76" /><rect x="214" y="52" width="78" height="92" /><path d="M28 156h264" /></svg>`,
-    writemark: `<svg viewBox="0 0 320 180" focusable="false"><rect x="36" y="40" width="108" height="100" /><rect x="176" y="40" width="108" height="100" /><path d="M144 90h32" /><path class="plate-line" d="M60 78h60M60 102h44" /><path d="M200 78h60M200 102h44" /></svg>`,
-    dropaudit: `<svg viewBox="0 0 320 180" focusable="false"><path d="M48 40h224M48 70h224M48 100h168M48 130h196" /><circle class="plate-mark" cx="248" cy="100" r="7" /></svg>`,
-    lateflag: `<svg viewBox="0 0 320 180" focusable="false"><circle cx="96" cy="90" r="28" /><circle cx="224" cy="90" r="28" /><path d="M124 90h72" /><path class="plate-fault" d="M214 78l20 24M234 78l-20 24" /></svg>`,
-  };
-  return `<span class="work-plate" aria-hidden="true">${drawings[slug] || ''}</span>`;
+function sparkline(values) {
+  const width = 320;
+  const height = 132;
+  const last = Math.max(values.length - 1, 1);
+  const points = values
+    .map((value, i) => {
+      const x = ((i / last) * width).toFixed(1);
+      const y = (height - 8 - value * (height - 16)).toFixed(1);
+      return `${x},${y}`;
+    })
+    .join(' ');
+  return `<svg viewBox="0 0 ${width} ${height}" focusable="false"><polyline points="${points}" /></svg>`;
+}
+
+function workPreview(slug) {
+  if (slug === 'loadwake') {
+    const result = runScenario(defaults('checkout'));
+    const verdict = result.kind === 'metastable' ? 'Stays down after the fault' : result.kind;
+    return `<span class="work-preview">
+              <span class="work-preview-label">Checkout example, v0.4.0 simulator</span>
+              ${sparkline(result.success)}
+              <span class="work-preview-note">${verdict}. Peak traffic to the payment provider is ${result.peakLoad.toFixed(1)}× normal.</span>
+            </span>`;
+  }
+  if (slug === 'fairweir') {
+    const result = runFairweir(DEFAULTS);
+    const rows = result.results
+      .map((row) => {
+        const total = row.chatAnswered + row.chatFailed;
+        return `<span class="work-preview-row"><span>${row.label}</span><span>${row.chatAnswered} of ${total} chat requests answered</span></span>`;
+      })
+      .join('');
+    return `<span class="work-preview">
+              <span class="work-preview-label">Default batch flood, fairweir 0.3.0 scheduler</span>
+              ${rows}
+              <span class="work-preview-note">A simulation from the same scheduler the project page runs.</span>
+            </span>`;
+  }
+  if (slug === 'writemark') {
+    return `<span class="work-preview">
+              <span class="work-preview-label">Read after a commit</span>
+              <span class="work-preview-row"><span>Replica has replayed the write</span><span>Read from the replica</span></span>
+              <span class="work-preview-row"><span>Wait times out or the replica is unclear</span><span>Read from the primary</span></span>
+              <span class="work-preview-note">The library decides. The application keeps its connections.</span>
+            </span>`;
+  }
+  if (slug === 'dropaudit') {
+    return `<span class="work-preview">
+              <span class="work-preview-label">Health-filter fixture</span>
+              <span class="work-preview-row"><span>GET /health</span><span>dropped, filter</span></span>
+              <span class="work-preview-row"><span>GET /cart</span><span>exported</span></span>
+              <span class="work-preview-note">Pinned otelcol-contrib 0.167.0. A drop names the processor.</span>
+            </span>`;
+  }
+  return `<span class="work-preview">
+              <span class="work-preview-label">Disconnected scanners, ticket T</span>
+              <span class="work-preview-row"><span>First scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Second scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Journal sync</span><span>conflict, already admitted</span></span>
+              <span class="work-preview-note">The sync reports the duplicate. It does not undo the admission.</span>
+            </span>`;
 }
 
 export async function renderProject(p, depth = 1) {
@@ -260,7 +316,7 @@ function workIndex() {
               <span class="work-problem">${problem}</span>
               <span class="work-go">Open the case study</span>
             </span>
-            ${plate(p.slug)}
+            ${workPreview(p.slug)}
           </a>
         </li>`;
     })
@@ -292,10 +348,22 @@ export async function renderHome() {
   })}
 <body>
   ${chrome(0, 'home')}
-  <div class="intro wrap">
-    <p class="kicker">${site.role}</p>
-    <h1>${site.name}</h1>
-    <p class="lede">${site.intro}</p>
+  <div class="intro">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <p class="kicker">${site.role}</p>
+        <h1>${site.name}</h1>
+        <p class="lede">${site.intro}</p>
+        <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
+      </div>
+      <aside class="intro-panel" aria-label="Languages and focus">
+        <p class="kicker">Languages</p>
+        <p class="intro-langs">${site.languages.join(' · ')}</p>
+        <ul>
+          ${site.focus.map((f) => `<li><strong>${f.area}</strong><span>${f.text}</span></li>`).join('\n          ')}
+        </ul>
+      </aside>
+    </div>
   </div>
 
   <main id="main">

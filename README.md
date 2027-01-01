@@ -20,7 +20,7 @@ The pages ask search engines not to index them (`noindex, nofollow`), and `/port
 | `loadwake/`, `fairweir/`, `writemark/`, `dropaudit/`, `lateflag/` | One page per project, with the writeup, limits, source links, and any demo |
 | `content/site.js` | Name, introduction, focus areas and contact links |
 | `projects/` | One folder per project, listed in order in `projects/index.js` |
-| `assets/` | Styles, font and images |
+| `assets/` | Styles, fonts and images |
 | `data/github.json` | The saved GitHub data used when the API can't be reached |
 | `scripts/` | Build, local server and update scripts |
 | `sw.js` | Removes the service worker that the previous version of this site installed |
@@ -84,4 +84,4 @@ npm run build && npm test
 
 ## Credits
 
-The typeface is [Archivo](https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License](assets/fonts/OFL.txt).
+Display titles use [Source Serif 4](https://github.com/adobe-fonts/source-serif), and body text uses [Source Sans 3](https://github.com/adobe-fonts/source-sans). Both are under the SIL Open Font License ([Source Serif 4](assets/fonts/OFL-SourceSerif4.txt), [Source Sans 3](assets/fonts/OFL-SourceSans3.txt)).
