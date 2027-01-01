@@ -49,6 +49,10 @@ export default {
         { name: 'Later parent filter', text: 'If a later filter omits the parent, the result names that filter as a drop.' },
         { name: 'No invented span id', text: 'The command does not invent a span id. The summary span id was never in the capture, so it stays not in the capture.' },
         { name: 'Below the threshold', text: 'Below the aggregate threshold, original leaf ids stay exported.' },
+        { name: 'Destination span_pruning', text: 'A destination span_pruning collapse is reported from that destination export. Original leaf span ids that this destination replaced with a summary span are dropped and named span_pruning on that destination. An original parent that this destination replaced is dropped and named span_pruning on that destination. The parent stays exported on that destination when this Collector still exported that parent. A surviving summary with the same name is not the original span.' },
+        { name: 'Copy destination without pruning', text: 'If a copy destination did not prune, those original ids stay exported from that copy destination.' },
+        { name: 'Destination pruning fan-out', text: 'If the pruning destination fans out, the result names every exporter that exported the parent and does not name an exporter as having exported those original leaf ids.' },
+        { name: 'Later destination summary filter', text: 'If a later destination filter omits the summary, that filter is named for the collapsed leaves on that destination.' },
       ],
     },
     {
@@ -87,7 +91,7 @@ export default {
   ],
   limits: [
     'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.',
-    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Destination span_pruning, span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
+    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
   ],
   summary: [
     'A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.',
