@@ -10,8 +10,8 @@
   <meta name="description" content="Applies one admission policy to a fixture of scans, then syncs the scanner journals. Two disconnected scanners can both admit the same ticket. Each device only knows its own journal. A later sync can print that the duplicate happened. It cannot undo an admission that already took place.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/lateflag/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -60,7 +60,6 @@
       <div class="case">
         <section class="case-block" aria-labelledby="lateflag-problem">
           <div class="case-label">
-            <p class="kicker">01</p>
             <h2 id="lateflag-problem">Problem</h2>
           </div>
           <div class="case-copy">
@@ -69,12 +68,23 @@
         </section>
         <section class="case-block" aria-labelledby="lateflag-approach">
           <div class="case-label">
-            <p class="kicker">02</p>
             <h2 id="lateflag-approach">What it does</h2>
           </div>
           <div class="case-copy">
-            <p>lateflag is a local command. It applies one admission policy to a fixture and then syncs scanner journals. For each scan it prints admit or refuse and the reason. After the sync it prints a conflict when more than one scanner admitted the same ticket, and it says that each admission already happened.</p>
-            <p>A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable. The idea is not new. This is not a door app and has not been used at a real event.</p>
+            <p>lateflag is a local command. It applies one admission policy to a fixture and then syncs scanner journals. For each scan it prints admit or refuse and the reason. After the sync it prints a conflict when more than one scanner admitted the same ticket, and it says that each admission already happened. The list below is what a run can show.</p>
+            <div class="finding-group">
+              <h3>What a run can show</h3>
+              <ul class="findings">
+              <li><span class="finding-name">Reachability</span><span>A fixture can change a scanner's reachability.</span></li>
+              <li><span class="finding-name">Reconnect</span><span>A reconnect uploads local admissions and does not reverse them.</span></li>
+              <li><span class="finding-name">Still disconnected</span><span>A still-disconnected scanner can still admit the same ticket.</span></li>
+              <li><span class="finding-name">Final sync</span><span>The final sync still only reports that each admission already happened.</span></li>
+              <li><span class="finding-name">One admission</span><span>Unrestricted disconnected scanners cannot guarantee one admission.</span></li>
+              <li><span class="finding-name">Physical admission</span><span>Synchronization cannot reverse a physical admission.</span></li>
+              <li><span class="finding-name">Assigned gates</span><span>Assigned-gate policy reduces cross-gate risk and does not make admission unique. Two disconnected scanners at the same assigned gate can still both admit the ticket.</span></li>
+              <li><span class="finding-name">Strict online</span><span>Strict online refuses when the authority is unreachable, and no admission is recorded.</span></li>
+              </ul>
+            </div>
             <pre tabindex="0" role="region" aria-label="Commands to run lateflag"><code>git clone https://github.com/singhsamjot/lateflag.git
 cd lateflag
 python3 -m lateflag demo</code></pre>
@@ -85,7 +95,6 @@ python3 -m lateflag demo</code></pre>
         </section>
         <section class="case-block" aria-labelledby="lateflag-decisions">
           <div class="case-label">
-            <p class="kicker">03</p>
             <h2 id="lateflag-decisions">Design decisions</h2>
           </div>
           <div class="case-copy">
@@ -94,17 +103,16 @@ python3 -m lateflag demo</code></pre>
               <div><dt>A conflict report is not prevention</dt><dd>Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. The report does not say that a later scan was undone.</dd></div>
               <div><dt>A reconnect uploads local admissions</dt><dd>A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</dd></div>
               <div><dt>Assignment does not make admission unique</dt><dd>Assigned-gate policy reduces cross-gate risk and does not make admission unique. Two disconnected scanners at the same assigned gate can still both admit the ticket. Strict online refuses when the authority is unreachable, and no admission is recorded.</dd></div>
-              <div><dt>Open about its limits</dt><dd>The idea is not new. This is not a door app and has not been used at a real event. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable. A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</dd></div>
+              <div><dt>Open about its limits</dt><dd>The idea is not new. This is not a door app and has not been used at a real event.</dd></div>
             </dl>
           </div>
         </section>
         <section class="case-block" aria-labelledby="lateflag-limits">
           <div class="case-label">
-            <p class="kicker">04</p>
             <h2 id="lateflag-limits">Limits</h2>
           </div>
           <div class="case-copy">
-            <p>The idea is not new. This is not a door app and has not been used at a real event. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique. Strict online refuses when the authority is unreachable. A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</p>
+            <p>The idea is not new. This is not a door app and has not been used at a real event. Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. Assigned-gate policy reduces cross-gate risk and does not make admission unique.</p>
           </div>
         </section>
       </div>

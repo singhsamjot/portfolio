@@ -27,7 +27,19 @@ export default {
   problem:
     'A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a <a href="https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf">metastable failure</a>.',
   approach: [
-    'loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.',
+    'loadwake finds a metastable failure before release. This page runs the v0.4.0 simulator on the two example systems. The list below is what the tool does.',
+  ],
+  findings: [
+    {
+      title: 'Results',
+      items: [
+        { name: 'Describe the system', text: 'You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics.' },
+        { name: 'Imported assumptions', text: 'Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions.' },
+        { name: 'Simulate a fault', text: 'It simulates a fault and reports whether the system recovers.' },
+        { name: 'Recommend a fix', text: 'It recommends the least invasive fix.' },
+        { name: 'Where it runs', text: 'It runs as a command-line tool, in a pull request check, or in the browser.' },
+      ],
+    },
   ],
   limits: [
     'It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.',

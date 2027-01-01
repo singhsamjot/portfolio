@@ -10,8 +10,8 @@
   <meta name="description" content="Senior full-stack software engineer working on distributed systems, cloud infrastructure and AI-powered applications. loadwake is at v0.4.0. The fairweir 0.3.0 results are simulated, and fairweir has not been run against a real provider.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
@@ -47,16 +47,15 @@
       </nav>
     </div>
   </header>
-  <div class="intro">
-    <div class="wrap intro-copy">
-      <p class="kicker">Senior full-stack software engineer</p>
-      <h1>Samjot Singh</h1>
-      <p class="lede">I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.</p>
-      <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
-    </div>
-  </div>
-
   <main id="main">
+    <section class="stage">
+      <div class="wrap mast">
+        <p class="kicker">Senior full-stack software engineer</p>
+        <h1>Samjot Singh</h1>
+        <p class="lede">I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered</span> applications, in Scala, Java, Python, TypeScript and React.</p>
+        <p class="stage-actions"><a class="button" href="#work">See the projects</a></p>
+      </div>
+    </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <p class="kicker">Work</p>
@@ -72,8 +71,7 @@
               </span>
               <span class="work-name">loadwake</span>
               <span class="work-tagline">Finds the retry storms that keep a system down long after the original problem is gone.</span>
-              <span class="work-problem">A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a metastable failure.</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             <span class="work-preview">
               <span class="work-preview-label">Checkout example, v0.4.0 simulator</span>
@@ -91,8 +89,7 @@
               </span>
               <span class="work-name">fairweir</span>
               <span class="work-tagline">Shares one LLM rate limit between teams, so a batch job can't lock out a chat product.</span>
-              <span class="work-problem">LLM providers set rate limits per account, not per team. When a nightly batch job and a chat product share an account, the batch job can keep the quota at zero and the chat requests get refused. A higher limit helps only until the batch job grows into it.</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             <span class="work-preview">
               <span class="work-preview-label">Default batch flood, fairweir 0.3.0 scheduler</span>
@@ -110,8 +107,7 @@
               </span>
               <span class="work-name">writemark</span>
               <span class="work-tagline">Lets a session read its own write from a PostgreSQL replica, or falls back to the primary.</span>
-              <span class="work-problem">Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             <span class="work-preview">
               <span class="work-preview-label">Read after a commit</span>
@@ -130,8 +126,7 @@
               </span>
               <span class="work-name">dropaudit</span>
               <span class="work-tagline">Replays an OTLP JSON capture through a pinned Collector. Each span is reported as exported, dropped, or rewritten. Each log record is reported as exported, dropped, or rewritten.</span>
-              <span class="work-problem">A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             <span class="work-preview">
               <span class="work-preview-label">Health-filter fixture</span>
@@ -150,8 +145,7 @@
               </span>
               <span class="work-name">lateflag</span>
               <span class="work-tagline">Applies one admission policy to a fixture of scans, then syncs the scanner journals.</span>
-              <span class="work-problem">Two disconnected scanners can both admit the same ticket. Each device only knows its own journal. A later sync can print that the duplicate happened. It cannot undo an admission that already took place.</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             <span class="work-preview">
               <span class="work-preview-label">Disconnected scanners, ticket T</span>

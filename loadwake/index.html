@@ -10,8 +10,8 @@
   <meta name="description" content="Finds the retry storms that keep a system down long after the original problem is gone. A service can look healthy, hit a brief slowdown, and stay down long after the slowdown ends. Callers time out and retry, the extra load keeps the dependency slow, and that causes more timeouts. This is a metastable failure.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/loadwake/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -132,7 +132,6 @@
       <div class="case">
         <section class="case-block" aria-labelledby="loadwake-problem">
           <div class="case-label">
-            <p class="kicker">01</p>
             <h2 id="loadwake-problem">Problem</h2>
           </div>
           <div class="case-copy">
@@ -141,11 +140,20 @@
         </section>
         <section class="case-block" aria-labelledby="loadwake-approach">
           <div class="case-label">
-            <p class="kicker">02</p>
             <h2 id="loadwake-approach">What it does</h2>
           </div>
           <div class="case-copy">
-            <p>loadwake finds it before release. You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics. Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions. It simulates a fault, reports whether the system recovers, and recommends the least invasive fix. It runs as a command-line tool, in a pull request check, or in the browser. This page runs the v0.4.0 simulator on the two example systems.</p>
+            <p>loadwake finds a metastable failure before release. This page runs the v0.4.0 simulator on the two example systems. The list below is what the tool does.</p>
+            <div class="finding-group">
+              <h3>Results</h3>
+              <ul class="findings">
+              <li><span class="finding-name">Describe the system</span><span>You describe your services, timeouts and retry policies in YAML, or build a first topology from OpenTelemetry traces or metrics.</span></li>
+              <li><span class="finding-name">Imported assumptions</span><span>Traces do not record concurrency, queue sizes or timeouts, so those imported values are marked as assumptions.</span></li>
+              <li><span class="finding-name">Simulate a fault</span><span>It simulates a fault and reports whether the system recovers.</span></li>
+              <li><span class="finding-name">Recommend a fix</span><span>It recommends the least invasive fix.</span></li>
+              <li><span class="finding-name">Where it runs</span><span>It runs as a command-line tool, in a pull request check, or in the browser.</span></li>
+              </ul>
+            </div>
             <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https://github.com/singhsamjot/loadwake &#38;&#38; cd loadwake
 npm ci &#38;&#38; npm link
 loadwake import examples/traces/checkout.jsonl --out topology.yaml
@@ -160,7 +168,6 @@ loadwake fix examples/checkout.yaml</code></pre>
         </section>
         <section class="case-block" aria-labelledby="loadwake-decisions">
           <div class="case-label">
-            <p class="kicker">03</p>
             <h2 id="loadwake-decisions">Design decisions</h2>
           </div>
           <div class="case-copy">
@@ -174,7 +181,6 @@ loadwake fix examples/checkout.yaml</code></pre>
         </section>
         <section class="case-block" aria-labelledby="loadwake-limits">
           <div class="case-label">
-            <p class="kicker">04</p>
             <h2 id="loadwake-limits">Limits</h2>
           </div>
           <div class="case-copy">
