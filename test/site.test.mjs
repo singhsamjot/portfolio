@@ -263,7 +263,10 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /Original leaf span ids that this Collector replaced with a summary span are dropped and named span_pruning/);
   assert.match(section, /The parent stays exported on the destination that received it when this Collector still exported that parent/);
   assert.match(section, /If a later destination filter omits the summary, that filter is named for the collapsed leaves\./);
-  assert.match(section, /Outlier preservation and log_dedup stay later/);
+  assert.match(section, /Outlier preservation stays later/);
+  assert.doesNotMatch(section, /log_dedup stay later/);
+  assert.doesNotMatch(section, /log_dedup stays for later/);
+  assert.doesNotMatch(section, /Outlier preservation and log_dedup stay later/);
   assert.doesNotMatch(section, /span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later/);
   assert.doesNotMatch(section, /Destination span_pruning,/);
   assert.doesNotMatch(section, /parent aggregation above the leaves/);
@@ -279,7 +282,10 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter/);
   assert.match(section, /Two identical log records cannot be told apart/);
   assert.match(section, /Two records that still share an identity after a rewrite cannot be told apart/);
-  assert.match(section, /log_dedup stays for later/);
+  assert.match(section, /A log_dedup collapse is reported from the export/);
+  assert.match(section, /A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export/);
+  assert.match(section, /A distinguishable log record this Collector omitted is dropped and named log_dedup/);
+  assert.match(section, /If a later filter omits the rewritten survivor, that filter is named/);
   assert.match(section, /A capture whose signal does not match the pipeline is refused/);
   assert.match(section, /also audits one logs routing connector/);
   assert.match(section, /names every destination that exported a log record/);

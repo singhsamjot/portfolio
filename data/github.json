@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2027-01-01T20:14:56.806Z",
+  "fetchedAt": "2027-01-01T20:52:28.867Z",
   "repos": [
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2027-01-01T20:05:45Z",
+      "pushedAt": "2027-01-01T20:42:57Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53192404279"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53196894891"
       }
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://github.com/singhsamjot/portfolio",
       "description": "Source for my personal site.",
       "language": "JavaScript",
-      "pushedAt": "2027-01-01T19:44:31Z",
+      "pushedAt": "2027-01-01T20:17:40Z",
       "release": null,
       "checks": null
     },
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "0124058",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/0124058caee133f8fa9c5d5dd9f51d6f08f08330",
+      "message": "Merge pull request #22 from singhsamjot/cursor/log-dedup-60b9",
+      "date": "2027-01-01T20:42:56Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "af72c48",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/af72c486769a4f532d8e6ff3eaf9cb8b8c705d6b",
+      "message": "Report a log_dedup collapse from the export",
+      "date": "2027-01-01T20:36:02Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "b557ea8",
       "url": "https://github.com/singhsamjot/dropaudit/commit/b557ea8f2cfab873aec85469694962d420d2e7a4",
       "message": "Merge pull request #21 from singhsamjot/cursor/routing-input-span-pruning-340d",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/dropaudit/commit/a7f99aac2fb87bee36022864ac4b82cf7ebd2d70",
       "message": "Report a destination span_pruning collapse from that destination export",
       "date": "2027-01-01T19:27:37Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "354e3e8",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/354e3e88ff606de7b6dcf0922d5d850a9662fb51",
-      "message": "Merge pull request #19 from singhsamjot/cursor/span-pruning-parent-aggregation-90f5",
-      "date": "2027-01-01T18:53:16Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "94ef7ae",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/94ef7ae6ee30a02195df4269b69eb760db7cdd16",
-      "message": "Report a span_pruning collapse when the parent was also replaced",
-      "date": "2027-01-01T18:48:00Z"
     }
   ]
 }
