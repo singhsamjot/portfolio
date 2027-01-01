@@ -238,7 +238,11 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A span_pruning collapse is reported from the export/);
   assert.match(section, /A collapsed leaf is reported dropped and named span_pruning/);
   assert.match(section, /The result says this Collector replaced the original span with a summary span/);
+  assert.match(section, /When this Collector wrote more than one summary span with the same name, each collapsed leaf is paired to the summary this export carried, using the parent and the attributes that summary kept/);
+  assert.match(section, /Those original leaf ids are dropped and named span_pruning, not rewritten/);
   assert.match(section, /If a later filter omits the summary span, the result names that filter for the collapsed leaves/);
+  assert.match(section, /If a later filter omits one summary, the result names that filter for that group's collapsed leaves/);
+  assert.match(section, /If a later filter omits every summary with that name, the result names that filter/);
   assert.match(section, /If a later filter omits the parent, the result names that filter as a drop/);
   assert.match(section, /The command does not invent a span id/);
   assert.match(section, /Below the aggregate threshold, original leaf ids stay exported/);
