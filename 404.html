@@ -4,16 +4,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex, nofollow">
   <title>Page not found, Samjot Singh</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="/portfolio/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/portfolio/assets/apple-touch-icon.png">
+  <link rel="preload" href="/portfolio/assets/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/portfolio/assets/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/portfolio/assets/site.css">
+  <script type="module" src="/portfolio/assets/site.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/portfolio/">Samjot Singh</a>
+      
+      <nav class="site-nav" aria-label="Site">
+        <div class="nav-wide"><a href="/portfolio/">Home</a><a href="/portfolio/loadwake/">loadwake</a><a href="/portfolio/fairweir/">fairweir</a><a href="/portfolio/writemark/">writemark</a><a href="/portfolio/dropaudit/">dropaudit</a><a href="/portfolio/lateflag/">lateflag</a><a href="/portfolio/#contact">Contact</a></div>
+        <details class="nav-narrow">
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
+          <div class="nav-panel"><a href="/portfolio/">Home</a><a href="/portfolio/loadwake/">loadwake</a><a href="/portfolio/fairweir/">fairweir</a><a href="/portfolio/writemark/">writemark</a><a href="/portfolio/dropaudit/">dropaudit</a><a href="/portfolio/lateflag/">lateflag</a><a href="/portfolio/#contact">Contact</a></div>
+        </details>
+      </nav>
+    </div>
+  </header>
   <main class="wrap missing" id="main">
     <p class="kicker">404</p>
     <h1>Page not found</h1>
     <p class="lede">There's nothing at this address. <a href="/portfolio/">Go to Samjot Singh's portfolio</a></p>
   </main>
+  <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="email"><a href="mailto:samjotsinghcode@gmail.com">samjotsinghcode<wbr>@gmail.com</a></p>
+    <p class="links">
+      <a href="https://github.com/singhsamjot" rel="me">GitHub</a>
+      <a href="https://www.linkedin.com/in/samjot-singh-43363b293/" rel="me">LinkedIn</a>
+      <a href="https://github.com/singhsamjot/portfolio">Source of this site</a>
+      <a href="/portfolio/">Portfolio home</a>
+    </p>
+  </footer>
 </body>
 </html>

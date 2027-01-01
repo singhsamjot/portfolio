@@ -13,18 +13,23 @@ export function chartLabel(result) {
   return `${result.label}: ${result.chatAnswered} of ${total} chat requests answered. Each mark is one chat request, placed by how long it waited.`;
 }
 
-export function chartSvg(result, durationMs) {
+export function waitScale(results) {
+  const waits = results.flatMap((result) => result.points.map((point) => point.wait));
+  return Math.max(1000, ...waits, 1);
+}
+
+export function chartSvg(result, durationMs, maxWait = waitScale([result])) {
   const width = 640;
-  const height = 148;
+  const height = 188;
   const padX = 18;
-  const padTop = 14;
-  const padBottom = 18;
+  const padTop = 12;
+  const padBottom = 16;
   const plotH = height - padTop - padBottom;
-  const maxWait = Math.max(40_000, ...result.points.map((p) => p.wait), 1);
+  const scale = Math.max(maxWait, 1);
   const marks = result.points
     .map((point) => {
       const x = (padX + (point.at / durationMs) * (width - padX * 2)).toFixed(1);
-      const y = (padTop + plotH - (Math.min(point.wait, maxWait) / maxWait) * plotH).toFixed(1);
+      const y = (padTop + plotH - (Math.min(point.wait, scale) / scale) * plotH).toFixed(1);
       return point.ok
         ? `<circle cx="${x}" cy="${y}" r="4.5"/>`
         : `<path d="M${x} ${y}l-5-5m0 5l5-5" />`;
@@ -33,7 +38,7 @@ export function chartSvg(result, durationMs) {
   return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(chartLabel(result))}"><line x1="${padX}" y1="${height - padBottom}" x2="${width - padX}" y2="${height - padBottom}"/>${marks}</svg>`;
 }
 
-export function rowHtml(result, durationMs) {
+export function rowHtml(result, durationMs, maxWait) {
   const total = result.chatAnswered + result.chatFailed;
   const wait = result.chatAnswered === 0 ? 'none' : seconds(result.chatP95WaitMs);
   return `<section class="fw-row${result.id === 'Fair' ? ' fw-own' : ''}" data-row="${result.id}">
@@ -46,7 +51,7 @@ export function rowHtml(result, durationMs) {
       </dl>
       <div class="fw-chart-block">
         <div class="fw-y" aria-hidden="true"><span>Long wait</span><span>Short wait</span></div>
-        <div class="fw-chart" data-chart>${chartSvg(result, durationMs)}</div>
+        <div class="fw-chart" data-chart>${chartSvg(result, durationMs, maxWait)}</div>
         <p class="fw-x">Each mark is one chat request. Crosses failed.</p>
       </div>
     </section>`;
@@ -79,7 +84,7 @@ export function demoHtml(run, url) {
       ${knobs}
   </fieldset>
   <div class="fw-results wrap" data-results>
-    ${run.results.map((result) => rowHtml(result, run.durationMs)).join('\n    ')}
+    ${run.results.map((result) => rowHtml(result, run.durationMs, waitScale(run.results))).join('\n    ')}
   </div>
   <p class="fw-foot wrap">Each change reruns the scheduler from fairweir 0.3.0 in your browser. <a data-full href="${url}">Open this setup in the lab</a></p>
   <p class="sr-only" role="status" data-status></p>

@@ -41,7 +41,7 @@
       <nav class="site-nav" aria-label="Site">
         <div class="nav-wide"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/" aria-current="page">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         <details class="nav-narrow">
-          <summary>Menu</summary>
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
           <div class="nav-panel"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/" aria-current="page">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         </details>
       </nav>
@@ -57,6 +57,12 @@
         <p class="stack"><span>Java 17</span><span>JDBC</span><span>PostgreSQL</span><span>Maven</span><span>Docker</span><span>GitHub Actions</span></p>
       </header>
       
+      <div class="result-shell"><span class="work-preview project-result">
+              <span class="work-preview-label">Read after a commit</span>
+              <span class="work-preview-row"><span>Replica has replayed the write</span><span>Read from the replica</span></span>
+              <span class="work-preview-row"><span>Wait times out or the replica is unclear</span><span>Read from the primary</span></span>
+              <span class="work-preview-note">The library decides. The application keeps its connections.</span>
+            </span></div>
       <div class="case">
         <section class="case-block" aria-labelledby="writemark-problem">
           <div class="case-label">
@@ -81,7 +87,7 @@
               <li><span class="finding-name">Tested versions</span><span>It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.</span></li>
               </ul>
             </div>
-            <pre tabindex="0" role="region" aria-label="Commands to run writemark"><code>git clone https://github.com/singhsamjot/writemark.git
+            <pre tabindex="0" role="region" aria-label="Commands to run writemark"><code>git clone https:/<wbr>/<wbr>github.com/<wbr>singhsamjot/<wbr>writemark.git
 cd writemark
 mvn -q -DskipTests package</code></pre>
             <p class="links"><a href="https://github.com/singhsamjot/writemark">Source code</a>
@@ -98,7 +104,6 @@ mvn -q -DskipTests package</code></pre>
               <div><dt>The application keeps its connections</dt><dd>writemark records a write position after commit and decides whether a later read may use a replica. The application opens the pools and runs the SQL.</dd></div>
               <div><dt>Wait, then check the replica</dt><dd>On PostgreSQL 19 it waits for the replica to replay the write. On PostgreSQL 15 through 18 it polls the replay position. A successful wait is not enough: the replica also has to still be the same cluster on the same timeline.</dd></div>
               <div><dt>Uncertain reads go to the primary</dt><dd>If the wait times out, the replica is not in recovery, the timeline changed, the connection already holds a lock, or the state is unclear, the read uses the primary.</dd></div>
-              <div><dt>Open about its limits</dt><dd>The idea is not new. This version gives read-your-writes for the session that holds the position. It has been tested against local PostgreSQL 18.7 and 19.0, not in production, and it is not published to Maven Central.</dd></div>
             </dl>
           </div>
         </section>

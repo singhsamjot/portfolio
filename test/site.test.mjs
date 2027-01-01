@@ -74,6 +74,23 @@ test('search engines are asked not to index the site', () => {
   assert.equal(existsSync(new URL('../robots.txt', root)), false);
 });
 
+test('the missing page keeps the site chrome', () => {
+  const missing = read('404.html');
+  assert.match(missing, /<header class="site-header">/);
+  assert.match(missing, /class="nav-narrow"/);
+  assert.match(missing, /nav-close-label">Close</);
+  assert.match(missing, /id="contact"/);
+  assert.match(missing, /href="\/portfolio\/loadwake\/"/);
+  assert.match(missing, /Page not found/);
+});
+
+test('install commands wrap instead of clipping', () => {
+  const css = read('assets/site.css');
+  assert.match(css, /white-space: pre-wrap/);
+  assert.match(css, /overflow-wrap: anywhere/);
+  assert.match(css, /scroll-padding-top: 4\.75rem/);
+});
+
 test('the pages load nothing from other hosts', () => {
   for (const page of allPages) {
     assert.doesNotMatch(page, /<(?:script|img|iframe|source)[^>]+src="https?:/);
@@ -122,7 +139,32 @@ test('each project page keeps the technical writeup, source links, and any exist
     else assert.doesNotMatch(page, /data-demo/);
     assert.doesNotMatch(page, /Fidelity|Cloudflare|Plaid/);
     assert.doesNotMatch(page, /(?:is unique|unique project|first of its kind)/i);
+    assert.doesNotMatch(page, /Open about its limits/);
+    assert.doesNotMatch(page, /span_pruning/);
+    assert.match(page, /nav-close-label">Close</);
+    const escaped = project.command
+      .join('\n')
+      .replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
+      .replace(/\//g, '/<wbr>');
+    assert.match(page, new RegExp(escaped.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
+});
+
+test('writemark, dropaudit, and lateflag show the same fixture result as the home row', () => {
+  assert.match(html, /Health-filter fixture/);
+  assert.match(projectHtml.dropaudit, /class="work-preview project-result"/);
+  assert.match(projectHtml.dropaudit, /Health-filter fixture/);
+  assert.match(projectHtml.dropaudit, /GET \/health/);
+  assert.match(projectHtml.dropaudit, /dropped, filter/);
+  assert.match(projectHtml.dropaudit, /GET \/cart/);
+  assert.match(projectHtml.dropaudit, /<details class="finding-notes">/);
+  assert.match(projectHtml.writemark, /class="work-preview project-result"/);
+  assert.match(projectHtml.writemark, /Read after a commit/);
+  assert.match(projectHtml.writemark, /Read from the replica/);
+  assert.match(projectHtml.writemark, /Read from the primary/);
+  assert.match(projectHtml.lateflag, /class="work-preview project-result"/);
+  assert.match(projectHtml.lateflag, /Disconnected scanners, ticket T/);
+  assert.match(projectHtml.lateflag, /conflict, already admitted/);
 });
 
 test('writemark is listed with its limits, and without a demo', () => {

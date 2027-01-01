@@ -43,7 +43,7 @@ function caseStudy(p) {
   const approach = asList(p.approach).length ? asList(p.approach) : asList(p.summary).slice(p.problem ? 0 : 1);
   const limitDecision = (p.decisions || []).find((d) => /^open about its limits$/i.test(d.title));
   const limits = asList(p.limits).length ? asList(p.limits) : limitDecision ? [limitDecision.text] : [];
-  const decisions = p.decisions || [];
+  const decisions = (p.decisions || []).filter((d) => !/^open about its limits$/i.test(d.title));
   const findings = Array.isArray(p.findings) ? p.findings : [];
   return { problem, approach: approach.length ? approach : asList(p.summary), limits, decisions, findings };
 }
@@ -66,7 +66,7 @@ function nav(depth, current) {
       <nav class="site-nav" aria-label="Site">
         <div class="nav-wide">${links.map(item).join('')}</div>
         <details class="nav-narrow">
-          <summary>Menu</summary>
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
           <div class="nav-panel">${links.map(item).join('')}</div>
         </details>
       </nav>`;
@@ -141,7 +141,11 @@ function paragraphs(items) {
   return items.map((text) => `<p>${text}</p>`).join('\n            ');
 }
 
-function findingsHtml(groups) {
+function commandHtml(lines) {
+  return lines.map((line) => escapeHtml(line).replace(/\//g, '/<wbr>')).join('\n');
+}
+
+function findingsHtml(groups, { compact = false } = {}) {
   if (!groups.length) return '';
   return groups
     .map((group) => {
@@ -153,12 +157,20 @@ function findingsHtml(groups) {
           return `<li>${item}</li>`;
         })
         .join('\n              ');
-      return `<div class="finding-group">
+      if (!compact) {
+        return `<div class="finding-group">
               <h3>${group.title}</h3>
               <ul class="findings">
               ${items}
               </ul>
             </div>`;
+      }
+      return `<details class="finding-notes">
+              <summary>${group.title}</summary>
+              <ul class="findings findings-compact">
+              ${items}
+              </ul>
+            </details>`;
     })
     .join('\n            ');
 }
@@ -226,6 +238,11 @@ function workPreview(slug) {
             </span>`;
 }
 
+function projectResult(slug) {
+  if (!['writemark', 'dropaudit', 'lateflag'].includes(slug)) return '';
+  return `<div class="result-shell">${workPreview(slug).replace('class="work-preview"', 'class="work-preview project-result"')}</div>`;
+}
+
 export async function renderProject(p, depth = 1) {
   const study = caseStudy(p);
   const demo = p.demo
@@ -240,6 +257,7 @@ export async function renderProject(p, depth = 1) {
         <p class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</p>
       </header>
       ${demo ? `<div class="demo-shell">${demo}</div>` : ''}
+      ${projectResult(p.slug)}
       <div class="case">
         <section class="case-block" aria-labelledby="${p.slug}-problem">
           <div class="case-label">
@@ -255,8 +273,8 @@ export async function renderProject(p, depth = 1) {
           </div>
           <div class="case-copy">
             ${paragraphs(study.approach)}
-            ${findingsHtml(study.findings)}
-            <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
+            ${findingsHtml(study.findings, { compact: p.slug === 'dropaudit' })}
+            <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${commandHtml(p.command)}</code></pre>
             <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n            ')}</p>
           </div>
         </section>
@@ -421,6 +439,23 @@ export async function renderProjectPage(p) {
 `;
 }
 
+function notFoundNav(pathname) {
+  const links = [
+    { href: pathname, label: 'Home', current: false },
+    ...projects.map((p) => ({ href: `${pathname}${p.slug}/`, label: p.name, current: false })),
+    { href: `${pathname}#contact`, label: 'Contact', current: false },
+  ];
+  const item = (l) => `<a href="${l.href}">${l.label}</a>`;
+  return `
+      <nav class="site-nav" aria-label="Site">
+        <div class="nav-wide">${links.map(item).join('')}</div>
+        <details class="nav-narrow">
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
+          <div class="nav-panel">${links.map(item).join('')}</div>
+        </details>
+      </nav>`;
+}
+
 export function renderNotFound() {
   const { pathname } = new URL(site.url);
   return `<!doctype html>
@@ -429,17 +464,43 @@ export function renderNotFound() {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex, nofollow">
   <title>Page not found, ${site.name}</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#17344a" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1a24" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="${pathname}assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${pathname}assets/apple-touch-icon.png">
+  <link rel="preload" href="${pathname}assets/fonts/source-serif-4-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${pathname}assets/fonts/source-sans-3-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${pathname}assets/site.css">
+  <script type="module" src="${pathname}assets/site.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="${pathname}">${site.name}</a>
+      ${notFoundNav(pathname)}
+    </div>
+  </header>
   <main class="wrap missing" id="main">
     <p class="kicker">404</p>
     <h1>Page not found</h1>
     <p class="lede">There's nothing at this address. <a href="${pathname}">Go to ${site.name}'s portfolio</a></p>
   </main>
+  <footer class="wrap contact" id="contact">
+    <p class="kicker">Contact</p>
+    <h2>Get in touch</h2>
+    <p class="email"><a href="mailto:${site.email}">${site.email.replace('@', '<wbr>@')}</a></p>
+    <p class="links">
+      <a href="https://github.com/${site.github}" rel="me">GitHub</a>
+      <a href="${site.linkedin}" rel="me">LinkedIn</a>
+      <a href="https://github.com/${site.repo}">Source of this site</a>
+      <a href="${pathname}">Portfolio home</a>
+    </p>
+  </footer>
 </body>
 </html>
 `;

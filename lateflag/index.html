@@ -41,7 +41,7 @@
       <nav class="site-nav" aria-label="Site">
         <div class="nav-wide"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/" aria-current="page">lateflag</a><a href="#contact">Contact</a></div>
         <details class="nav-narrow">
-          <summary>Menu</summary>
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
           <div class="nav-panel"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/" aria-current="page">lateflag</a><a href="#contact">Contact</a></div>
         </details>
       </nav>
@@ -57,6 +57,13 @@
         <p class="stack"><span>Python 3.10</span><span>JSON fixtures</span><span>GitHub Actions</span></p>
       </header>
       
+      <div class="result-shell"><span class="work-preview project-result">
+              <span class="work-preview-label">Disconnected scanners, ticket T</span>
+              <span class="work-preview-row"><span>First scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Second scanner</span><span>admit</span></span>
+              <span class="work-preview-row"><span>Journal sync</span><span>conflict, already admitted</span></span>
+              <span class="work-preview-note">The sync reports the duplicate. It does not undo the admission.</span>
+            </span></div>
       <div class="case">
         <section class="case-block" aria-labelledby="lateflag-problem">
           <div class="case-label">
@@ -85,7 +92,7 @@
               <li><span class="finding-name">Strict online</span><span>Strict online refuses when the authority is unreachable, and no admission is recorded.</span></li>
               </ul>
             </div>
-            <pre tabindex="0" role="region" aria-label="Commands to run lateflag"><code>git clone https://github.com/singhsamjot/lateflag.git
+            <pre tabindex="0" role="region" aria-label="Commands to run lateflag"><code>git clone https:/<wbr>/<wbr>github.com/<wbr>singhsamjot/<wbr>lateflag.git
 cd lateflag
 python3 -m lateflag demo</code></pre>
             <p class="links"><a href="https://github.com/singhsamjot/lateflag">Source code</a>
@@ -103,7 +110,6 @@ python3 -m lateflag demo</code></pre>
               <div><dt>A conflict report is not prevention</dt><dd>Unrestricted disconnected scanners cannot guarantee one admission. Synchronization cannot reverse a physical admission. The report does not say that a later scan was undone.</dd></div>
               <div><dt>A reconnect uploads local admissions</dt><dd>A fixture can change a scanner's reachability. A reconnect uploads local admissions and does not reverse them. A still-disconnected scanner can still admit the same ticket. The final sync still only reports that each admission already happened.</dd></div>
               <div><dt>Assignment does not make admission unique</dt><dd>Assigned-gate policy reduces cross-gate risk and does not make admission unique. Two disconnected scanners at the same assigned gate can still both admit the ticket. Strict online refuses when the authority is unreachable, and no admission is recorded.</dd></div>
-              <div><dt>Open about its limits</dt><dd>The idea is not new. This is not a door app and has not been used at a real event.</dd></div>
             </dl>
           </div>
         </section>
