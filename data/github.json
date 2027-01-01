@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2027-01-01T19:02:49.185Z",
+  "fetchedAt": "2027-01-01T19:43:16.291Z",
   "repos": [
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2027-01-01T18:53:16Z",
+      "pushedAt": "2027-01-01T19:33:27Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53183674246"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53188549974"
       }
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://github.com/singhsamjot/portfolio",
       "description": "Source for my personal site.",
       "language": "JavaScript",
-      "pushedAt": "2027-01-01T18:25:26Z",
+      "pushedAt": "2027-01-01T19:04:57Z",
       "release": null,
       "checks": null
     },
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "122a4d5",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/122a4d5a7f7ca1c9e54ea0c2953d659769c017b7",
+      "message": "Merge pull request #20 from singhsamjot/cursor/destination-span-pruning-b53d",
+      "date": "2027-01-01T19:33:27Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "a7f99aa",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/a7f99aac2fb87bee36022864ac4b82cf7ebd2d70",
+      "message": "Report a destination span_pruning collapse from that destination export",
+      "date": "2027-01-01T19:27:37Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "354e3e8",
       "url": "https://github.com/singhsamjot/dropaudit/commit/354e3e88ff606de7b6dcf0922d5d850a9662fb51",
       "message": "Merge pull request #19 from singhsamjot/cursor/span-pruning-parent-aggregation-90f5",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/dropaudit/commit/f1ef9d44936a4fa540b9ba8f1a93a04f656e3ac1",
       "message": "Report a span_pruning collapse when two summaries share a name",
       "date": "2027-01-01T18:10:56Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "8e37888",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/8e37888d03f0722d514018e0d2f942606e8ea587",
-      "message": "Merge pull request #17 from singhsamjot/cursor/span-pruning-cause-2103",
-      "date": "2027-01-01T17:44:25Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "0719fcb",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/0719fcb57f4ac7ab77c58e12f71c77be6f8b4b54",
-      "message": "Explain a span_pruning collapse instead of trailing unknown",
-      "date": "2027-01-01T17:38:49Z"
     }
   ]
 }

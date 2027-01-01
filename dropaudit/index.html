@@ -110,6 +110,10 @@
               <li><span class="finding-name">Later parent filter</span><span>If a later filter omits the parent, the result names that filter as a drop.</span></li>
               <li><span class="finding-name">No invented span id</span><span>The command does not invent a span id. The summary span id was never in the capture, so it stays not in the capture.</span></li>
               <li><span class="finding-name">Below the threshold</span><span>Below the aggregate threshold, original leaf ids stay exported.</span></li>
+              <li><span class="finding-name">Destination span_pruning</span><span>A destination span_pruning collapse is reported from that destination export. Original leaf span ids that this destination replaced with a summary span are dropped and named span_pruning on that destination. An original parent that this destination replaced is dropped and named span_pruning on that destination. The parent stays exported on that destination when this Collector still exported that parent. A surviving summary with the same name is not the original span.</span></li>
+              <li><span class="finding-name">Copy destination without pruning</span><span>If a copy destination did not prune, those original ids stay exported from that copy destination.</span></li>
+              <li><span class="finding-name">Destination pruning fan-out</span><span>If the pruning destination fans out, the result names every exporter that exported the parent and does not name an exporter as having exported those original leaf ids.</span></li>
+              <li><span class="finding-name">Later destination summary filter</span><span>If a later destination filter omits the summary, that filter is named for the collapsed leaves on that destination.</span></li>
               </ul>
             </details>
             <details class="finding-notes">
@@ -175,7 +179,7 @@ go run ./<wbr>cmd/<wbr>dropaudit demo</code></pre>
           </div>
           <div class="case-copy">
             <p>The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.</p>
-            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Destination span_pruning, span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
+            <p>This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.</p>
           </div>
         </section>
       </div>
