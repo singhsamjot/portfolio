@@ -263,6 +263,10 @@ ul {
   display: none;
 }
 
+.nav-narrow:not([open]) .nav-panel {
+  display: none;
+}
+
 .nav-panel {
   position: absolute;
   top: 100%;
@@ -441,15 +445,23 @@ ul {
   line-height: 1.45;
 }
 
-.project-page {
+.project-page.wrap {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   padding-block: 0 0.6rem;
+}
+
+.project-page .project > :not(.project-head) {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
 }
 
 .project-head {
   display: grid;
   gap: 0.8rem;
-  margin-inline: calc(50% - 50vw);
-  padding: clamp(2.2rem, 5vw, 3.4rem) max(var(--gutter), calc(50vw - 36rem)) clamp(1.8rem, 4vw, 2.6rem);
+  width: 100%;
+  padding: clamp(2.2rem, 5vw, 3.4rem) max(var(--gutter), calc((100% - var(--max)) / 2)) clamp(1.8rem, 4vw, 2.6rem);
   background: var(--stage);
   color: var(--stage-ink);
 }
@@ -468,6 +480,7 @@ ul {
   font-size: var(--step-2);
   line-height: 1.35;
   max-width: 38rem;
+  overflow-wrap: break-word;
 }
 
 .demo-shell {
@@ -493,6 +506,7 @@ ul {
 .case-block {
   display: grid;
   gap: 0.9rem;
+  min-width: 0;
   padding-block: clamp(1.45rem, 3vw, 2.1rem);
   border-bottom: 1px solid var(--line);
 }
@@ -504,7 +518,8 @@ ul {
 .case-copy {
   display: grid;
   gap: 0.95rem;
-  max-width: var(--measure);
+  max-width: min(100%, var(--measure));
+  min-width: 0;
 }
 
 .case-copy p,
@@ -512,20 +527,31 @@ ul {
 .case-copy li {
   font-size: 1.0625rem;
   line-height: 1.65;
+  overflow-wrap: break-word;
 }
 
 .findings {
   display: grid;
   gap: 0.35rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .findings li {
   display: grid;
   gap: 0.15rem;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.55rem 0.7rem;
   background: var(--surface);
   border-left: 3px solid var(--accent);
   color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.findings li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .finding-name {
@@ -539,6 +565,8 @@ ul {
 .finding-group {
   display: grid;
   gap: 0.55rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .finding-group h3 {
@@ -552,6 +580,7 @@ ul {
 }
 
 pre {
+  max-width: 100%;
   overflow-x: auto;
   padding: 0.95rem 1.05rem;
   background: var(--preview);

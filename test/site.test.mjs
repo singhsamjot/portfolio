@@ -186,6 +186,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing/);
   assert.match(section, /The same span with default_pipelines was exported/);
   assert.match(section, /A destination filter drop is named as that filter/);
+  assert.match(section, /If a destination pipeline exports to more than one exporter, the result names every exporter that exported the span/);
+  assert.match(section, /A fixture with debug\/health-a and debug\/health-b reports both as exported for GET \/health/);
+  assert.match(section, /If a destination filter drops the span, the result names that filter/);
+  assert.match(section, /A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span/);
+  assert.match(section, /Fan-out from the input pipeline stays refused/);
+  assert.match(section, /Logs destination fan-out is refused/);
   assert.match(section, /If one destination drops a span and another exports it, the result is partial and names the dropping processor/);
   assert.match(section, /One export is not the whole answer/);
   assert.match(section, /A route depending on request metadata is refused unless the replay carries that metadata/);

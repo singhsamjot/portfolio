@@ -52,6 +52,9 @@ export default {
         { name: 'No route', text: 'A span that matches no route, with no default_pipelines, was omitted by that pinned Collector and named as routing.' },
         { name: 'Default pipelines', text: 'The same span with default_pipelines was exported.' },
         { name: 'Destination filter drop', text: 'A destination filter drop is named as that filter.' },
+        { name: 'Destination fan-out', text: 'If a destination pipeline exports to more than one exporter, the result names every exporter that exported the span. One export is not the whole answer.' },
+        { name: 'Health fan-out', text: 'A fixture with debug/health-a and debug/health-b reports both as exported for GET /health.' },
+        { name: 'Fan-out filter', text: 'If a destination filter drops the span, the result names that filter.' },
         { name: 'Partial export', text: 'If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer.' },
         { name: 'Request metadata', text: 'A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers.' },
       ],
@@ -74,7 +77,7 @@ export default {
   ],
   limits: [
     'The idea is not new. It is not a replacement for Signal Studio, otelsight, the debug exporter, or Collector metrics. It does not explain SDK or backend loss. A capture does not diagnose a live cluster.',
-    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
+    'This version covers traces, one logs pipeline, one logs routing connector, one pinned Contrib release, one traces pipeline, and one traces routing connector. A traces destination pipeline that exports to more than one exporter is covered by naming every exporter that exported the span. Fan-out from the input pipeline stays refused. Logs destination fan-out is refused. Logs metadata routes and metrics stay refused or uncovered. A mixed traces-and-logs audit stays refused. Other connectors stay refused.',
   ],
   summary: [
     'A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.',
@@ -102,7 +105,7 @@ export default {
     },
     {
       title: 'One routing connector at a time',
-      text: 'This version follows one traces routing connector and one logs routing connector. A route that depends on request metadata is refused unless the replay carries that metadata, because a capture does not contain HTTP or gRPC headers.',
+      text: 'This version follows one traces routing connector and one logs routing connector. For each span, the result names every destination pipeline that exported it. If a destination pipeline exports to more than one exporter, the result names every exporter that exported the span. A route that depends on request metadata is refused unless the replay carries that metadata, because a capture does not contain HTTP or gRPC headers.',
     },
     {
       title: 'A reason only when the Collector gives one',
