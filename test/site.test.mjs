@@ -140,7 +140,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A destination traces rewrite is reported from the Collector export and is not a drop/);
   assert.match(section, /A rewrite onto an identity another exported span already carries is reported from that export/);
   assert.match(section, /The result can say those spans now share an identity/);
+  assert.match(section, /If a colliding rewrite is followed by a route, each span is reported from the destinations that received that span/);
+  assert.match(section, /A rewritten span is paired to a destination by rewritten identity and name/);
+  assert.match(section, /A sibling is not reported as exported, or as dropped, on a destination that never received it/);
+  assert.match(section, /That includes action: copy/);
   assert.match(section, /If a rewrite is followed by a filter that omits the rewritten span, the result names that filter from the rewritten identity/);
+  assert.match(section, /If that filter is on a destination pipeline, the result names that filter for that span only/);
   assert.match(section, /When two exported spans still share an identity and prefix replay cannot tell which span is which, the result says those identities cannot be told apart/);
   assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
   assert.doesNotMatch(section, /a colliding rewrite is a drop/i);
