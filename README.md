@@ -10,7 +10,7 @@ The [loadwake](https://singhsamjot.github.io/portfolio/loadwake/) page runs the 
 
 ## How it works
 
-It's a static site with no framework and no runtime dependencies. A small Node script renders `index.html`, one `index.html` per project, and `404.html`. Those pages are committed because GitHub Pages serves the `main` branch as it is. Merging to `main` publishes the site.
+It's a static site with no framework and no runtime dependencies. A small Node script refreshes the saved GitHub data, then renders `index.html`, one `index.html` per project, and `404.html`. Those pages are committed because GitHub Pages serves the `main` branch as it is. Merging to `main` publishes the site.
 
 The pages ask search engines not to index them (`noindex, nofollow`), and `robots.txt` asks crawlers not to fetch the site. There is no sitemap. Anyone with the link can still open the page. GitHub Pages does not set custom response headers, so these files are the crawl block.
 
@@ -28,7 +28,7 @@ The pages ask search engines not to index them (`noindex, nofollow`), and `robot
 
 **Demos** live on the loadwake and fairweir project pages. They load only when they are close to the screen. The build renders each demo's first state into the page, so it is readable before any script runs, and without JavaScript.
 
-**GitHub data** comes from the public API with no token. The page keeps a response for 15 minutes. If GitHub is down or limits the rate, the page shows the newest copy it has and says when that was saved.
+**GitHub data** comes from the public API with no token. The build saves that response into `data/github.json` and into the home page, so a Pages deploy shows the commits and checks from that build. The page keeps a later response for 15 minutes. If GitHub is down or limits the rate, the page shows the newest copy it has and says when that was saved.
 
 ## Develop
 
@@ -36,7 +36,7 @@ You need Node.js 22 or later. There is nothing to install.
 
 ```bash
 npm start       # http://127.0.0.1:4173/portfolio/
-npm run build   # after changing content/, projects/ or scripts/render.mjs
+npm run build   # refreshes GitHub data, then rebuilds after changing content/, projects/ or scripts/render.mjs
 npm test
 ```
 
@@ -46,7 +46,7 @@ The tests fail if the committed pages don't match their source, so run the build
 
 1. Create `projects/<slug>/project.js`. Copy the fields from [`projects/loadwake/project.js`](projects/loadwake/project.js). Leave out `demo` if there isn't one.
 2. Import it in [`projects/index.js`](projects/index.js). The order there is the order on the home page and in the site navigation.
-3. Run `npm run update-github`, which refreshes the saved GitHub data and builds the pages.
+3. Run `npm run build`, which refreshes the saved GitHub data and builds the pages.
 
 A demo has three fields:
 

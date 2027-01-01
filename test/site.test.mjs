@@ -20,6 +20,20 @@ test('the committed pages match the source', async () => {
   }
 });
 
+test('the build refreshes the saved GitHub snapshot before writing pages', () => {
+  const build = read('scripts/build.mjs');
+  assert.match(build, /fetchGitHub/);
+  assert.match(build, /data\/github\.json/);
+  assert.match(html, new RegExp(github.fetchedAt.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  for (const commit of github.commits) {
+    assert.match(html, new RegExp(commit.sha));
+    assert.match(html, new RegExp(commit.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  for (const repo of github.repos) {
+    if (repo.checks) assert.match(html, new RegExp(repo.checks.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+});
+
 test('every local file a page refers to exists', () => {
   for (const page of [html, ...Object.values(projectHtml)]) {
     const paths = [...page.matchAll(/(?:href|src|data-demo)="(\.\.?\/[^"#]+)"/g)].map((m) => m[1]);
