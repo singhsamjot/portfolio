@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2027-01-01T06:58:26.561Z",
+  "fetchedAt": "2027-01-01T07:28:53.393Z",
   "repos": [
     {
       "name": "dropaudit",
       "url": "https://github.com/singhsamjot/dropaudit",
       "description": "Name which OpenTelemetry Collector processor dropped a span from a saved capture.",
       "language": "Go",
-      "pushedAt": "2027-01-01T06:52:34Z",
+      "pushedAt": "2027-01-01T07:22:28Z",
       "release": null,
       "checks": {
         "passed": true,
-        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53103224534"
+        "url": "https://github.com/singhsamjot/dropaudit/actions/runs/53106358171"
       }
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://github.com/singhsamjot/portfolio",
       "description": "Source for my personal site.",
       "language": "JavaScript",
-      "pushedAt": "2027-01-01T06:25:12Z",
+      "pushedAt": "2027-01-01T07:03:38Z",
       "release": null,
       "checks": null
     },
@@ -65,6 +65,20 @@
   "commits": [
     {
       "repo": "dropaudit",
+      "sha": "7267fc0",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/7267fc0420599d9e7b5629c4d1754016eca25df2",
+      "message": "Merge pull request #14 from singhsamjot/cursor/colliding-dest-rename-669e",
+      "date": "2027-01-01T07:22:28Z"
+    },
+    {
+      "repo": "dropaudit",
+      "sha": "40f2b68",
+      "url": "https://github.com/singhsamjot/dropaudit/commit/40f2b68c9df153da2d46f107d2d2010dcf9a0162",
+      "message": "Keep a destination rename exported after a colliding span-id rewrite",
+      "date": "2027-01-01T07:16:59Z"
+    },
+    {
+      "repo": "dropaudit",
       "sha": "76963c2",
       "url": "https://github.com/singhsamjot/dropaudit/commit/76963c215def4518ab9051915c41c5f5f6523493",
       "message": "Merge pull request #13 from singhsamjot/cursor/duplicate-span-identity-0db0",
@@ -90,20 +104,6 @@
       "url": "https://github.com/singhsamjot/dropaudit/commit/cfb7f5eda7931004a2107fbd0bf24a148fed9ad3",
       "message": "Wait for a groupbytrace hold before reporting a traces export",
       "date": "2027-01-01T05:23:37Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "cd89196",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/cd8919676dfce9809d7df234ff9a6585f4954ce7",
-      "message": "Merge pull request #11 from singhsamjot/cursor/colliding-route-405a",
-      "date": "2027-01-01T04:45:07Z"
-    },
-    {
-      "repo": "dropaudit",
-      "sha": "a3840e1",
-      "url": "https://github.com/singhsamjot/dropaudit/commit/a3840e13ecd932564c8515c740ae6218b2a08e83",
-      "message": "Report a colliding rewrite from each destination that received that span",
-      "date": "2027-01-01T04:40:25Z"
     }
   ]
 }
