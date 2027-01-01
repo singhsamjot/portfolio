@@ -42,7 +42,7 @@
       <nav class="site-nav" aria-label="Site">
         <div class="nav-wide"><a href="../">Home</a><a href="../loadwake/" aria-current="page">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         <details class="nav-narrow">
-          <summary>Menu</summary>
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
           <div class="nav-panel"><a href="../">Home</a><a href="../loadwake/" aria-current="page">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         </details>
       </nav>
@@ -129,6 +129,7 @@
   <p class="lw-error wrap" data-error hidden>The simulator couldn't start in this browser. <a href="https://singhsamjot.github.io/loadwake/">Try the full demo instead</a>.</p>
   <noscript><p class="wrap">Turn on JavaScript to change the retry policy. The chart shows a real run with three retries and no budget.</p></noscript>
 </div></div></div>
+      
       <div class="case">
         <section class="case-block" aria-labelledby="loadwake-problem">
           <div class="case-label">
@@ -154,11 +155,11 @@
               <li><span class="finding-name">Where it runs</span><span>It runs as a command-line tool, in a pull request check, or in the browser.</span></li>
               </ul>
             </div>
-            <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https://github.com/singhsamjot/loadwake &#38;&#38; cd loadwake
+            <pre tabindex="0" role="region" aria-label="Commands to run loadwake"><code>git clone https:/<wbr>/<wbr>github.com/<wbr>singhsamjot/<wbr>loadwake &#38;&#38; cd loadwake
 npm ci &#38;&#38; npm link
-loadwake import examples/traces/checkout.jsonl --out topology.yaml
-loadwake simulate examples/checkout.yaml
-loadwake fix examples/checkout.yaml</code></pre>
+loadwake import examples/<wbr>traces/<wbr>checkout.jsonl --out topology.yaml
+loadwake simulate examples/<wbr>checkout.yaml
+loadwake fix examples/<wbr>checkout.yaml</code></pre>
             <p class="links"><a href="https://github.com/singhsamjot/loadwake">Source code</a>
             <a href="https://singhsamjot.github.io/loadwake/">Full simulator</a>
             <a href="https://github.com/singhsamjot/loadwake/blob/main/docs/architecture.md">Architecture notes</a>
@@ -175,7 +176,6 @@ loadwake fix examples/checkout.yaml</code></pre>
               <div><dt>Every policy faces the same traffic</dt><dd>Request arrivals draw from their own seeded random stream. Two retry policies tested on one seed see identical requests, so any difference in the result comes from the policy.</dd></div>
               <div><dt>One engine behind every interface</dt><dd>The command line, the library and the browser demo call the same pure functions. The engine does no I/O and has one runtime dependency, a YAML parser. This page runs it in a Web Worker.</dd></div>
               <div><dt>The smallest fix that works</dt><dd>loadwake simulates candidate changes from least to most invasive and recommends the first that restores recovery. If none works alone, it searches for a combination and drops the parts it turns out not to need.</dd></div>
-              <div><dt>Open about its limits</dt><dd>It is a model. It leaves out connection pools, autoscaling and caches, so it is for comparing designs and catching retry amplification. Real load tests still have the last word.</dd></div>
             </dl>
           </div>
         </section>

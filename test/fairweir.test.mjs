@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { labUrl, run } from '../projects/fairweir/model.js';
 import { DEFAULTS, KNOBS, PRESETS } from '../projects/fairweir/scenarios.js';
-import { chartSvg, seconds } from '../projects/fairweir/view.js';
+import { chartSvg, seconds, waitScale } from '../projects/fairweir/view.js';
 
 const byId = (result, id) => result.results.find((row) => row.id === id);
 
@@ -27,9 +27,12 @@ test('each example gives a described result and a drawable chart', () => {
     const result = run(preset.settings);
     assert.doesNotMatch(result.verdict, /NaN|undefined|null/, preset.id);
     assert.equal(result.results.length, 3, preset.id);
+    const maxWait = waitScale(result.results);
+    assert.ok(maxWait >= 1000, preset.id);
     for (const row of result.results) {
-      const svg = chartSvg(row, result.durationMs);
+      const svg = chartSvg(row, result.durationMs, maxWait);
       assert.match(svg, /<svg /, preset.id);
+      assert.match(svg, /viewBox="0 0 640 188"/, preset.id);
       assert.doesNotMatch(svg, /NaN|undefined/, preset.id);
     }
   }
@@ -65,7 +68,7 @@ test('the page names the 0.3.0 release and keeps the simulation limits', () => {
   const html = readFileSync(new URL('../fairweir/index.html', import.meta.url), 'utf8');
   assert.match(html, /Each change reruns the scheduler from fairweir 0\.3\.0/);
   assert.match(html, /compiled from the 0\.3\.0 release/);
-  assert.match(html, /releases\/download\/v0\.3\.0\/fairweir\.jar/);
+  assert.match(html.replaceAll('<wbr>', ''), /releases\/download\/v0\.3\.0\/fairweir\.jar/);
   assert.match(html, /releases\/tag\/v0\.3\.0/);
   assert.match(html, /Several copies can share one quota/);
   assert.match(html, /A waiting standby can take the fence after the active board stops/);

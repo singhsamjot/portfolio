@@ -14,7 +14,7 @@ export default {
   problem:
     'A trace or log can be complete in the application and missing in the backend because a Collector dropped it. Internal metrics count drops per processor. They do not say which span or log record disappeared.',
   approach: [
-    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports what that Collector did. Each span is reported as exported, dropped, or rewritten. Each log record is reported as exported, dropped, or rewritten. A drop names the processor. The list below is the result this version can report. A capture does not diagnose a live cluster.',
+    'dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports what that Collector did. Each span is reported as exported, dropped, or rewritten. Each log record is reported as exported, dropped, or rewritten. A drop names the processor. The health-filter fixture above is one result. The notes below are what this version can report. A capture does not diagnose a live cluster.',
   ],
   findings: [
     {

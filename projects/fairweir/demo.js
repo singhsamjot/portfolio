@@ -1,5 +1,5 @@
 import { KNOBS, PRESETS } from './scenarios.js';
-import { chartSvg, seconds } from './view.js';
+import { chartSvg, seconds, waitScale } from './view.js';
 
 const ANNOUNCE_MS = 700;
 
@@ -40,6 +40,7 @@ export function mount(container) {
   function render(run, url) {
     $('[data-verdict]').textContent = run.verdict;
     $('[data-full]').href = url;
+    const maxWait = waitScale(run.results);
     for (const result of run.results) {
       const row = $(`[data-row="${result.id}"]`);
       const total = result.chatAnswered + result.chatFailed;
@@ -47,7 +48,7 @@ export function mount(container) {
       row.querySelector('[data-wait]').textContent = result.chatAnswered === 0 ? 'none' : seconds(result.chatP95WaitMs);
       row.querySelector('[data-batch]').textContent = String(result.batchAnswered);
       row.querySelector('[data-refusals]').textContent = String(result.refusals);
-      row.querySelector('[data-chart]').innerHTML = chartSvg(result, run.durationMs);
+      row.querySelector('[data-chart]').innerHTML = chartSvg(result, run.durationMs, maxWait);
     }
     clearTimeout(announcing);
     announcing = setTimeout(() => ($('[data-status]').textContent = run.verdict), ANNOUNCE_MS);

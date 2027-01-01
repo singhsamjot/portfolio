@@ -41,7 +41,7 @@
       <nav class="site-nav" aria-label="Site">
         <div class="nav-wide"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/" aria-current="page">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         <details class="nav-narrow">
-          <summary>Menu</summary>
+          <summary><span class="nav-menu-label">Menu</span><span class="nav-close-label">Close</span></summary>
           <div class="nav-panel"><a href="../">Home</a><a href="../loadwake/">loadwake</a><a href="../fairweir/">fairweir</a><a href="../writemark/">writemark</a><a href="../dropaudit/" aria-current="page">dropaudit</a><a href="../lateflag/">lateflag</a><a href="#contact">Contact</a></div>
         </details>
       </nav>
@@ -57,6 +57,12 @@
         <p class="stack"><span>Go 1.22</span><span>OpenTelemetry Collector Contrib</span><span>OTLP JSON</span><span>GitHub Actions</span></p>
       </header>
       
+      <div class="result-shell"><span class="work-preview project-result">
+              <span class="work-preview-label">Health-filter fixture</span>
+              <span class="work-preview-row"><span>GET /health</span><span>dropped, filter</span></span>
+              <span class="work-preview-row"><span>GET /cart</span><span>exported</span></span>
+              <span class="work-preview-note">Pinned otelcol-contrib 0.167.0. A drop names the processor.</span>
+            </span></div>
       <div class="case">
         <section class="case-block" aria-labelledby="dropaudit-problem">
           <div class="case-label">
@@ -71,10 +77,10 @@
             <h2 id="dropaudit-approach">What it does</h2>
           </div>
           <div class="case-copy">
-            <p>dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports what that Collector did. Each span is reported as exported, dropped, or rewritten. Each log record is reported as exported, dropped, or rewritten. A drop names the processor. The list below is the result this version can report. A capture does not diagnose a live cluster.</p>
-            <div class="finding-group">
-              <h3>Traces</h3>
-              <ul class="findings">
+            <p>dropaudit takes a Collector config and an OTLP JSON capture, runs pinned otelcol-contrib 0.167.0, and reports what that Collector did. Each span is reported as exported, dropped, or rewritten. Each log record is reported as exported, dropped, or rewritten. A drop names the processor. The health-filter fixture above is one result. The notes below are what this version can report. A capture does not diagnose a live cluster.</p>
+            <details class="finding-notes">
+              <summary>Traces</summary>
+              <ul class="findings findings-compact">
               <li><span class="finding-name">Identity rewrite</span><span>A traces identity rewrite is not a drop. A traces processor that rewrites span_id or trace_id is reported as rewritten when pinned otelcol-contrib 0.167.0 exported the span, not as a drop.</span></li>
               <li><span class="finding-name">Destination rewrite</span><span>A destination traces rewrite is reported from the Collector export and is not a drop.</span></li>
               <li><span class="finding-name">Shared identity</span><span>A rewrite onto an identity another exported span already carries is reported from that export. The result can say those spans now share an identity.</span></li>
@@ -95,10 +101,10 @@
               <li><span class="finding-name">Same identity and name</span><span>Two spans that share trace_id, span_id, and name cannot be told apart.</span></li>
               <li><span class="finding-name">Named cause</span><span>A filter condition, tail-sampling policy, probabilistic decision, or memory or queue pressure is named only when the Collector itself identifies it.</span></li>
               </ul>
-            </div>
-            <div class="finding-group">
-              <h3>Holds and routing</h3>
-              <ul class="findings">
+            </details>
+            <details class="finding-notes">
+              <summary>Holds and routing</summary>
+              <ul class="findings findings-compact">
               <li><span class="finding-name">groupbytrace hold</span><span>A groupbytrace hold on a complete capture is reported from the export after that hold.</span></li>
               <li><span class="finding-name">Default wait</span><span>When wait_duration is omitted, this Collector uses 1s.</span></li>
               <li><span class="finding-name">Replay wait</span><span>Replay waits longer than that hold, including prefix replay and a destination groupbytrace.</span></li>
@@ -113,10 +119,10 @@
               <li><span class="finding-name">Partial export</span><span>If one destination drops a span and another exports it, the result is partial and names the dropping processor. One export is not the whole answer.</span></li>
               <li><span class="finding-name">Request metadata</span><span>A route depending on request metadata is refused unless the replay carries that metadata. A capture does not contain HTTP or gRPC headers.</span></li>
               </ul>
-            </div>
-            <div class="finding-group">
-              <h3>Logs</h3>
-              <ul class="findings">
+            </details>
+            <details class="finding-notes">
+              <summary>Logs</summary>
+              <ul class="findings findings-compact">
               <li><span class="finding-name">Logs pipeline</span><span>The command also audits one logs pipeline. A logs processor that rewrites a field used in log identity is reported as rewritten when pinned otelcol-contrib 0.167.0 exported the record, not as a drop. A rewrite is not a drop.</span></li>
               <li><span class="finding-name">Destination logs rewrite</span><span>A destination logs rewrite is reported from the Collector export and is not a drop. A real filter drop stays a drop.</span></li>
               <li><span class="finding-name">Logs rewrite, then a filter</span><span>If a destination rewrite is followed by a destination filter that omits the rewritten record, the result names that filter.</span></li>
@@ -128,12 +134,12 @@
               <li><span class="finding-name">Copy route</span><span>A copy route() where true evaluation is not reported as identifying one log record. Two identical copied logs cannot be told apart.</span></li>
               <li><span class="finding-name">Logs metadata</span><span>A logs route that depends on request metadata stays refused.</span></li>
               </ul>
-            </div>
-            <pre tabindex="0" role="region" aria-label="Commands to run dropaudit"><code>git clone https://github.com/singhsamjot/dropaudit.git
+            </details>
+            <pre tabindex="0" role="region" aria-label="Commands to run dropaudit"><code>git clone https:/<wbr>/<wbr>github.com/<wbr>singhsamjot/<wbr>dropaudit.git
 cd dropaudit
-scripts/fetch-collector.sh
-export DROPAUDIT_COLLECTOR=&#34;$PWD/.cache/otelcol-contrib&#34;
-go run ./cmd/dropaudit demo</code></pre>
+scripts/<wbr>fetch-collector.sh
+export DROPAUDIT_COLLECTOR=&#34;$PWD/<wbr>.cache/<wbr>otelcol-contrib&#34;
+go run ./<wbr>cmd/<wbr>dropaudit demo</code></pre>
             <p class="links"><a href="https://github.com/singhsamjot/dropaudit">Source code</a>
             <a href="https://github.com/singhsamjot/dropaudit#readme">README</a>
             <a href="https://github.com/singhsamjot/dropaudit#limits-of-this-version">Limits of this version</a></p>
@@ -150,7 +156,6 @@ go run ./cmd/dropaudit demo</code></pre>
               <div><dt>Wait for a groupbytrace hold</dt><dd>A groupbytrace hold can delay export. Replay waits longer than that hold, so a complete capture is judged from the export after the hold.</dd></div>
               <div><dt>One routing connector at a time</dt><dd>This version follows one traces routing connector and one logs routing connector. For each span, the result names every destination pipeline that exported it. If a destination pipeline exports to more than one exporter, the result names every exporter that exported the span. A route that depends on request metadata is refused unless the replay carries that metadata, because a capture does not contain HTTP or gRPC headers.</dd></div>
               <div><dt>A reason only when the Collector gives one</dt><dd>When the Collector does not identify the cause, the result says unknown. The command does not invent a filter condition, a sampling decision, or a memory or queue reason.</dd></div>
-              <div><dt>Open about its limits</dt><dd>The idea is not new. A capture does not diagnose a live cluster. This version covers one pinned Contrib release, and it stays inside the traces and logs shapes named under Limits.</dd></div>
             </dl>
           </div>
         </section>
