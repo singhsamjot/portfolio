@@ -280,22 +280,18 @@ ul {
 .intro {
   background: var(--hero);
   color: var(--hero-ink);
-  padding-block: clamp(3.4rem, 8vw, 6.2rem) clamp(3rem, 7vw, 5.4rem);
+  padding-block: clamp(2.4rem, 6vw, 4.2rem) clamp(2.2rem, 5vw, 3.4rem);
 }
 
 .intro .kicker {
   color: #f0a36a;
 }
 
-.intro-grid {
-  display: grid;
-  gap: 2.2rem;
-}
-
 .intro-copy {
   display: grid;
-  gap: 1.15rem;
+  gap: 1.05rem;
   align-content: start;
+  max-width: 40rem;
 }
 
 .intro h1 {
@@ -314,35 +310,6 @@ ul {
   margin-top: 0.4rem;
 }
 
-.intro-panel {
-  display: grid;
-  gap: 0.9rem;
-  align-content: start;
-  padding: 1.35rem 1.4rem 1.5rem;
-  border: 1px solid color-mix(in srgb, var(--hero-ink) 22%, transparent);
-}
-
-.intro-langs {
-  font-family: var(--display);
-  font-size: var(--step-2);
-  line-height: 1.25;
-}
-
-.intro-panel li {
-  display: grid;
-  gap: 0.15rem;
-  padding-block: 0.7rem;
-  border-top: 1px solid color-mix(in srgb, var(--hero-ink) 16%, transparent);
-}
-
-.intro-panel strong {
-  font-weight: 600;
-}
-
-.intro-panel span {
-  color: var(--hero-muted);
-}
-
 .section-head {
   display: grid;
   gap: 0.45rem;
@@ -350,13 +317,11 @@ ul {
 }
 
 .work,
-.focus,
 .contact {
   padding-block: clamp(2.8rem, 6vw, 4.6rem);
 }
 
 .work,
-.focus,
 .contact {
   scroll-margin-top: 5rem;
 }
@@ -604,27 +569,8 @@ dd {
   text-transform: uppercase;
 }
 
-.focus {
-  background: color-mix(in srgb, var(--hero) 8%, var(--bg));
-}
-
-.focus h2,
 .contact h2 {
   margin-top: 0.45rem;
-}
-
-.focus dl {
-  display: grid;
-  gap: 1.35rem 2.25rem;
-  margin-top: 1.6rem;
-}
-
-.focus dt {
-  font-size: 1.05rem;
-}
-
-.focus dd {
-  margin-top: 0.25rem;
 }
 
 .contact {
@@ -682,12 +628,6 @@ dd {
     display: none;
   }
 
-  .intro-grid {
-    grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.8fr);
-    align-items: end;
-    gap: 3rem;
-  }
-
   .work-card {
     grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.85fr);
     align-items: stretch;
@@ -696,16 +636,6 @@ dd {
   .case-block {
     grid-template-columns: 13.5rem minmax(0, 1fr);
     gap: 2.4rem;
-  }
-
-  .focus dl {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (min-width: 64rem) {
-  .focus dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

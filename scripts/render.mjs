@@ -349,20 +349,11 @@ export async function renderHome() {
 <body>
   ${chrome(0, 'home')}
   <div class="intro">
-    <div class="wrap intro-grid">
-      <div class="intro-copy">
-        <p class="kicker">${site.role}</p>
-        <h1>${site.name}</h1>
-        <p class="lede">${site.intro}</p>
-        <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
-      </div>
-      <aside class="intro-panel" aria-label="Languages and focus">
-        <p class="kicker">Languages</p>
-        <p class="intro-langs">${site.languages.join(' · ')}</p>
-        <ul>
-          ${site.focus.map((f) => `<li><strong>${f.area}</strong><span>${f.text}</span></li>`).join('\n          ')}
-        </ul>
-      </aside>
+    <div class="wrap intro-copy">
+      <p class="kicker">${site.role}</p>
+      <h1>${site.name}</h1>
+      <p class="lede">${site.intro}</p>
+      <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
     </div>
   </div>
 
@@ -374,15 +365,6 @@ export async function renderHome() {
       </div>
       <ol class="work-list">${workIndex()}
       </ol>
-    </section>
-
-    <section class="wrap focus" aria-labelledby="focus-title">
-      <p class="kicker">Practice</p>
-      <h2 id="focus-title">What I work on</h2>
-      <dl>
-        ${site.focus.map((f) => `<div><dt>${f.area}</dt><dd>${f.text}</dd></div>`).join('\n        ')}
-        <div><dt>Languages and frameworks</dt><dd>${site.languages.join(', ')}</dd></div>
-      </dl>
     </section>
   </main>
   ${footer(0)}

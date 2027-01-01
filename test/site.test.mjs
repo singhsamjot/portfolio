@@ -96,6 +96,11 @@ test('the home page introduces Samjot and links to each project without the full
   assert.doesNotMatch(html, /Each project is on its own page/);
   assert.doesNotMatch(html, /intro-note/);
   assert.match(html, /class="work-card"/);
+  assert.match(html, /I build distributed systems, cloud infrastructure and <span class="nowrap">AI-powered<\/span> applications, in Scala, Java, Python, TypeScript and React\./);
+  assert.doesNotMatch(html, /intro-panel/);
+  assert.doesNotMatch(html, /Languages and focus/);
+  assert.doesNotMatch(html, /What I work on/);
+  assert.doesNotMatch(html, /Products and developer tools built on language models/);
 });
 
 test('structured data parses and lists every project', () => {

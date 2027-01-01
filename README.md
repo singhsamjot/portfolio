@@ -18,7 +18,7 @@ The pages ask search engines not to index them (`noindex, nofollow`), and `/port
 | --- | --- |
 | `index.html` | Home page, which introduces Samjot and leads with the projects |
 | `loadwake/`, `fairweir/`, `writemark/`, `dropaudit/`, `lateflag/` | One page per project, with the writeup, limits, source links, and any demo |
-| `content/site.js` | Name, introduction, focus areas and contact links |
+| `content/site.js` | Name, introduction, and contact links |
 | `projects/` | One folder per project, listed in order in `projects/index.js` |
 | `assets/` | Styles, fonts and images |
 | `data/github.json` | The saved GitHub data used when the API can't be reached |
