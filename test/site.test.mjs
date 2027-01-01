@@ -259,7 +259,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If a copy destination did not prune, those original ids stay exported from that copy destination/);
   assert.match(section, /If the pruning destination fans out, the result names every exporter that exported the parent and does not name an exporter as having exported those original leaf ids/);
   assert.match(section, /If a later destination filter omits the summary, that filter is named for the collapsed leaves on that destination/);
-  assert.match(section, /span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later/);
+  assert.match(section, /A span_pruning collapse on a routing input pipeline is reported from the export/);
+  assert.match(section, /Original leaf span ids that this Collector replaced with a summary span are dropped and named span_pruning/);
+  assert.match(section, /The parent stays exported on the destination that received it when this Collector still exported that parent/);
+  assert.match(section, /If a later destination filter omits the summary, that filter is named for the collapsed leaves\./);
+  assert.match(section, /Outlier preservation and log_dedup stay later/);
+  assert.doesNotMatch(section, /span_pruning on a routing input pipeline, outlier preservation, and log_dedup stay later/);
   assert.doesNotMatch(section, /Destination span_pruning,/);
   assert.doesNotMatch(section, /parent aggregation above the leaves/);
   assert.match(section, /If one destination drops a span and another exports it, the result is partial and names the dropping processor/);
