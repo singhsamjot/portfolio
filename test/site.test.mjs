@@ -128,8 +128,12 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A traces identity rewrite is not a drop/);
   assert.match(section, /reported as rewritten when pinned otelcol-contrib 0\.167\.0 exported the span, not as a drop/);
   assert.match(section, /A destination traces rewrite is reported from the Collector export and is not a drop/);
-  assert.match(section, /If a rewrite is followed by a filter that omits the rewritten span, the result names that filter/);
+  assert.match(section, /A rewrite onto an identity another exported span already carries is reported from that export/);
+  assert.match(section, /The result can say those spans now share an identity/);
+  assert.match(section, /If a rewrite is followed by a filter that omits the rewritten span, the result names that filter from the rewritten identity/);
+  assert.match(section, /When two exported spans still share an identity and prefix replay cannot tell which span is which, the result says those identities cannot be told apart/);
   assert.match(section, /A name rewrite that leaves trace_id and span_id unchanged can stay exported/);
+  assert.doesNotMatch(section, /a colliding rewrite is a drop/i);
   assert.match(section, /--span-id still explains a span id from the capture/);
   assert.match(section, /only when the Collector itself identifies it/);
   assert.match(section, /The idea is not new/);
