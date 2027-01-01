@@ -10,8 +10,8 @@
   <meta name="description" content="Lets a session read its own write from a PostgreSQL replica, or falls back to the primary. Asynchronous replicas lag. A session that writes and then reads can miss its own write if the read lands on a replica that has not replayed that write yet.">
   <meta name="author" content="Samjot Singh">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161410" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://singhsamjot.github.io/portfolio/writemark/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -60,7 +60,6 @@
       <div class="case">
         <section class="case-block" aria-labelledby="writemark-problem">
           <div class="case-label">
-            <p class="kicker">01</p>
             <h2 id="writemark-problem">Problem</h2>
           </div>
           <div class="case-copy">
@@ -69,11 +68,11 @@
         </section>
         <section class="case-block" aria-labelledby="writemark-approach">
           <div class="case-label">
-            <p class="kicker">02</p>
             <h2 id="writemark-approach">What it does</h2>
           </div>
           <div class="case-copy">
             <p>writemark is a JDBC library for services that already keep a primary pool and a replica pool. After a commit it records the primary write position. Before a later read it waits until a replica has replayed that position, checks that the replica is the same cluster on the same timeline, and otherwise reads from the primary. The idea is not new. It has been tested against local PostgreSQL 18.7 and 19.0, not in production. It is not published to Maven Central.</p>
+            
             <pre tabindex="0" role="region" aria-label="Commands to run writemark"><code>git clone https://github.com/singhsamjot/writemark.git
 cd writemark
 mvn -q -DskipTests package</code></pre>
@@ -84,7 +83,6 @@ mvn -q -DskipTests package</code></pre>
         </section>
         <section class="case-block" aria-labelledby="writemark-decisions">
           <div class="case-label">
-            <p class="kicker">03</p>
             <h2 id="writemark-decisions">Design decisions</h2>
           </div>
           <div class="case-copy">
@@ -98,7 +96,6 @@ mvn -q -DskipTests package</code></pre>
         </section>
         <section class="case-block" aria-labelledby="writemark-limits">
           <div class="case-label">
-            <p class="kicker">04</p>
             <h2 id="writemark-limits">Limits</h2>
           </div>
           <div class="case-copy">

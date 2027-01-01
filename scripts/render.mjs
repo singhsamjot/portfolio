@@ -44,7 +44,8 @@ function caseStudy(p) {
   const limitDecision = (p.decisions || []).find((d) => /^open about its limits$/i.test(d.title));
   const limits = asList(p.limits).length ? asList(p.limits) : limitDecision ? [limitDecision.text] : [];
   const decisions = p.decisions || [];
-  return { problem, approach: approach.length ? approach : asList(p.summary), limits, decisions };
+  const findings = Array.isArray(p.findings) ? p.findings : [];
+  return { problem, approach: approach.length ? approach : asList(p.summary), limits, decisions, findings };
 }
 
 function nav(depth, current) {
@@ -101,8 +102,8 @@ function head({ title, description, canonical, image, depth, styles, extra = '' 
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="author" content="${site.name}">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#12352e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1c19" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161410" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${canonical}">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
@@ -138,6 +139,23 @@ function chrome(depth, current) {
 
 function paragraphs(items) {
   return items.map((text) => `<p>${text}</p>`).join('\n            ');
+}
+
+function findingsHtml(groups) {
+  if (!groups.length) return '';
+  return groups
+    .map((group) => {
+      const items = asList(group.items)
+        .map((text) => `<li>${text}</li>`)
+        .join('\n              ');
+      return `<div class="finding-group">
+              <h3>${group.title}</h3>
+              <ul class="findings">
+              ${items}
+              </ul>
+            </div>`;
+    })
+    .join('\n            ');
 }
 
 function sparkline(values) {
@@ -220,7 +238,6 @@ export async function renderProject(p, depth = 1) {
       <div class="case">
         <section class="case-block" aria-labelledby="${p.slug}-problem">
           <div class="case-label">
-            <p class="kicker">01</p>
             <h2 id="${p.slug}-problem">Problem</h2>
           </div>
           <div class="case-copy">
@@ -229,18 +246,17 @@ export async function renderProject(p, depth = 1) {
         </section>
         <section class="case-block" aria-labelledby="${p.slug}-approach">
           <div class="case-label">
-            <p class="kicker">02</p>
             <h2 id="${p.slug}-approach">What it does</h2>
           </div>
           <div class="case-copy">
             ${paragraphs(study.approach)}
+            ${findingsHtml(study.findings)}
             <pre tabindex="0" role="region" aria-label="Commands to run ${p.name}"><code>${p.command.map(escapeHtml).join('\n')}</code></pre>
             <p class="links">${p.links.map((l) => `<a href="${l.href}">${l.label}</a>`).join('\n            ')}</p>
           </div>
         </section>
         <section class="case-block" aria-labelledby="${p.slug}-decisions">
           <div class="case-label">
-            <p class="kicker">03</p>
             <h2 id="${p.slug}-decisions">Design decisions</h2>
           </div>
           <div class="case-copy">
@@ -251,7 +267,6 @@ export async function renderProject(p, depth = 1) {
         </section>
         <section class="case-block" aria-labelledby="${p.slug}-limits">
           <div class="case-label">
-            <p class="kicker">04</p>
             <h2 id="${p.slug}-limits">Limits</h2>
           </div>
           <div class="case-copy">
@@ -302,7 +317,6 @@ function workIndex() {
   return projects
     .map((p, i) => {
       const n = String(i + 1).padStart(2, '0');
-      const problem = String(p.problem || p.summary?.[0] || p.tagline).replace(/<[^>]+>/g, '');
       return `
         <li>
           <a class="work-card" href="./${p.slug}/">
@@ -313,8 +327,7 @@ function workIndex() {
               </span>
               <span class="work-name">${p.name}</span>
               <span class="work-tagline">${p.tagline}</span>
-              <span class="work-problem">${problem}</span>
-              <span class="work-go">Open the case study</span>
+              <span class="work-go">Open the project page</span>
             </span>
             ${workPreview(p.slug)}
           </a>
@@ -348,16 +361,12 @@ export async function renderHome() {
   })}
 <body>
   ${chrome(0, 'home')}
-  <div class="intro">
-    <div class="wrap intro-copy">
+  <main id="main">
+    <section class="wrap mast">
       <p class="kicker">${site.role}</p>
       <h1>${site.name}</h1>
       <p class="lede">${site.intro}</p>
-      <p class="intro-actions"><a class="button" href="#work">See the projects</a></p>
-    </div>
-  </div>
-
-  <main id="main">
+    </section>
     <section class="wrap work" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <p class="kicker">Work</p>
