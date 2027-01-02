@@ -286,6 +286,11 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /If this Collector still exported the rewritten record, the result is rewritten/);
   assert.match(section, /If two records still cannot be told apart, the result says so/);
   assert.match(section, /If a later filter omits that rewritten record, that filter is named/);
+  assert.match(section, /A logs rewrite of both body and time is reported from the export/);
+  assert.match(section, /If this Collector still exported the rewritten record, the result is rewritten/);
+  assert.match(section, /If a later filter omits that rewritten record, that filter is named/);
+  assert.match(section, /A destination rewrite of body and time is reported from that destination export/);
+  assert.match(section, /If two records still cannot be told apart, the result says so/);
   assert.match(section, /A log_dedup collapse is reported from the export/);
   assert.match(section, /A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export/);
   assert.match(section, /A distinguishable log record this Collector omitted is dropped and named log_dedup/);
