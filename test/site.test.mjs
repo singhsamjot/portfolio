@@ -297,6 +297,11 @@ test('dropaudit is listed with its limits, and without a demo or a version', () 
   assert.match(section, /A destination rewrite of those span ids is reported from that destination export/);
   assert.match(section, /The command does not invent a log identity/);
   assert.match(section, /If two rewritten records still cannot be told apart, the result says so/);
+  assert.match(section, /A logs rewrite of body, time, and http.route is reported from the export/);
+  assert.match(section, /When this Collector still exported the rewritten health-filter logs, the result is rewritten/);
+  assert.match(section, /A later filter\/cart names that filter/);
+  assert.match(section, /The destination rewrite is reported from logs\/app/);
+  assert.match(section, /If two rewritten records still cannot be told apart, the result says so/);
   assert.match(section, /A log_dedup collapse is reported from the export/);
   assert.match(section, /A log record this Collector replaced through log_dedup is reported rewritten when that survivor is still in the export/);
   assert.match(section, /A distinguishable log record this Collector omitted is dropped and named log_dedup/);
